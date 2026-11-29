@@ -120,6 +120,23 @@ export async function getPatientOverview(patientId) {
   }
 }
 
+// Small reads used by the monitoring page to fetch only what changed. Live API mode only.
+export async function getSessionReadings(sessionId, params = {}) {
+  return httpClient.get(`/sessions/${encodeURIComponent(sessionId)}/readings`, { params })
+}
+
+export async function getLatestReadings(sessionId) {
+  return httpClient.get(`/sessions/${encodeURIComponent(sessionId)}/readings/latest`)
+}
+
+export async function getSessionPredictions(sessionId, params = {}) {
+  return httpClient.get(`/sessions/${encodeURIComponent(sessionId)}/predictions`, { params })
+}
+
+export async function getSimulation(sessionId) {
+  return fetchSimulationSafe(encodeURIComponent(sessionId))
+}
+
 export async function startSession({ patientId, deviceAssignmentId = null }) {
   if (useMockApi) throw new Error('Session start is only supported in LIVE API mode.')
   const payload = { patientId }

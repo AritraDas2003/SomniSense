@@ -1,52 +1,69 @@
 # SomniSense frontend
 
-SomniSense is an educational sleep-monitoring prototype for staff. This frontend currently implements the first mock-backed workflow milestone:
+Staff-facing screens for SomniSense, an educational sleep-monitoring prototype. It is not a medical device and model output is not a diagnosis.
 
-**Mock login → dashboard/patient list → add patient → assign device → patient overview**
+**Sign in → dashboard / patients → add patient → assign device → live patient monitoring**
 
-There is no public landing page. All content is demo data unless explicitly integrated with a confirmed Spring Boot contract.
+## Run with the real system (default)
 
-## Run locally
+Without any settings the app uses the real backend at `http://localhost:8080/api/v1`: real sign-in, database, simulator and model.
+
+Start these first, each in its own terminal:
+
+| Service | Folder | Port | Needs these environment variables |
+| --- | --- | --- | --- |
+| AI service | `ai-service` | 8090 | `AI_SERVICE_API_KEY` |
+| Simulator | `simulator-worker` | 8095 | `SIM_WORKER_INTERNAL_KEY`, `INGESTION_API_KEY`, `BACKEND_BASE_URL` |
+| Backend | `backend` | 8080 | set in `backend/.env` (copy `backend/.env.example`) |
+
+- Shared keys need at least 32 characters, and each key must have the **same value** in every service that uses it.
+- The two Python services do **not** read a `.env` file: set their variables in the terminal before starting them. See their READMEs for the commands.
+- The first admin account is created from the `SOMNISENSE_ADMIN_*` values in `backend/.env`.
+
+Then start the frontend:
 
 ```sh
+npm install
 npm run dev
 ```
 
-The app starts in mock mode by default. Demo sign-in accounts:
+Open `http://localhost:5173`. Use `localhost`, not `127.0.0.1`, so the sign-in cookie works.
+
+To see live data: add a **Simulated** patient, register and assign a simulated device, open the patient, then **Start monitoring session** and **Start simulator**. The first model result appears after about a minute.
+
+The patient screen checks for new data every 2 seconds (polling, no WebSocket).
+
+## Mock mode (screens only, fake data)
+
+For UI work without a backend, create `.env.local` with:
+
+```env
+VITE_USE_MOCK_API=true
+```
+
+A **MOCK DATA** label appears in the top bar. Demo sign-in accounts:
 
 | Role | Email | Password |
 | --- | --- | --- |
 | Admin | `admin@somnisense.local` | `SomniDemo123!` |
 | Operator | `operator@somnisense.local` | `SomniDemo123!` |
 
-These are local mock credentials only; they are not production accounts.
+These are local mock credentials only. Mock data is held in memory, resets on reload, and is not live telemetry. Session and simulator controls are not available in mock mode.
 
-Authentication state is managed in Redux Toolkit (`auth` slice); the app is mounted under the Redux `Provider`. Login, patient registration, and device assignment use React Hook Form for validation and submission state.
-
-## API mode
-
-Mock mode is enabled unless `VITE_USE_MOCK_API=false` is set. To configure the provisional Spring Boot adapter, set:
-
-```env
-VITE_USE_MOCK_API=false
-VITE_API_BASE_URL=http://localhost:8080/api/v1
-```
-
-Do not put secrets in Vite environment variables. The service endpoint and DTO assumptions are provisional; review [docs/API_INTEGRATION_CHECKLIST.md](./docs/API_INTEGRATION_CHECKLIST.md) with the backend team before connecting a real environment.
-
-Mock fixtures are held in memory and reset on page reload. The sample simulated stream includes a missing-data gap and a stale-data fixture. It is not live telemetry and must not be interpreted as a clinical measurement or diagnosis. Physical-source mock records intentionally have no fabricated readings.
+Do not put secrets in Vite environment variables.
 
 ## Validation
 
 ```sh
+npm test
 npm run build
 npm run lint
 ```
 
-The build is expected to succeed. The repository-wide lint command currently reports existing issues in the starter UI button component and `vite.config.js`; lint the changed modules separately to check this milestone.
+Tests and build are expected to succeed. Lint currently reports one existing issue in `src/components/ui/button.jsx`.
 
 ## Current scope
 
-Implemented: mock login/logout and session-expiry handling for HTTP `401`, responsive navigation shell, dashboard, patient search/filter/list, patient registration, device inventory/assignment, and patient overview with separate SpO₂ and heart-rate charts.
+Implemented: sign-in and session-expiry handling, dashboard, patient search/filter/list, patient registration, device inventory/assignment, and the patient monitoring workspace (live vitals, trends, model windows, session and simulator controls).
 
-Not implemented yet: staff management, alert/event review, simulator controls, dedicated session history, and reports. The frontend does not connect directly to PostgreSQL or to the Python simulator/ML service.
+Not implemented yet: staff management, password change, alert/event review (including saving "reviewed"), dedicated session history, and reports. The frontend never connects directly to PostgreSQL or to the Python services.

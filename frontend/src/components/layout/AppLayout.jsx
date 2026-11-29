@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Activity, BedDouble, ChevronDown, CircleUserRound, LayoutDashboard, LogOut, Menu, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Activity, BedDouble, ChevronDown, CircleUserRound, LayoutDashboard, LogOut, Menu, Moon, Sun, X } from 'lucide-react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { useMockApi } from '../../services/api/apiConfig'
@@ -33,6 +33,7 @@ export default function AppLayout() {
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const [theme, setTheme] = useState(() => localStorage.getItem('somnisense-theme') || 'system')
   const title = location.pathname.startsWith('/patients/') && location.pathname !== '/patients/new'
     ? 'Patient overview'
     : routeTitles[location.pathname] || 'SomniSense'
@@ -43,6 +44,25 @@ export default function AppLayout() {
   }
 
   const displayName = user?.name || user?.username || 'Staff user'
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const applyTheme = () => {
+      const dark = theme === 'dark' || (theme === 'system' && media.matches)
+      document.documentElement.classList.toggle('dark', dark)
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+    }
+
+    applyTheme()
+    localStorage.setItem('somnisense-theme', theme)
+    media.addEventListener('change', applyTheme)
+    return () => media.removeEventListener('change', applyTheme)
+  }, [theme])
+
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.contains('dark')
+    setTheme(isDark ? 'light' : 'dark')
+  }
 
   return (
     <div className="app-shell">
@@ -87,6 +107,9 @@ export default function AppLayout() {
           </div>
           <div className="topbar-actions">
             {mockMode && <span className="mock-pill"><span /> MOCK DATA</span>}
+            <button className="icon-button theme-toggle" type="button" aria-label="Toggle color theme" onClick={toggleTheme}>
+              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
             <div className="profile-wrap">
               <button
                 className="profile-button"

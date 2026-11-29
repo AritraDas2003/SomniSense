@@ -5,6 +5,7 @@ import { store } from './app/store'
 import { restoreSession } from './features/auth/authSlice'
 import SessionExpiryListener from './app/SessionExpiryListener'
 import AppRouter from './app/router'
+import { Toaster } from 'sonner'
 import './App.css'
 
 function AuthBootstrap() {
@@ -24,6 +25,7 @@ function App() {
         <AuthBootstrap />
         <SessionExpiryListener />
         <AppRouter />
+        <Toaster position="top-right" richColors />
       </BrowserRouter>
     </Provider>
   )
