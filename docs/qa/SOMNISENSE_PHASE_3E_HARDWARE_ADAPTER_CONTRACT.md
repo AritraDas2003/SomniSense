@@ -1,0 +1,46 @@
+# SOMNISENSE — Phase 3E Physical Sensor Adapter & Hardware Readiness Specification
+
+| Field | Value |
+|---|---|
+| **Document ID** | PHASE-3E-HW-ADAPTER-CONTRACT |
+| **Date** | 2026-11-28 |
+| **Workspace** | `C:\Users\LORD\Downloads\Minor_Project\SomniSense_Team` |
+| **Reference Contract Implementation** | [physical_sensor_adapter.py](file:///C:/Users/LORD/Downloads/Minor_Project/SomniSense_Team/scripts/qa/phase3e/physical_sensor_adapter.py) & [SensorDataContract.java](file:///C:/Users/LORD/Downloads/Minor_Project/SomniSense_Team/backend/src/main/java/com/somnisense/backend/common/domain/SensorDataContract.java) |
+| **Frozen Model Version** | `phase7_model_c:1.0.0` (unchanged) |
+| **Scope Notice** | Pre-hardware protocol-independent adapter specification. **No physical pulse oximeter or BLE device has been connected or tested.** |
+
+---
+
+## 1. Layered Adapter Architecture
+
+To isolate device/radio specifics (GATT characteristics, BLE notifications, USB serial framing) from clinical-research pipeline invariants, ingestion follows six strictly decoupled boundaries:
+
+1. **Device-Specific Transport Layer** *(Future hardware driver / gateway — out of scope for Phase 3E)*: Reads raw vendor packets and parses vendor framing without calling PostgreSQL or Spring internals.
+2. **Normalized Sensor Frame (`NormalizedSensorFrame`)**: Protocol-independent canonical Python/gateway sample containing `device_code`, optional `session_code`, `measured_at`, `reading_key`, `spo2`, `heart_rate`, `source_type = "PHYSICAL"`, and adapter-local `TransportDiagnostics` (`sequence_number`, `rssi_dbm`, `battery_percent`, `retransmitted`).
+3. **Validation & Mapping Layer (`validate_for_contract`, `to_ingestion_item`)**: Pre-validates Phase 3A bounds (`SensorDataContract`) and maps strictly to supported `IngestReadingItem` JSON fields (`signalQuality = null`; optional transport diagnostics kept local to edge logs/metrics and never transmitted into unsupported API fields).
+4. **Spring Boot Public Ingestion API (`POST /api/v1/ingestion/readings`)**: Isolated `@Order(1)` stateless HTTP endpoint authenticated via `X-Ingestion-Key`; enforces batch size `1..600`, clock skew, storage bounds, and per-device idempotency.
+5. **PostgreSQL Persistence (`sensor_readings`, `devices`, `monitoring_sessions`)**: Owned exclusively by Spring Boot; deduplicates on `(device_id, reading_key)` and preserves `NULL` for missing channels.
+6. **Scheduler, Readiness Pre-Check & AI Engine**: `SlidingWindowScheduler` (`10s` physical grace lag), `BackfillCoverageReadiness` (`>= 48/60`, `longestGap <= 5s`, zero unresolved `OUT_OF_MODEL_RANGE`, `<= 1` backfill inside `180s`), Python FastAPI `assess_window_quality` (`phase3b_sqe:1.0.0`), and frozen `phase7_model_c:1.0.0`.
+
+---
+
+## 2. Sixteen-Point Hardware Adapter Readiness Specification
+
+| # | Area | Supported Contract & Engineering Specification |
+|---|---|---|
+| **1** | **Normalized SpO2 / HR Contract** | `IngestReadingsRequest`: `deviceCode` (1–50 chars, uppercased), optional `sessionCode` (max 40 chars), `simulationRunId`/`workerGeneration`/`workerInstanceId` **MUST be `null` for `PHYSICAL`**, and `readings` (`1..600` items). Per item: `readingKey`, `measuredAt` (ISO-8601 UTC), `spo2` (`null` or `[40.00, 100.00]` storage; `[50.00, 100.00]` Model C valid; `[40.00, 50.00)` stored & gated `OUT_OF_MODEL_RANGE`), `heartRate` (`null` or `[20.00, 250.00]` storage; `[30.00, 220.00]` Model C valid; `[20.00, 30.00) U (220.00, 250.00]` stored & gated `OUT_OF_MODEL_RANGE`), `signalQuality: null`. |
+| **2** | **Device Enrollment & Assignment** | Staff (`ADMIN`/`OPERATOR`) registers `Device(deviceType=PHYSICAL)` via `POST /api/v1/devices` (starts in `EnrollmentStatus.PENDING`), approves enrollment via `PATCH /api/v1/devices/{id}/enrollment` -> `ENROLLED` (assigning a `PENDING` device returns `409 DEVICE_NOT_AVAILABLE`), assigns the enrolled device to an `ACTIVE` patient (`POST /api/v1/device-assignments`), and then starts monitoring (`POST /api/v1/sessions`). Sender gateways never supply `patientId`. |
+| **3** | **Auth & Credential Boundaries** | `/api/v1/ingestion/**` uses an isolated `@Order(1)` Spring Security chain (`STATELESS`, CSRF/CORS disabled) enforcing `X-Ingestion-Key` (`>= 32` chars, constant-time SHA-256 `MessageDigest.isEqual`). Staff session cookies (`JSESSIONID`) cannot authenticate ingestion (`401`). Current shared key proves the **gateway** knows the key, not cryptographic per-device identity; per-device gateway auth / mTLS and gateway-level rate limiting remain pre-deployment requirements before public WAN exposure. |
+| **4** | **Sensor Timestamp Handling** | `measuredAt` records the edge/device measurement instant in UTC. Adapters must retain device capture timestamps at full microsecond ISO-8601 precision (never truncating sub-millisecond fractional seconds across `startedAt + N` window boundaries) so 1s bucket mapping and backfill recovery remain deterministic across BLE retransmissions. |
+| **5** | **Server Receipt Timestamps** | Spring Boot stamps `receivedAt = Instant.now()` authoritatively on the server for every accepted row. Ordering ties inside any 1s bucket break deterministically by `(measured_at ASC, received_at ASC, id ASC)`. |
+| **6** | **Clock-Skew Handling** | `somnisense.ingestion.clock-skew = 10s`: readings with `measuredAt > receivedAt + 10s` (`MEASURED_AT_IN_FUTURE`) or `measuredAt < session.startedAt - 10s` (`MEASURED_AT_BEFORE_SESSION`) are rejected per item without aborting valid siblings in the same batch. Edge adapters should synchronize NTP/SNTP and clamp/translate monotonic BLE ticks carefully. |
+| **7** | **BLE Packet Batching** | Single HTTP POST accepts `1..600` items (`<= 10` min at 1 Hz). Recommended steady-state batching is `1–5s` (`physicalGraceLag = 10s`), keeping real-time latency well below the forward window cutoff. |
+| **8** | **Reconnect & Retransmission** | Adapters should buffer unacknowledged frames locally during BLE/Wi-Fi loss (at least `180s` to match `backfillMaxAge`) and flush in chunks `<= 600` upon reconnect, retrying safely on network timeout / `502`/`503`/`504`. |
+| **9** | **Reading-Key & Idempotency** | Every sample requires `readingKey` matching `^[A-Za-z0-9._:-]{1,100}$` (e.g., `<DEVICE_CODE>-<SEQ>`). PostgreSQL unique index `ux_sensor_readings_device_reading_key` + `ON CONFLICT DO NOTHING` guarantees safe retries with exact `duplicates` accounting. |
+| **10** | **Partial-Channel Support** | Independent SpO2-only `(spo2, null)` and HR-only `(null, hr)` frames are fully supported (never coerced to `0`), merged independently per channel inside each 1s bucket by Python `signal_processing.py` and Java `BackfillCoverageReadiness`. |
+| **11** | **Device Disconnect Reporting** | No separate disconnect endpoint is exposed or needed; `ConnectivityPolicy` computes `CONNECTED` (`last_seen_at <= 30s`), `STALE` (`<= 120s`), `DISCONNECTED` (`> 120s`), and `UNKNOWN` (`null`) dynamically from persisted batch arrivals (`accepted + duplicates > 0`). |
+| **12** | **Sensor-Quality Metadata** | Currently `IngestReadingItem.signalQuality` **must remain `null`** (`SIGNAL_QUALITY_NOT_SUPPORTED` if set, decision D-07). Phase 3B `sensorQuality` outputs (`phase3b_sqe:1.0.0`: `TRUSTWORTHY`, `DEGRADED_UNCERTAIN`, `SENSOR_INTEGRITY_FAILURE`, `INSUFFICIENT_EVIDENCE`, per-channel states, `reasonCodes`) are computed server-side and exposed on `PredictionResponse`. Adapter diagnostics (`rssi_dbm`, `battery_percent`) are optional edge-only fields not assumed present on all hardware. |
+| **13** | **Expected Measurement Cadence** | Target canonical rate is `1 Hz` (`60` integer 1-second buckets per 60s window; `>= 48` valid per channel and `longest_gap <= 5s` required for Model C eligibility). Sub-second multiples collapse deterministically to integer seconds via last-write-wins per channel; sub-1-Hz cadence (`<= 0.5 Hz`) will trigger gap/coverage rejection (`> 5s` or `< 48/60`). |
+| **14** | **Delivery Guarantees & Limits** | Within `180s` of `windowEnd`, missing/fragmented packets recover cleanly once coverage & gap readiness are met (`maxBackfillReevaluations = 1`). Beyond `180s`, historical `REJECTED` windows remain permanently `REJECTED` (bounded age invariant). Continuous contiguous delivery ending with `> 5s` trailing missing seconds waits until remaining packets arrive before consuming backfill. |
+| **15** | **Future Driver Attachment** | Any future vendor driver (e.g., Bleak/GATT oximeter daemon) implements only Layer 1 (`vendor notification -> NormalizedSensorFrame`) and delegates framing/HTTP/retry to the `PhysicalSensorIngestionClient` contract against `/api/v1/ingestion/readings`. No Spring Boot, DB, or AI code changes are required for compliant drivers. |
+| **16** | **Real-Device Bench Verification Plan** | When an actual physical oximeter model is selected: (a) run BLE bench capture alongside this replay harness validating timestamp monotonicity, characteristic splits, reconnect bursts, and real motion/probe-off false-rejection rate (`FRR`), (b) pair against reference capnography/PSG or FDA-cleared reference before any human trial, and (c) execute Phase 3D external calibration before clinical consideration. |
