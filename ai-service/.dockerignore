@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
+.env
+.env.*
+*.log
+*.md
+.git/
+!artifacts/
+!artifacts/model_c/

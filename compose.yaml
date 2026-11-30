@@ -1,0 +1,169 @@
+name: ${COMPOSE_PROJECT_NAME:-somnisense}
+
+services:
+  postgres:
+    image: postgres:19.0-alpine3.23
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-somnisense_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env.docker}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    networks:
+      - somnisense-net
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:?AI_SERVICE_API_KEY must be set in .env.docker}
+      AI_SERVICE_HOST: 0.0.0.0
+      AI_SERVICE_PORT: "8090"
+    networks:
+      - somnisense-net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/internal/ai/ready', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  simulator-worker:
+    build:
+      context: ./simulator-worker
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      SIM_WORKER_INTERNAL_KEY: ${SIM_WORKER_INTERNAL_KEY:?SIM_WORKER_INTERNAL_KEY must be set in .env.docker}
+      INGESTION_API_KEY: ${INGESTION_API_KEY:?INGESTION_API_KEY must be set in .env.docker}
+      BACKEND_BASE_URL: http://backend:8080
+      SIM_WORKER_HOST: 0.0.0.0
+      SIM_WORKER_PORT: "8095"
+    networks:
+      - somnisense-net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8095/internal/sim/ready', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+      simulator-worker:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: "8080"
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-somnisense_db}
+      DB_USERNAME: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env.docker}
+      INGESTION_API_KEY: ${INGESTION_API_KEY:?INGESTION_API_KEY must be set in .env.docker}
+      AI_SERVICE_BASE_URL: http://ai-service:8090
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:?AI_SERVICE_API_KEY must be set in .env.docker}
+      AI_SCHEDULER_ENABLED: "true"
+      AI_SCHEDULER_FIXED_DELAY_MS: "2000"
+      SIM_WORKER_BASE_URL: http://simulator-worker:8095
+      SIM_WORKER_INTERNAL_KEY: ${SIM_WORKER_INTERNAL_KEY:?SIM_WORKER_INTERNAL_KEY must be set in .env.docker}
+      SIM_INGESTION_BASE_URL: http://backend:8080
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8088,http://127.0.0.1:8088,http://localhost:5173,http://127.0.0.1:5173}
+      SOMNISENSE_ADMIN_USERNAME: ${SOMNISENSE_ADMIN_USERNAME:-admin}
+      SOMNISENSE_ADMIN_EMAIL: ${SOMNISENSE_ADMIN_EMAIL:-admin@somnisense.local}
+      SOMNISENSE_ADMIN_PASSWORD: ${SOMNISENSE_ADMIN_PASSWORD:?SOMNISENSE_ADMIN_PASSWORD must be set in .env.docker}
+      SESSION_COOKIE_SECURE: "false"
+    networks:
+      - somnisense-net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/v1/health | grep -q '\"UP\"' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 45s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-8088}:8080"
+    networks:
+      - somnisense-net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  somnisense-net:
+    driver: bridge
+
+volumes:
+  postgres-data:
+    name: ${COMPOSE_PROJECT_NAME:-somnisense}_postgres_data

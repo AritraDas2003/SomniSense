@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+.env.docker
+src/test/
+*.log
+*.md
+.git/

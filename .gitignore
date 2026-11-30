@@ -5,7 +5,9 @@ target/
 # Local environment and secrets
 .env
 .env.*
+.env.docker
 !.env.example
+!.env.docker.example
 
 # Python artifacts
 __pycache__/
@@ -13,3 +15,15 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+
+# External raw datasets (never commit PSG recordings)
+datasets/
+
+# Local database backups (never commit database dumps)
+backups/
+*.dump
+*.sql.gz
+
+# Data-governance exclusion (subject-level audit table; retain locally only)
+/docs/qa/evidence/phase3d/ucddb_window_level_audit.csv
+
