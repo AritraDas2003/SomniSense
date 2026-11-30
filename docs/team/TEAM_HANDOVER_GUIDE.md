@@ -145,19 +145,22 @@ Execute these commands from the repository root (`SomniSense_Team`):
 | [`scripts/docker/`](../../scripts/docker) | Setup, start, stop, status, logs, health check, backup, and doctor scripts (`.ps1` / `.sh`) |
 | [`docs/deployment/`](../deployment) | Docker architecture, setup guide, troubleshooting, security/persistence, backup/restore, operations |
 | [`docs/team/`](.) | Team handover guide, demo runbook, security policy, project status, release checklist |
-| [`docs/qa/`](../qa) | Phase 4, 4.1, 4.2A/B, 4.3, 4.3A, and 4.4 verification reports and sanitized evidence |
+| [`docs/qa/`](../qa) | Phase 4 through 4.6 verification reports, repository migration/audit/reconciliation records, and sanitized evidence |
 
 ---
 
-## 7. Uncommitted Git Handover Boundary (Important for Team Sync)
+## 7. Git Synchronisation & Post-Migration Repository State
 
-> [!WARNING]
-> **Uncommitted Local Workspace State (`SOMNISENSE-MCA-RC1`):** Branch `stage4/continuous-monitoring-simulator` has tracked and untracked Phase 4.2B–4.6 deliverables sitting **uncommitted** above the historical remote commit `63c0b30c876ede8d7e0c610d5bd92ecbad4d16b5` (`origin` has **not** yet been updated with these local changes).
+Dual-repository ownership migration executed cleanly on 2026-11-30 ([Migration Completion Report](../qa/phase4_6/SOMNISENSE_PRIMARY_AND_DUAL_REPOSITORY_MIGRATION_COMPLETION_REPORT.md)):
 
-Before pushing to a shared Git remote:
-1. Review [`docs/qa/phase4_6/RECOMMENDED_GIT_INTEGRATION_PLAN.md`](../qa/phase4_6/RECOMMENDED_GIT_INTEGRATION_PLAN.md) and [`docs/qa/phase4_6/GITHUB_CONTRIBUTOR_ATTRIBUTION_AUDIT.md`](../qa/phase4_6/GITHUB_CONTRIBUTOR_ATTRIBUTION_AUDIT.md).
-2. Run `git status --short` and verify `.env.docker`, `backups/`, `*.dump`, and `*.sql.gz` **do not** appear anywhere in staged or untracked output.
-3. Coordinate with the repository maintainer so Phase 4.2B–4.6 changes are reviewed and committed cleanly before other teammates pull.
+- **Official Primary Repository (`origin`):** `https://github.com/lordsins000/SomniSense-Minor-Project-Final.git` (maintained by Project Lead **Debjit Ghosh**). Phase 4.2B–4.6 code, Docker, QA, evidence, and migration completion commits sit committed and pushed on `origin/stage4/continuous-monitoring-simulator` (`e7272fec`) and integrated on `origin/main` (`c4942a69`, preserving `fab7d3d` ancestry).
+- **Secondary Team Mirror (`team`):** `https://github.com/AritraDas2003/SomniSense.git` (owned by **Aritra Das**). `team/stage4/continuous-monitoring-simulator` is synchronized at `e7272fec`, while `team/main` (`fab7d3da`) and `team/feature/live-monitoring-ui` (`015e9de7`) remain untouched.
+- **Documentation Updates Awaiting Final Publication:** Post-migration team-structure, freeze/checklist/status reconciliations, and Phase 4.6 audit/reconciliation reports reside locally above `e7272fec` awaiting final review, commit, and push by the project lead.
+
+Before pulling, editing, or committing locally:
+1. For teammate repository setup: once collaborator invitation `347429382` is accepted (`AritraDas2003`) or access is granted, pull `stage4/continuous-monitoring-simulator` from `origin` (`https://github.com/lordsins000/SomniSense-Minor-Project-Final.git`) or `team` (`https://github.com/AritraDas2003/SomniSense.git`).
+2. Run `git status --short` and verify `.env.docker`, `backups/`, `*.dump`, `*.sql.gz`, and `docs/qa/evidence/phase3d/ucddb_window_level_audit.csv` **do not** appear anywhere in staged or untracked output.
+3. Never run `git push --force` and never push local `main` to `team/main`.
 
 ---
 
@@ -181,10 +184,10 @@ Every teammate maintains **their own** `.env.docker`, Docker volume (`somnisense
 
 ### Teammate Onboarding Status Tracker
 
-| Seat / Owner | Role Focus | Independent Install Verified? | Sign-Off Date / Notes |
+| Seat / Owner | Confirmed Role | Independent Verification Status | Sign-Off Date / Notes |
 |---|---|---|---|
-| **Member 1 (Project Lead — Debjit Ghosh)** | Project Lead & AI/ML Lead | **VERIFIED (Local Workstation 1)** | Phase 4.3A, 4.4 & 4.5 PASS (`127.0.0.1:8088`) |
-| **Member 2 (Aritra Das)** | Backend / Architecture / Frontend Monitoring | **PENDING** | Awaiting Git sync + independent setup run |
-| **Member 3 (Diya019)** | Frontend Patient Modules & UX | **PENDING** | Awaiting Git sync + independent setup run |
-| **Member 4 ([Confirmed Name TBD])** | Role TBD *(Simulator / Ingestion focus)* | **PENDING** | Awaiting Git sync + independent setup run |
-| **Member 5 ([Confirmed Name TBD])** | Role TBD *(Database / QA / DevOps focus)* | **PENDING** | Awaiting Git sync + independent setup run |
+| **Debjit Ghosh** *(Project Lead & Primary Repo Owner)* | Project Lead, Machine Learning (ML), AI Model Development, API Integration & Technical Coordination | **Workstation 1 verified** | Phase 4.3A, 4.4 & 4.5 PASS (`127.0.0.1:8088`); manual admin password rotation open (`P45-SEC-01`) |
+| **Aritra Das** *(Secondary Team Repo Owner)* | Backend Developer | **Pending independent verification** | Collaborator invitation `347429382` pending acceptance + independent workstation run |
+| **Anurag Roy** | Database Developer | **Pending independent verification** | Awaiting independent setup & Exercises 1–10 verification |
+| **Diya Laha** | Frontend Developer *(Frontend application development)* | **Pending independent verification** | Awaiting independent setup & Exercises 1–10 verification |
+| **Koninika Biswas** | Frontend Developer *(Frontend interface development & integration)* | **Pending independent verification** | Awaiting independent setup & Exercises 1–10 verification |

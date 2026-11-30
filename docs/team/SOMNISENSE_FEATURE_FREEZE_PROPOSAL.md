@@ -5,9 +5,16 @@
 
 ---
 
-## 1. Objective
+## 1. Objective & Activation Prerequisites
 
-Once all five team members complete independent environment setup, finish system exercises, log onboarding feedback, and finish rehearsal, locking application architecture and features protects reliability ahead of Phase 4.7 final academic thesis/documentation preparation.
+**Do not treat the application as frozen until every prerequisite below is completed and evidenced:**
+
+1. **Five-Member Independent Onboarding:** All five confirmed members (`Debjit Ghosh`, `Aritra Das`, `Anurag Roy`, `Diya Laha`, `Koninika Biswas`) launch the five-service Docker stack independently (`1/5` complete: Debjit Workstation 1 verified; 4 teammates pending).
+2. **Practical Exercises 1–10:** Each member completes Exercises 1–10 in [`TEAM_SYSTEM_PRACTICAL_EXERCISES.md`](TEAM_SYSTEM_PRACTICAL_EXERCISES.md) (`Debjit` Workstation 1 QA complete; teammates pending).
+3. **Genuine Feedback Collection:** Onboarding observations and UI/ops notes recorded in [`TEAM_FEEDBACK_AND_DEFECT_REGISTER.md`](TEAM_FEEDBACK_AND_DEFECT_REGISTER.md) (pending teammate execution).
+4. **Defect Triage:** All High/Critical defects and open operational items (including manual admin password rotation `P45-SEC-01`) triaged and closed or dispositioned.
+5. **Full Team Demonstration Rehearsal:** Timed five-member rehearsal completed end-to-end against [`SOMNISENSE_DEMONSTRATION_RUNBOOK.md`](SOMNISENSE_DEMONSTRATION_RUNBOOK.md) (pending).
+6. **Five-Member Approval:** Explicit `YES` sign-off recorded from all five team members in Section 4 below before Phase 4.7 academic documentation lock-in.
 
 ---
 
@@ -43,8 +50,8 @@ The following items remain deferred to future work unless explicitly authorized 
 
 | Approval Role | Member Name | Onboarding & Rehearsal Complete (`Y/N`) | Feedback Triaged (`Y/N`) | Approved (`PENDING`/`YES`) | Date |
 |---|---|---|---|---|---|
-| Project Lead & AI/ML | Debjit Ghosh | *Workstation QA done; Demo Rehearsal Pending* | *Open (`P45-SEC-01`)* | **PENDING** | — |
-| Member 2 | Aritra Das | *PENDING* | *PENDING* | **PENDING** | — |
-| Member 3 | Diya019 | *PENDING* | *PENDING* | **PENDING** | — |
-| Member 4 | *[Confirmed Name TBD]* | *PENDING* | *PENDING* | **PENDING** | — |
-| Member 5 | *[Confirmed Name TBD]* | *PENDING* | *PENDING* | **PENDING** | — |
+| Project Lead, AI/ML & API Integration | Debjit Ghosh | *Workstation 1 verified; 5-member Demo Rehearsal Pending* | *Open (`P45-SEC-01`)* | **PENDING** | — |
+| Backend Developer | Aritra Das | *Pending independent verification & rehearsal* | *PENDING* | **PENDING** | — |
+| Database Developer | Anurag Roy | *Pending independent verification & rehearsal* | *PENDING* | **PENDING** | — |
+| Frontend Developer | Diya Laha | *Pending independent verification & rehearsal* | *PENDING* | **PENDING** | — |
+| Frontend Developer | Koninika Biswas | *Pending independent verification & rehearsal* | *PENDING* | **PENDING** | — |

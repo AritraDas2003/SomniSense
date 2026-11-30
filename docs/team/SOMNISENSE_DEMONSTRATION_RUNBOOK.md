@@ -91,17 +91,17 @@ Run all checks from `SomniSense_Team` using PowerShell (Windows) or Bash (Linux/
 
 ---
 
-## 5. Provisional Five-Member Presentation Structure (Workstream F1)
+## 5. Proposed Five-Member Presentation Structure (Workstream F1)
 
-*(Team may reassign sections prior to rehearsal; every presenter must rehearse operating the full system end-to-end.)*
+*(These speaking allocations are proposed presentation responsibilities for the academic demonstration, not proof of completed individual implementation. Every presenter should rehearse operating the full system end-to-end.)*
 
-| Presenter | Assigned Segment | Key Screens / Commands | Handover Cue |
+| Presenter & Confirmed Role | Proposed Speaking Segment | Key Screens / Commands | Handover Cue |
 |---|---|---|---|
-| **Member 1 (Aritra Das — Provisional)** | Introduction, Motivation, Problem & Overall Architecture | Title visual, Mermaid 5-service diagram, container boundary overview (`127.0.0.1:8088`) | *"Now handing over to discuss our REST API, authentication, and PostgreSQL persistence layer."* |
-| **Member 2 (Team Member — Provisional)** | Spring Boot Backend, Security, CSRF, RBAC & Flyway DB | `/login`, unauth redirect, RBAC roles (`ADMIN`/`OPERATOR`), Flyway `V1`–`V8` schema overview | *"With data secured and persisted, let's walk through the clinical monitoring UI."* |
-| **Member 3 (Diya019 — Provisional)** | React 19 UI, Patient Registration, Device Assignment & Monitoring Tabs | `/dashboard`, `/patients/new`, `/devices`, `Overview`, `Trends & Signals`, theme toggle | *"Next we'll activate the live physiological simulator stream."* |
-| **Member 4 (Team Member — Provisional)** | Deterministic Simulator Worker & Authenticated Ingestion Pipeline | `Simulator` card (`normal_sleep`, `severe_osa`), 1 Hz ingestion stream, connectivity pills | *"Once a 60-second window fills inside a 360-second causal buffer, Model C and SQE evaluate it — Project Lead over to you."* |
-| **Debjit Ghosh (Project Lead & AI/ML Lead)** | Model C `v1.0.0`, 16 Predictors, SQE `v1.0.1`, Limitations & System Integration Q&A | `AI Analysis` tab, SQE statuses, uncalibrated score note, `doctor.ps1` / `stop` -> `start -NoBuild` persistence | *"Thank you — we are ready for panel questions."* |
+| **Debjit Ghosh** *(Project Lead, ML, AI & API Integration)* | Project introduction, problem statement, AI/ML methodology, model and API integration, results and limitations | Title visual, 5-service boundary, `AI Analysis` tab, Model C `v1.0.0` (`16` predictors), SQE `v1.0.1`, uncalibrated score & external validation disclosures | *"Let's walk through the backend architecture, security, and APIs."* |
+| **Aritra Das** *(Backend Developer)* | Backend architecture, Spring Boot services, authentication and APIs | `/login`, unauth redirect, CSRF (`X-XSRF-TOKEN`), RBAC (`ADMIN`/`OPERATOR`), ingestion/scheduler REST APIs | *"With data secured and routed, let's review PostgreSQL persistence and schema design."* |
+| **Anurag Roy** *(Database Developer)* | Database design, PostgreSQL, persistence and schema | Flyway `V1`–`V8`, PG 19 persistence across `stop.ps1` -> `start.ps1 -NoBuild`, backup/restore overview | *"Next, let's examine the frontend application architecture and patient workflows."* |
+| **Diya Laha** *(Frontend Developer)* | Frontend architecture, user interface and patient-facing workflows | `/dashboard`, `/patients`, `/patients/new`, `/devices`, protected routing and patient onboarding flow | *"Now let's inspect the live monitoring interface, visualisations, and UI integration."* |
+| **Koninika Biswas** *(Frontend Developer)* | Frontend components, monitoring interface, visualisation and UI integration | `Overview`, `Trends & Signals`, `Simulator` card (`normal_sleep`, `severe_osa`), Recharts waveforms, SQE badges & theme toggle | *"Thank you — we are ready for panel questions."* |
 
 ---
 
