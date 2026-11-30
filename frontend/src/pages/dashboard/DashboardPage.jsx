@@ -14,6 +14,11 @@ import { Link } from 'react-router-dom'
 import PageHeader from '../../components/common/PageHeader'
 import PatientsTable from '../../components/common/PatientsTable'
 import { SourceBadge, StatusBadge } from '../../components/common/StatusBadge'
+import {
+  formatConfidenceScore,
+  formatQualityReasons,
+  UNCALIBRATED_SCORE_NOTE,
+} from '../../lib/predictionDisplay'
 import { getDashboard } from '../../services/dashboardService'
 
 const POLL_INTERVAL_MS = 10_000
@@ -37,11 +42,6 @@ function formatTime(value) {
   return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(
     new Date(value),
   )
-}
-
-function formatConfidence(score) {
-  if (score == null) return '—'
-  return `${(Number(score) * 100).toFixed(1)}%`
 }
 
 export default function DashboardPage() {
@@ -319,11 +319,26 @@ export default function DashboardPage() {
                           <div className="active-prediction-status">
                             <StatusBadge status={pred.predictionStatus} />
                             {pred.predictedClass && <StatusBadge status={pred.predictedClass} />}
+                            {(pred.sensorQuality?.overallStatus || pred.inputQualityStatus) && (
+                              <StatusBadge status={pred.sensorQuality?.overallStatus || pred.inputQualityStatus} />
+                            )}
                             {pred.confidenceScore != null && (
-                              <span className="confidence-chip">{formatConfidence(pred.confidenceScore)}</span>
+                              <span
+                                className="confidence-chip"
+                                title={UNCALIBRATED_SCORE_NOTE}
+                              >
+                                {formatConfidenceScore(pred.confidenceScore)}
+                              </span>
                             )}
                           </div>
-                          <small>Window ended {formatTime(pred.windowEnd)}</small>
+                          <small>
+                            Window ended {formatTime(pred.windowEnd)}
+                            {pred.predictionStatus === 'REJECTED'
+                              ? ` · ${formatQualityReasons(pred.sensorQuality, pred.errorMessage) || 'Quality gate skipped inference'}`
+                              : pred.confidenceScore != null
+                                ? ' · Uncalibrated model score'
+                                : ''}
+                          </small>
                         </>
                       ) : (
                         <>
@@ -362,7 +377,7 @@ export default function DashboardPage() {
             <span className="insight-icon"><CircleAlert size={18} /></span>
           </div>
           <p>
-            Model flags are shown as <strong>Needs review</strong> when available. Model output only. This is not a diagnosis and should be interpreted with full monitoring context.
+            Model flags are shown as <strong>Needs review</strong> when available. {UNCALIBRATED_SCORE_NOTE}
           </p>
           <Link className="text-link" to="/patients">Review patient data <ArrowRight size={15} /></Link>
         </section>

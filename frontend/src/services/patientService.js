@@ -44,9 +44,10 @@ async function fetchSimulationSafe(encodedSessionId) {
   }
 }
 
-export async function getPatientOverview(patientId) {
+export async function getPatientOverview(patientId, options = {}) {
   if (useMockApi) return mockMonitoringService.getPatientOverview(patientId)
 
+  const { skipHistory = false } = options
   const encodedId = encodeURIComponent(patientId)
   const patient = await httpClient.get(`/patients/${encodedId}`)
 
@@ -79,6 +80,28 @@ export async function getPatientOverview(patientId) {
   }
 
   const encodedSessionId = encodeURIComponent(targetSessionId)
+  if (skipHistory) {
+    const [resolvedSession, latestReadings, latestPredResp, simulation] = await Promise.all([
+      session ? Promise.resolve(session) : httpClient.get(`/sessions/${encodedSessionId}`),
+      httpClient.get(`/sessions/${encodedSessionId}/readings/latest`),
+      httpClient.get(`/sessions/${encodedSessionId}/predictions/latest`),
+      patient.sourceType === 'SIMULATED' ? fetchSimulationSafe(encodedSessionId) : Promise.resolve(null),
+    ])
+
+    return {
+      patient,
+      session: resolvedSession,
+      latestReadings,
+      readings: [],
+      latestPrediction: latestPredResp?.hasPrediction ? latestPredResp.latest : null,
+      predictions: [],
+      simulation,
+      generatedAt: new Date().toISOString(),
+      dataMode: 'LIVE',
+      mlAvailable: true,
+    }
+  }
+
   const [resolvedSession, latestReadings, firstPage, latestPredResp, predictionsPage, simulation] =
     await Promise.all([
       session ? Promise.resolve(session) : httpClient.get(`/sessions/${encodedSessionId}`),
@@ -118,6 +141,22 @@ export async function getPatientOverview(patientId) {
     dataMode: 'LIVE',
     mlAvailable: true,
   }
+}
+
+export async function getSessionReadings(sessionId, params = {}) {
+  return httpClient.get(`/sessions/${encodeURIComponent(sessionId)}/readings`, { params })
+}
+
+export async function getLatestReadings(sessionId) {
+  return httpClient.get(`/sessions/${encodeURIComponent(sessionId)}/readings/latest`)
+}
+
+export async function getSessionPredictions(sessionId, params = {}) {
+  return httpClient.get(`/sessions/${encodeURIComponent(sessionId)}/predictions`, { params })
+}
+
+export async function getSimulation(sessionId) {
+  return fetchSimulationSafe(encodeURIComponent(sessionId))
 }
 
 export async function startSession({ patientId, deviceAssignmentId = null }) {

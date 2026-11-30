@@ -1,52 +1,67 @@
 # SomniSense frontend
 
-SomniSense is an educational sleep-monitoring prototype for staff. This frontend currently implements the first mock-backed workflow milestone:
+Staff-facing screens for SomniSense, an educational, simulator-first sleep-monitoring prototype. It is not a medical device and model output is not a diagnosis.
 
-**Mock login → dashboard/patient list → add patient → assign device → patient overview**
+**Sign in → dashboard / patients → add patient → assign device → live patient monitoring**
 
-There is no public landing page. All content is demo data unless explicitly integrated with a confirmed Spring Boot contract.
+## Run with the real system (default)
 
-## Run locally
+Without any `.env.local` override, the app connects to the Spring Boot backend at `http://localhost:8080/api/v1` (`useMockApi` is `false` unless `VITE_USE_MOCK_API=true` is explicitly set).
+
+Start the supporting services first, each in its own terminal:
+
+| Service | Folder | Port | Required environment variables |
+| --- | --- | --- | --- |
+| AI service | `ai-service` | 8090 | `AI_SERVICE_API_KEY` |
+| Simulator | `simulator-worker` | 8095 | `SIM_WORKER_INTERNAL_KEY`, `INGESTION_API_KEY`, `BACKEND_BASE_URL` |
+| Backend | `backend` | 8080 | Configured in `backend/.env` (from `backend/.env.example`) |
+
+- Shared keys require at least 32 characters and must match across every service that shares them.
+- The two Python services do **not** read `backend/.env` automatically; export or pass their required variables in their respective shells.
+- The first admin account is seeded from `SOMNISENSE_ADMIN_*` in `backend/.env` when the `users` table is empty.
+
+Then start the frontend:
 
 ```sh
+npm install
 npm run dev
 ```
 
-The app starts in mock mode by default. Demo sign-in accounts:
+Open `http://localhost:5173`. Use `localhost` (not `127.0.0.1`) so `SameSite=Lax` session cookies and `XSRF-TOKEN` work cleanly with `http://localhost:8080`.
+
+To see live data: add a **Simulated** patient, register and assign a simulated device, open the patient record, then click **Start monitoring session** and **Start simulator**. Readings stream at 1 Hz and the first 60-second Model C + SQE v1.0.1 evaluation appears after ~65 seconds. The patient workspace polls every 2 seconds (with a 180-second overlap window matching Phase 3A.2 bounded backfill) when the browser tab is visible.
+
+## Mock mode (offline screen development)
+
+For UI development without a running backend, create `.env.local` with:
+
+```env
+VITE_USE_MOCK_API=true
+```
+
+A **MOCK DATA** badge appears in the top bar. Demo credentials in mock mode:
 
 | Role | Email | Password |
 | --- | --- | --- |
 | Admin | `admin@somnisense.local` | `SomniDemo123!` |
 | Operator | `operator@somnisense.local` | `SomniDemo123!` |
 
-These are local mock credentials only; they are not production accounts.
+Mock data is in-memory only and session/simulator controls are disabled in mock mode. Production builds exclude mock credentials when `VITE_USE_MOCK_API` is not `'true'`.
 
-Authentication state is managed in Redux Toolkit (`auth` slice); the app is mounted under the Redux `Provider`. Login, patient registration, and device assignment use React Hook Form for validation and submission state.
-
-## API mode
-
-Mock mode is enabled unless `VITE_USE_MOCK_API=false` is set. To configure the provisional Spring Boot adapter, set:
-
-```env
-VITE_USE_MOCK_API=false
-VITE_API_BASE_URL=http://localhost:8080/api/v1
-```
-
-Do not put secrets in Vite environment variables. The service endpoint and DTO assumptions are provisional; review [docs/API_INTEGRATION_CHECKLIST.md](./docs/API_INTEGRATION_CHECKLIST.md) with the backend team before connecting a real environment.
-
-Mock fixtures are held in memory and reset on page reload. The sample simulated stream includes a missing-data gap and a stale-data fixture. It is not live telemetry and must not be interpreted as a clinical measurement or diagnosis. Physical-source mock records intentionally have no fabricated readings.
+Never store API keys or secrets in `VITE_*` variables.
 
 ## Validation
 
 ```sh
-npm run build
+npm test
 npm run lint
+npm run build
 ```
 
-The build is expected to succeed. The repository-wide lint command currently reports existing issues in the starter UI button component and `vite.config.js`; lint the changed modules separately to check this milestone.
+All three checks (`15` Vitest unit tests, `eslint .` with `0` errors, and `vite build`) pass on the integrated workspace.
 
 ## Current scope
 
-Implemented: mock login/logout and session-expiry handling for HTTP `401`, responsive navigation shell, dashboard, patient search/filter/list, patient registration, device inventory/assignment, and patient overview with separate SpO₂ and heart-rate charts.
+Implemented: cookie/CSRF authentication and session-expiry handling, dashboard overview, patient search/filter/creation, device inventory/assignment, live multi-tab patient monitoring workspace (`Overview`, `Trends & Signals`, `AI Analysis`, `Session & Device`), Phase 3B/3C SQE v1.0.1 status & reason-code display, uncalibrated model score safeguards, simulator controls & step/generation diagnostics, and light/dark theme toggle.
 
-Not implemented yet: staff management, alert/event review, simulator controls, dedicated session history, and reports. The frontend does not connect directly to PostgreSQL or to the Python simulator/ML service.
+Out of scope / not yet implemented: staff user-management UI, self-service password reset, persistent clinician review sign-off (requires coordinated DB migration), reporting/export, WebSockets/SSE, and physical BLE hardware integration. The frontend communicates exclusively with the Spring Boot REST API (`/api/v1/*`) and never directly accesses PostgreSQL, `ai-service`, or `simulator-worker`.

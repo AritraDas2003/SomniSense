@@ -17,6 +17,10 @@ describe('StatusBadge', () => {
       ['FAILED', 'Worker error', 'status-danger'],
       ['NORMAL', 'Normal', 'status-success'],
       ['APNEA_EVENT', 'Apnea event', 'status-warning'],
+      ['TRUSTWORTHY', 'Trustworthy signal', 'status-success'],
+      ['DEGRADED_UNCERTAIN', 'Uncertain quality', 'status-warning'],
+      ['SENSOR_INTEGRITY_FAILURE', 'Integrity failure', 'status-danger'],
+      ['INSUFFICIENT_EVIDENCE', 'Insufficient signal', 'status-muted'],
     ]
 
     for (const [status, label, cls] of cases) {

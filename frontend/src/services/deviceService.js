@@ -25,6 +25,11 @@ export async function getDevices(options = {}) {
   return httpClient.get('/devices', { params: buildQueryParams(options) })
 }
 
+export async function getDevice(deviceId) {
+  if (!deviceId || useMockApi) return null
+  return httpClient.get(`/devices/${encodeURIComponent(deviceId)}`)
+}
+
 export async function assignDevice({ deviceId, patientId, replaceExisting = false }) {
   const payload = {
     deviceId,
