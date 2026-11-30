@@ -1,0 +1,2017 @@
+{
+  "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+  "model_version": "phase7_model_c:1.0.0",
+  "decision_threshold": 0.5,
+  "evaluations": {
+    "b1_block_mean_target_a_obstr": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "block_mean_clamp",
+      "target_col": "target_a_obstr",
+      "description": "Block mean SpO2/Pulse vs Target A Obstructive (APNEA-O+HYP-O)",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 25,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 37220,
+      "windows_sqe_rejected_or_degraded": 578,
+      "windows_evaluated_model_c": 36642,
+      "score_distribution": {
+        "n": 36642,
+        "null_count": 0,
+        "mean": 0.389205,
+        "std": 0.197063,
+        "median": 0.343836,
+        "q25": 0.239382,
+        "q75": 0.503598,
+        "iqr": 0.264217,
+        "p05": 0.141512,
+        "p95": 0.794385
+      },
+      "point_metrics_threshold_050": {
+        "n": 36642,
+        "pos": 6104,
+        "neg": 30538,
+        "prevalence": 0.1666,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 25610,
+          "fp": 4928,
+          "fn": 1699,
+          "tp": 4405
+        },
+        "auroc": 0.8622,
+        "auprc": 0.6076,
+        "sensitivity": 0.7217,
+        "specificity": 0.8386,
+        "precision": 0.472,
+        "npv": 0.9378,
+        "f1": 0.5707,
+        "balanced_accuracy": 0.7801,
+        "accuracy": 0.8191,
+        "brier_score": 0.1486,
+        "log_loss": 0.4722,
+        "ece_10bin": 0.2226,
+        "calibration_slope": 1.6157,
+        "calibration_intercept": -1.4044,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 573,
+            "obs_pos_rate": 0.0646,
+            "mean_score": 0.0741
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 5073,
+            "obs_pos_rate": 0.0103,
+            "mean_score": 0.1625
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 8790,
+            "obs_pos_rate": 0.0266,
+            "mean_score": 0.2499
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 7841,
+            "obs_pos_rate": 0.0754,
+            "mean_score": 0.3459
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5032,
+            "obs_pos_rate": 0.156,
+            "mean_score": 0.4477
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 3705,
+            "obs_pos_rate": 0.2928,
+            "mean_score": 0.5461
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 2251,
+            "obs_pos_rate": 0.4269,
+            "mean_score": 0.6462
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 1609,
+            "obs_pos_rate": 0.5935,
+            "mean_score": 0.7458
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 1171,
+            "obs_pos_rate": 0.7566,
+            "mean_score": 0.8481
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 597,
+            "obs_pos_rate": 0.8677,
+            "mean_score": 0.9416
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.8175,
+            0.8956
+          ],
+          "auprc": [
+            0.4459,
+            0.7306
+          ],
+          "sensitivity": [
+            0.5971,
+            0.8123
+          ],
+          "specificity": [
+            0.7954,
+            0.8806
+          ],
+          "precision": [
+            0.3602,
+            0.579
+          ],
+          "f1": [
+            0.4632,
+            0.6621
+          ],
+          "balanced_accuracy": [
+            0.724,
+            0.8194
+          ],
+          "brier_score": [
+            0.131,
+            0.1655
+          ],
+          "log_loss": [
+            0.4295,
+            0.5117
+          ],
+          "ece_10bin": [
+            0.1812,
+            0.2633
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 25,
+        "subject_auroc": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.858904,
+          "std": 0.055792,
+          "median": 0.848689,
+          "q25": 0.824916,
+          "q75": 0.899299,
+          "iqr": 0.074383,
+          "p05": 0.773098,
+          "p95": 0.92703
+        },
+        "subject_sensitivity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.630143,
+          "std": 0.260369,
+          "median": 0.714876,
+          "q25": 0.530612,
+          "q75": 0.818396,
+          "iqr": 0.287784,
+          "p05": 0.113333,
+          "p95": 0.901374
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.82396,
+          "std": 0.126505,
+          "median": 0.818678,
+          "q25": 0.740554,
+          "q75": 0.915513,
+          "iqr": 0.174959,
+          "p05": 0.691252,
+          "p95": 0.986824
+        }
+      }
+    },
+    "b1_block_mean_target_b_all_ah": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "block_mean_clamp",
+      "target_col": "target_b_all_ah",
+      "description": "Block mean SpO2/Pulse vs Target B All A+H",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 25,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 42512,
+      "windows_sqe_rejected_or_degraded": 1004,
+      "windows_evaluated_model_c": 41508,
+      "score_distribution": {
+        "n": 41508,
+        "null_count": 0,
+        "mean": 0.411236,
+        "std": 0.208288,
+        "median": 0.364189,
+        "q25": 0.248759,
+        "q75": 0.539513,
+        "iqr": 0.290754,
+        "p05": 0.145287,
+        "p95": 0.833516
+      },
+      "point_metrics_threshold_050": {
+        "n": 41508,
+        "pos": 10970,
+        "neg": 30538,
+        "prevalence": 0.2643,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 25610,
+          "fp": 4928,
+          "fn": 3494,
+          "tp": 7476
+        },
+        "auroc": 0.838,
+        "auprc": 0.6861,
+        "sensitivity": 0.6815,
+        "specificity": 0.8386,
+        "precision": 0.6027,
+        "npv": 0.8799,
+        "f1": 0.6397,
+        "balanced_accuracy": 0.7601,
+        "accuracy": 0.7971,
+        "brier_score": 0.1576,
+        "log_loss": 0.4921,
+        "ece_10bin": 0.1492,
+        "calibration_slope": 1.4926,
+        "calibration_intercept": -0.7701,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 629,
+            "obs_pos_rate": 0.1479,
+            "mean_score": 0.0734
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 5214,
+            "obs_pos_rate": 0.037,
+            "mean_score": 0.1625
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 9143,
+            "obs_pos_rate": 0.0642,
+            "mean_score": 0.25
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 8323,
+            "obs_pos_rate": 0.1289,
+            "mean_score": 0.3462
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5795,
+            "obs_pos_rate": 0.2671,
+            "mean_score": 0.4481
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 4580,
+            "obs_pos_rate": 0.4279,
+            "mean_score": 0.5466
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 2949,
+            "obs_pos_rate": 0.5626,
+            "mean_score": 0.6469
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 2226,
+            "obs_pos_rate": 0.7062,
+            "mean_score": 0.7459
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 1658,
+            "obs_pos_rate": 0.8281,
+            "mean_score": 0.8483
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 991,
+            "obs_pos_rate": 0.9203,
+            "mean_score": 0.9415
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.7939,
+            0.8752
+          ],
+          "auprc": [
+            0.5662,
+            0.7747
+          ],
+          "sensitivity": [
+            0.566,
+            0.7702
+          ],
+          "specificity": [
+            0.7954,
+            0.8806
+          ],
+          "precision": [
+            0.5136,
+            0.6851
+          ],
+          "f1": [
+            0.5542,
+            0.7083
+          ],
+          "balanced_accuracy": [
+            0.7096,
+            0.799
+          ],
+          "brier_score": [
+            0.1432,
+            0.1718
+          ],
+          "log_loss": [
+            0.4578,
+            0.5246
+          ],
+          "ece_10bin": [
+            0.108,
+            0.1902
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 25,
+        "subject_auroc": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.833012,
+          "std": 0.076673,
+          "median": 0.841126,
+          "q25": 0.785013,
+          "q75": 0.899299,
+          "iqr": 0.114285,
+          "p05": 0.751218,
+          "p95": 0.916555
+        },
+        "subject_sensitivity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.612828,
+          "std": 0.254985,
+          "median": 0.71875,
+          "q25": 0.488834,
+          "q75": 0.807143,
+          "iqr": 0.318309,
+          "p05": 0.106345,
+          "p95": 0.875031
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.82396,
+          "std": 0.126505,
+          "median": 0.818678,
+          "q25": 0.740554,
+          "q75": 0.915513,
+          "iqr": 0.174959,
+          "p05": 0.691252,
+          "p95": 0.986824
+        }
+      }
+    },
+    "b1_block_mean_target_c_obstr_no_pb_poss": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "block_mean_clamp",
+      "target_col": "target_c_obstr_no_pb_poss",
+      "description": "Block mean SpO2/Pulse vs Target C Obstructive excl PB/POSSIBLE",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 25,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 37185,
+      "windows_sqe_rejected_or_degraded": 572,
+      "windows_evaluated_model_c": 36613,
+      "score_distribution": {
+        "n": 36613,
+        "null_count": 0,
+        "mean": 0.388958,
+        "std": 0.196884,
+        "median": 0.343748,
+        "q25": 0.239301,
+        "q75": 0.503283,
+        "iqr": 0.263982,
+        "p05": 0.141498,
+        "p95": 0.793435
+      },
+      "point_metrics_threshold_050": {
+        "n": 36613,
+        "pos": 6075,
+        "neg": 30538,
+        "prevalence": 0.1659,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 25610,
+          "fp": 4928,
+          "fn": 1693,
+          "tp": 4382
+        },
+        "auroc": 0.8619,
+        "auprc": 0.606,
+        "sensitivity": 0.7213,
+        "specificity": 0.8386,
+        "precision": 0.4707,
+        "npv": 0.938,
+        "f1": 0.5696,
+        "balanced_accuracy": 0.78,
+        "accuracy": 0.8192,
+        "brier_score": 0.1486,
+        "log_loss": 0.4723,
+        "ece_10bin": 0.223,
+        "calibration_slope": 1.6138,
+        "calibration_intercept": -1.4081,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 573,
+            "obs_pos_rate": 0.0646,
+            "mean_score": 0.0741
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 5073,
+            "obs_pos_rate": 0.0103,
+            "mean_score": 0.1625
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 8790,
+            "obs_pos_rate": 0.0266,
+            "mean_score": 0.2499
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 7841,
+            "obs_pos_rate": 0.0754,
+            "mean_score": 0.3459
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5026,
+            "obs_pos_rate": 0.155,
+            "mean_score": 0.4476
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 3698,
+            "obs_pos_rate": 0.2915,
+            "mean_score": 0.546
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 2249,
+            "obs_pos_rate": 0.4264,
+            "mean_score": 0.6463
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 1608,
+            "obs_pos_rate": 0.5933,
+            "mean_score": 0.7457
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 1164,
+            "obs_pos_rate": 0.7552,
+            "mean_score": 0.8482
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 591,
+            "obs_pos_rate": 0.8663,
+            "mean_score": 0.9418
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.8172,
+            0.8954
+          ],
+          "auprc": [
+            0.4449,
+            0.7294
+          ],
+          "sensitivity": [
+            0.5961,
+            0.8118
+          ],
+          "specificity": [
+            0.7954,
+            0.8806
+          ],
+          "precision": [
+            0.3592,
+            0.5777
+          ],
+          "f1": [
+            0.4618,
+            0.6616
+          ],
+          "balanced_accuracy": [
+            0.7239,
+            0.8191
+          ],
+          "brier_score": [
+            0.131,
+            0.1656
+          ],
+          "log_loss": [
+            0.4294,
+            0.5118
+          ],
+          "ece_10bin": [
+            0.1815,
+            0.2635
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 25,
+        "subject_auroc": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.858713,
+          "std": 0.055724,
+          "median": 0.848513,
+          "q25": 0.823514,
+          "q75": 0.899299,
+          "iqr": 0.075785,
+          "p05": 0.773098,
+          "p95": 0.926483
+        },
+        "subject_sensitivity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.630121,
+          "std": 0.260056,
+          "median": 0.714876,
+          "q25": 0.530612,
+          "q75": 0.818396,
+          "iqr": 0.287784,
+          "p05": 0.113333,
+          "p95": 0.900938
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.82396,
+          "std": 0.126505,
+          "median": 0.818678,
+          "q25": 0.740554,
+          "q75": 0.915513,
+          "iqr": 0.174959,
+          "p05": 0.691252,
+          "p95": 0.986824
+        }
+      }
+    },
+    "b1_block_mean_target_c_all_ah_no_pb_poss": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "block_mean_clamp",
+      "target_col": "target_c_all_ah_no_pb_poss",
+      "description": "Block mean SpO2/Pulse vs Target C All A+H excl PB/POSSIBLE",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 25,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 42358,
+      "windows_sqe_rejected_or_degraded": 988,
+      "windows_evaluated_model_c": 41370,
+      "score_distribution": {
+        "n": 41370,
+        "null_count": 0,
+        "mean": 0.410589,
+        "std": 0.207964,
+        "median": 0.36352,
+        "q25": 0.248411,
+        "q75": 0.53847,
+        "iqr": 0.290059,
+        "p05": 0.145171,
+        "p95": 0.831311
+      },
+      "point_metrics_threshold_050": {
+        "n": 41370,
+        "pos": 10832,
+        "neg": 30538,
+        "prevalence": 0.2618,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 25610,
+          "fp": 4928,
+          "fn": 3452,
+          "tp": 7380
+        },
+        "auroc": 0.8381,
+        "auprc": 0.6837,
+        "sensitivity": 0.6813,
+        "specificity": 0.8386,
+        "precision": 0.5996,
+        "npv": 0.8812,
+        "f1": 0.6379,
+        "balanced_accuracy": 0.76,
+        "accuracy": 0.7974,
+        "brier_score": 0.1575,
+        "log_loss": 0.4918,
+        "ece_10bin": 0.151,
+        "calibration_slope": 1.4927,
+        "calibration_intercept": -0.7826,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 629,
+            "obs_pos_rate": 0.1479,
+            "mean_score": 0.0734
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 5209,
+            "obs_pos_rate": 0.0361,
+            "mean_score": 0.1625
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 9133,
+            "obs_pos_rate": 0.0632,
+            "mean_score": 0.25
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 8315,
+            "obs_pos_rate": 0.1281,
+            "mean_score": 0.3462
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5776,
+            "obs_pos_rate": 0.2647,
+            "mean_score": 0.4481
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 4546,
+            "obs_pos_rate": 0.4237,
+            "mean_score": 0.5466
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 2939,
+            "obs_pos_rate": 0.5611,
+            "mean_score": 0.6469
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 2212,
+            "obs_pos_rate": 0.7043,
+            "mean_score": 0.7459
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 1631,
+            "obs_pos_rate": 0.8253,
+            "mean_score": 0.8484
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 980,
+            "obs_pos_rate": 0.9194,
+            "mean_score": 0.9416
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.7956,
+            0.8745
+          ],
+          "auprc": [
+            0.5641,
+            0.7737
+          ],
+          "sensitivity": [
+            0.5663,
+            0.7696
+          ],
+          "specificity": [
+            0.7954,
+            0.8806
+          ],
+          "precision": [
+            0.5102,
+            0.6816
+          ],
+          "f1": [
+            0.553,
+            0.706
+          ],
+          "balanced_accuracy": [
+            0.711,
+            0.7983
+          ],
+          "brier_score": [
+            0.143,
+            0.1717
+          ],
+          "log_loss": [
+            0.4577,
+            0.5244
+          ],
+          "ece_10bin": [
+            0.1101,
+            0.1913
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 25,
+        "subject_auroc": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.832544,
+          "std": 0.07669,
+          "median": 0.839877,
+          "q25": 0.785762,
+          "q75": 0.899299,
+          "iqr": 0.113537,
+          "p05": 0.747779,
+          "p95": 0.916357
+        },
+        "subject_sensitivity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.612286,
+          "std": 0.254146,
+          "median": 0.717195,
+          "q25": 0.492424,
+          "q75": 0.805288,
+          "iqr": 0.312864,
+          "p05": 0.109637,
+          "p95": 0.873977
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.82396,
+          "std": 0.126505,
+          "median": 0.818678,
+          "q25": 0.740554,
+          "q75": 0.915513,
+          "iqr": 0.174959,
+          "p05": 0.691252,
+          "p95": 0.986824
+        }
+      }
+    },
+    "b1_block_mean_target_d_central_mixed": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "block_mean_clamp",
+      "target_col": "target_d_central_mixed",
+      "description": "Block mean SpO2/Pulse vs Target D Central/Mixed A+H",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 24,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 37009,
+      "windows_sqe_rejected_or_degraded": 647,
+      "windows_evaluated_model_c": 36362,
+      "score_distribution": {
+        "n": 36362,
+        "null_count": 0,
+        "mean": 0.381149,
+        "std": 0.192573,
+        "median": 0.33745,
+        "q25": 0.236129,
+        "q75": 0.491326,
+        "iqr": 0.255198,
+        "p05": 0.139642,
+        "p95": 0.774452
+      },
+      "point_metrics_threshold_050": {
+        "n": 36362,
+        "pos": 5650,
+        "neg": 30712,
+        "prevalence": 0.1554,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 25704,
+          "fp": 5008,
+          "fn": 1954,
+          "tp": 3696
+        },
+        "auroc": 0.8152,
+        "auprc": 0.5327,
+        "sensitivity": 0.6542,
+        "specificity": 0.8369,
+        "precision": 0.4246,
+        "npv": 0.9294,
+        "f1": 0.515,
+        "balanced_accuracy": 0.7455,
+        "accuracy": 0.8085,
+        "brier_score": 0.1545,
+        "log_loss": 0.4866,
+        "ece_10bin": 0.2275,
+        "calibration_slope": 1.324,
+        "calibration_intercept": -1.4248,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 613,
+            "obs_pos_rate": 0.1256,
+            "mean_score": 0.0737
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 5198,
+            "obs_pos_rate": 0.0298,
+            "mean_score": 0.1625
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 8984,
+            "obs_pos_rate": 0.0423,
+            "mean_score": 0.2498
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 7779,
+            "obs_pos_rate": 0.0665,
+            "mean_score": 0.3456
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5084,
+            "obs_pos_rate": 0.1623,
+            "mean_score": 0.4472
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 3631,
+            "obs_pos_rate": 0.274,
+            "mean_score": 0.5457
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 2127,
+            "obs_pos_rate": 0.3813,
+            "mean_score": 0.646
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 1413,
+            "obs_pos_rate": 0.5287,
+            "mean_score": 0.7449
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 925,
+            "obs_pos_rate": 0.6692,
+            "mean_score": 0.8466
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 608,
+            "obs_pos_rate": 0.8618,
+            "mean_score": 0.9416
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.7525,
+            0.8628
+          ],
+          "auprc": [
+            0.3558,
+            0.6707
+          ],
+          "sensitivity": [
+            0.5108,
+            0.7531
+          ],
+          "specificity": [
+            0.7947,
+            0.8786
+          ],
+          "precision": [
+            0.3072,
+            0.5293
+          ],
+          "f1": [
+            0.3984,
+            0.6093
+          ],
+          "balanced_accuracy": [
+            0.6827,
+            0.7906
+          ],
+          "brier_score": [
+            0.1369,
+            0.1707
+          ],
+          "log_loss": [
+            0.4454,
+            0.5238
+          ],
+          "ece_10bin": [
+            0.1854,
+            0.2671
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 24,
+        "subject_auroc": {
+          "n": 24,
+          "null_count": 0,
+          "mean": 0.8148,
+          "std": 0.089859,
+          "median": 0.821302,
+          "q25": 0.759221,
+          "q75": 0.880816,
+          "iqr": 0.121596,
+          "p05": 0.710641,
+          "p95": 0.936657
+        },
+        "subject_sensitivity": {
+          "n": 24,
+          "null_count": 0,
+          "mean": 0.609183,
+          "std": 0.260961,
+          "median": 0.640564,
+          "q25": 0.446053,
+          "q75": 0.809916,
+          "iqr": 0.363863,
+          "p05": 0.100956,
+          "p95": 0.868103
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.821374,
+          "std": 0.12546,
+          "median": 0.818678,
+          "q25": 0.740554,
+          "q75": 0.915513,
+          "iqr": 0.174959,
+          "p05": 0.690408,
+          "p95": 0.987032
+        }
+      }
+    },
+    "b1m_block_mask_gt100_target_b_all_ah": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "block_mean_mask",
+      "target_col": "target_b_all_ah",
+      "description": "Block mean SpO2 (>100 masked) vs Target B All A+H",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 25,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 42512,
+      "windows_sqe_rejected_or_degraded": 1004,
+      "windows_evaluated_model_c": 41508,
+      "score_distribution": {
+        "n": 41508,
+        "null_count": 0,
+        "mean": 0.411236,
+        "std": 0.208288,
+        "median": 0.364189,
+        "q25": 0.248759,
+        "q75": 0.539513,
+        "iqr": 0.290754,
+        "p05": 0.145287,
+        "p95": 0.833516
+      },
+      "point_metrics_threshold_050": {
+        "n": 41508,
+        "pos": 10970,
+        "neg": 30538,
+        "prevalence": 0.2643,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 25610,
+          "fp": 4928,
+          "fn": 3494,
+          "tp": 7476
+        },
+        "auroc": 0.838,
+        "auprc": 0.6861,
+        "sensitivity": 0.6815,
+        "specificity": 0.8386,
+        "precision": 0.6027,
+        "npv": 0.8799,
+        "f1": 0.6397,
+        "balanced_accuracy": 0.7601,
+        "accuracy": 0.7971,
+        "brier_score": 0.1576,
+        "log_loss": 0.4921,
+        "ece_10bin": 0.1492,
+        "calibration_slope": 1.4926,
+        "calibration_intercept": -0.7701,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 629,
+            "obs_pos_rate": 0.1479,
+            "mean_score": 0.0734
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 5214,
+            "obs_pos_rate": 0.037,
+            "mean_score": 0.1625
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 9143,
+            "obs_pos_rate": 0.0642,
+            "mean_score": 0.25
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 8323,
+            "obs_pos_rate": 0.1289,
+            "mean_score": 0.3462
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5795,
+            "obs_pos_rate": 0.2671,
+            "mean_score": 0.4481
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 4580,
+            "obs_pos_rate": 0.4279,
+            "mean_score": 0.5466
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 2949,
+            "obs_pos_rate": 0.5626,
+            "mean_score": 0.6469
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 2226,
+            "obs_pos_rate": 0.7062,
+            "mean_score": 0.7459
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 1658,
+            "obs_pos_rate": 0.8281,
+            "mean_score": 0.8483
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 991,
+            "obs_pos_rate": 0.9203,
+            "mean_score": 0.9415
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.7939,
+            0.8752
+          ],
+          "auprc": [
+            0.5662,
+            0.7747
+          ],
+          "sensitivity": [
+            0.566,
+            0.7702
+          ],
+          "specificity": [
+            0.7954,
+            0.8806
+          ],
+          "precision": [
+            0.5136,
+            0.6851
+          ],
+          "f1": [
+            0.5542,
+            0.7083
+          ],
+          "balanced_accuracy": [
+            0.7096,
+            0.799
+          ],
+          "brier_score": [
+            0.1432,
+            0.1718
+          ],
+          "log_loss": [
+            0.4578,
+            0.5246
+          ],
+          "ece_10bin": [
+            0.108,
+            0.1902
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 25,
+        "subject_auroc": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.833012,
+          "std": 0.076673,
+          "median": 0.841126,
+          "q25": 0.785013,
+          "q75": 0.899299,
+          "iqr": 0.114285,
+          "p05": 0.751218,
+          "p95": 0.916555
+        },
+        "subject_sensitivity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.612828,
+          "std": 0.254985,
+          "median": 0.71875,
+          "q25": 0.488834,
+          "q75": 0.807143,
+          "iqr": 0.318309,
+          "p05": 0.106345,
+          "p95": 0.875031
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.82396,
+          "std": 0.126505,
+          "median": 0.818678,
+          "q25": 0.740554,
+          "q75": 0.915513,
+          "iqr": 0.174959,
+          "p05": 0.691252,
+          "p95": 0.986824
+        }
+      }
+    },
+    "b2_decimate_target_a_obstr": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "decimate_first_clamp",
+      "target_col": "target_a_obstr",
+      "description": "First-sample decimation vs Target A Obstructive",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 25,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 37220,
+      "windows_sqe_rejected_or_degraded": 957,
+      "windows_evaluated_model_c": 36263,
+      "score_distribution": {
+        "n": 36263,
+        "null_count": 0,
+        "mean": 0.394369,
+        "std": 0.19096,
+        "median": 0.353146,
+        "q25": 0.24923,
+        "q75": 0.508062,
+        "iqr": 0.258832,
+        "p05": 0.149557,
+        "p95": 0.780733
+      },
+      "point_metrics_threshold_050": {
+        "n": 36263,
+        "pos": 5747,
+        "neg": 30516,
+        "prevalence": 0.1585,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 25227,
+          "fp": 5289,
+          "fn": 1598,
+          "tp": 4149
+        },
+        "auroc": 0.8546,
+        "auprc": 0.5683,
+        "sensitivity": 0.7219,
+        "specificity": 0.8267,
+        "precision": 0.4396,
+        "npv": 0.9404,
+        "f1": 0.5465,
+        "balanced_accuracy": 0.7743,
+        "accuracy": 0.8101,
+        "brier_score": 0.1544,
+        "log_loss": 0.4862,
+        "ece_10bin": 0.2359,
+        "calibration_slope": 1.6075,
+        "calibration_intercept": -1.4921,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 474,
+            "obs_pos_rate": 0.0738,
+            "mean_score": 0.075
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 4339,
+            "obs_pos_rate": 0.0106,
+            "mean_score": 0.1633
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 8672,
+            "obs_pos_rate": 0.0239,
+            "mean_score": 0.2501
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 8082,
+            "obs_pos_rate": 0.0684,
+            "mean_score": 0.3474
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5258,
+            "obs_pos_rate": 0.144,
+            "mean_score": 0.4474
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 3867,
+            "obs_pos_rate": 0.2762,
+            "mean_score": 0.5465
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 2398,
+            "obs_pos_rate": 0.4083,
+            "mean_score": 0.6465
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 1627,
+            "obs_pos_rate": 0.571,
+            "mean_score": 0.7467
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 1105,
+            "obs_pos_rate": 0.7357,
+            "mean_score": 0.8479
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 441,
+            "obs_pos_rate": 0.8163,
+            "mean_score": 0.9351
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.8111,
+            0.8881
+          ],
+          "auprc": [
+            0.4251,
+            0.6911
+          ],
+          "sensitivity": [
+            0.6,
+            0.8132
+          ],
+          "specificity": [
+            0.7812,
+            0.8724
+          ],
+          "precision": [
+            0.3361,
+            0.5432
+          ],
+          "f1": [
+            0.4446,
+            0.6348
+          ],
+          "balanced_accuracy": [
+            0.7196,
+            0.8132
+          ],
+          "brier_score": [
+            0.1362,
+            0.1717
+          ],
+          "log_loss": [
+            0.443,
+            0.5261
+          ],
+          "ece_10bin": [
+            0.1946,
+            0.2763
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 25,
+        "subject_auroc": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.853914,
+          "std": 0.058715,
+          "median": 0.851134,
+          "q25": 0.818823,
+          "q75": 0.891848,
+          "iqr": 0.073025,
+          "p05": 0.774449,
+          "p95": 0.9285
+        },
+        "subject_sensitivity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.639475,
+          "std": 0.258135,
+          "median": 0.707547,
+          "q25": 0.55102,
+          "q75": 0.827423,
+          "iqr": 0.276403,
+          "p05": 0.136471,
+          "p95": 0.914114
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.812164,
+          "std": 0.134286,
+          "median": 0.81551,
+          "q25": 0.71041,
+          "q75": 0.90566,
+          "iqr": 0.19525,
+          "p05": 0.660678,
+          "p95": 0.988601
+        }
+      }
+    },
+    "b2_decimate_target_b_all_ah": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "decimate_first_clamp",
+      "target_col": "target_b_all_ah",
+      "description": "First-sample decimation vs Target B All A+H",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 25,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 42512,
+      "windows_sqe_rejected_or_degraded": 1697,
+      "windows_evaluated_model_c": 40815,
+      "score_distribution": {
+        "n": 40815,
+        "null_count": 0,
+        "mean": 0.413384,
+        "std": 0.199786,
+        "median": 0.371607,
+        "q25": 0.257407,
+        "q75": 0.540119,
+        "iqr": 0.282711,
+        "p05": 0.152971,
+        "p95": 0.808371
+      },
+      "point_metrics_threshold_050": {
+        "n": 40815,
+        "pos": 10299,
+        "neg": 30516,
+        "prevalence": 0.2523,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 25227,
+          "fp": 5289,
+          "fn": 3300,
+          "tp": 6999
+        },
+        "auroc": 0.828,
+        "auprc": 0.6481,
+        "sensitivity": 0.6796,
+        "specificity": 0.8267,
+        "precision": 0.5696,
+        "npv": 0.8843,
+        "f1": 0.6197,
+        "balanced_accuracy": 0.7531,
+        "accuracy": 0.7896,
+        "brier_score": 0.1629,
+        "log_loss": 0.5053,
+        "ece_10bin": 0.1634,
+        "calibration_slope": 1.478,
+        "calibration_intercept": -0.8528,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 526,
+            "obs_pos_rate": 0.1654,
+            "mean_score": 0.0742
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 4466,
+            "obs_pos_rate": 0.0387,
+            "mean_score": 0.1633
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 9017,
+            "obs_pos_rate": 0.0612,
+            "mean_score": 0.2503
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 8539,
+            "obs_pos_rate": 0.1183,
+            "mean_score": 0.3477
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5979,
+            "obs_pos_rate": 0.2472,
+            "mean_score": 0.448
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 4742,
+            "obs_pos_rate": 0.4097,
+            "mean_score": 0.5472
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 3114,
+            "obs_pos_rate": 0.5443,
+            "mean_score": 0.647
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 2247,
+            "obs_pos_rate": 0.6894,
+            "mean_score": 0.7468
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 1522,
+            "obs_pos_rate": 0.8081,
+            "mean_score": 0.8477
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 663,
+            "obs_pos_rate": 0.8778,
+            "mean_score": 0.936
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.7838,
+            0.8662
+          ],
+          "auprc": [
+            0.5442,
+            0.7294
+          ],
+          "sensitivity": [
+            0.5686,
+            0.7684
+          ],
+          "specificity": [
+            0.7812,
+            0.8724
+          ],
+          "precision": [
+            0.4882,
+            0.6462
+          ],
+          "f1": [
+            0.5406,
+            0.6855
+          ],
+          "balanced_accuracy": [
+            0.7067,
+            0.7921
+          ],
+          "brier_score": [
+            0.1483,
+            0.1774
+          ],
+          "log_loss": [
+            0.4708,
+            0.5373
+          ],
+          "ece_10bin": [
+            0.1207,
+            0.204
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 25,
+        "subject_auroc": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.827209,
+          "std": 0.078209,
+          "median": 0.826017,
+          "q25": 0.786106,
+          "q75": 0.882125,
+          "iqr": 0.096019,
+          "p05": 0.746148,
+          "p95": 0.91189
+        },
+        "subject_sensitivity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.621099,
+          "std": 0.252677,
+          "median": 0.724265,
+          "q25": 0.511166,
+          "q75": 0.819742,
+          "iqr": 0.308576,
+          "p05": 0.121653,
+          "p95": 0.871907
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.812164,
+          "std": 0.134286,
+          "median": 0.81551,
+          "q25": 0.71041,
+          "q75": 0.90566,
+          "iqr": 0.19525,
+          "p05": 0.660678,
+          "p95": 0.988601
+        }
+      }
+    },
+    "b3_ecg_hr_target_a_obstr": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "ecg_hr_sensitivity",
+      "target_col": "target_a_obstr",
+      "description": "Exploratory 128 Hz ECG R-peak HR vs Target A Obstructive",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 24,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 37220,
+      "windows_sqe_rejected_or_degraded": 4790,
+      "windows_evaluated_model_c": 32430,
+      "score_distribution": {
+        "n": 32430,
+        "null_count": 0,
+        "mean": 0.479829,
+        "std": 0.209521,
+        "median": 0.44368,
+        "q25": 0.317953,
+        "q75": 0.625535,
+        "iqr": 0.307582,
+        "p05": 0.18928,
+        "p95": 0.874643
+      },
+      "point_metrics_threshold_050": {
+        "n": 32430,
+        "pos": 5442,
+        "neg": 26988,
+        "prevalence": 0.1678,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 18257,
+          "fp": 8731,
+          "fn": 847,
+          "tp": 4595
+        },
+        "auroc": 0.8447,
+        "auprc": 0.5597,
+        "sensitivity": 0.8444,
+        "specificity": 0.6765,
+        "precision": 0.3448,
+        "npv": 0.9557,
+        "f1": 0.4897,
+        "balanced_accuracy": 0.7604,
+        "accuracy": 0.7047,
+        "brier_score": 0.2051,
+        "log_loss": 0.6038,
+        "ece_10bin": 0.312,
+        "calibration_slope": 1.3462,
+        "calibration_intercept": -2.0461,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 256,
+            "obs_pos_rate": 0.0469,
+            "mean_score": 0.0764
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 1720,
+            "obs_pos_rate": 0.011,
+            "mean_score": 0.1615
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 5032,
+            "obs_pos_rate": 0.0155,
+            "mean_score": 0.2559
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 6596,
+            "obs_pos_rate": 0.0405,
+            "mean_score": 0.3506
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5500,
+            "obs_pos_rate": 0.0856,
+            "mean_score": 0.4476
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 4238,
+            "obs_pos_rate": 0.1536,
+            "mean_score": 0.5487
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 3401,
+            "obs_pos_rate": 0.2814,
+            "mean_score": 0.6471
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 2596,
+            "obs_pos_rate": 0.3983,
+            "mean_score": 0.7488
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 1932,
+            "obs_pos_rate": 0.5487,
+            "mean_score": 0.8483
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 1159,
+            "obs_pos_rate": 0.7705,
+            "mean_score": 0.9423
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.7927,
+            0.8827
+          ],
+          "auprc": [
+            0.4247,
+            0.6786
+          ],
+          "sensitivity": [
+            0.7406,
+            0.9139
+          ],
+          "specificity": [
+            0.5994,
+            0.7549
+          ],
+          "precision": [
+            0.2656,
+            0.4378
+          ],
+          "f1": [
+            0.4023,
+            0.5752
+          ],
+          "balanced_accuracy": [
+            0.7091,
+            0.7997
+          ],
+          "brier_score": [
+            0.1787,
+            0.2317
+          ],
+          "log_loss": [
+            0.5426,
+            0.6655
+          ],
+          "ece_10bin": [
+            0.2638,
+            0.3553
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 24,
+        "subject_auroc": {
+          "n": 24,
+          "null_count": 0,
+          "mean": 0.856708,
+          "std": 0.058917,
+          "median": 0.854457,
+          "q25": 0.812427,
+          "q75": 0.895445,
+          "iqr": 0.083018,
+          "p05": 0.771549,
+          "p95": 0.960578
+        },
+        "subject_sensitivity": {
+          "n": 24,
+          "null_count": 0,
+          "mean": 0.787965,
+          "std": 0.260102,
+          "median": 0.87135,
+          "q25": 0.806653,
+          "q75": 0.944759,
+          "iqr": 0.138106,
+          "p05": 0.30342,
+          "p95": 0.998339
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.64069,
+          "std": 0.215908,
+          "median": 0.602104,
+          "q25": 0.536467,
+          "q75": 0.830012,
+          "iqr": 0.293546,
+          "p05": 0.284679,
+          "p95": 0.966681
+        }
+      }
+    },
+    "b3_ecg_hr_target_b_all_ah": {
+      "status_banner": "EXPLORATORY UCDDB PILOT \u2014 NOT STRICT EXTERNAL MODEL VALIDATION",
+      "branch": "ecg_hr_sensitivity",
+      "target_col": "target_b_all_ah",
+      "description": "Exploratory 128 Hz ECG R-peak HR vs Target B All A+H",
+      "subjects_with_labeled_windows": 25,
+      "subjects_with_sqe_valid_windows": 25,
+      "subjects_with_positive_windows": 25,
+      "subjects_with_negative_windows": 25,
+      "windows_labeled_before_sqe": 42512,
+      "windows_sqe_rejected_or_degraded": 5742,
+      "windows_evaluated_model_c": 36770,
+      "score_distribution": {
+        "n": 36770,
+        "null_count": 0,
+        "mean": 0.502122,
+        "std": 0.216819,
+        "median": 0.472291,
+        "q25": 0.330487,
+        "q75": 0.660874,
+        "iqr": 0.330387,
+        "p05": 0.193916,
+        "p95": 0.894788
+      },
+      "point_metrics_threshold_050": {
+        "n": 36770,
+        "pos": 9782,
+        "neg": 26988,
+        "prevalence": 0.266,
+        "estimable": true,
+        "confusion_matrix": {
+          "tn": 18257,
+          "fp": 8731,
+          "fn": 1696,
+          "tp": 8086
+        },
+        "auroc": 0.8281,
+        "auprc": 0.6525,
+        "sensitivity": 0.8266,
+        "specificity": 0.6765,
+        "precision": 0.4808,
+        "npv": 0.915,
+        "f1": 0.608,
+        "balanced_accuracy": 0.7516,
+        "accuracy": 0.7164,
+        "brier_score": 0.1984,
+        "log_loss": 0.587,
+        "ece_10bin": 0.237,
+        "calibration_slope": 1.2904,
+        "calibration_intercept": -1.3922,
+        "ece_bins": [
+          {
+            "bin": "[0.0,0.1]",
+            "count": 282,
+            "obs_pos_rate": 0.1348,
+            "mean_score": 0.0768
+          },
+          {
+            "bin": "[0.1,0.2]",
+            "count": 1773,
+            "obs_pos_rate": 0.0406,
+            "mean_score": 0.1612
+          },
+          {
+            "bin": "[0.2,0.3]",
+            "count": 5140,
+            "obs_pos_rate": 0.0362,
+            "mean_score": 0.256
+          },
+          {
+            "bin": "[0.3,0.4]",
+            "count": 6830,
+            "obs_pos_rate": 0.0734,
+            "mean_score": 0.3506
+          },
+          {
+            "bin": "[0.4,0.5]",
+            "count": 5928,
+            "obs_pos_rate": 0.1517,
+            "mean_score": 0.4482
+          },
+          {
+            "bin": "[0.5,0.6]",
+            "count": 4894,
+            "obs_pos_rate": 0.2671,
+            "mean_score": 0.549
+          },
+          {
+            "bin": "[0.6,0.7]",
+            "count": 4201,
+            "obs_pos_rate": 0.4182,
+            "mean_score": 0.6477
+          },
+          {
+            "bin": "[0.7,0.8]",
+            "count": 3357,
+            "obs_pos_rate": 0.5347,
+            "mean_score": 0.7486
+          },
+          {
+            "bin": "[0.8,0.9]",
+            "count": 2652,
+            "obs_pos_rate": 0.6712,
+            "mean_score": 0.8484
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "count": 1713,
+            "obs_pos_rate": 0.8447,
+            "mean_score": 0.9441
+          }
+        ]
+      },
+      "patient_cluster_bootstrap_95ci": {
+        "bootstrap_seed": 42,
+        "requested_replicates": 2000,
+        "valid_replicates": 2000,
+        "invalid_single_class_replicates": 0,
+        "ci95": {
+          "auroc": [
+            0.7865,
+            0.8594
+          ],
+          "auprc": [
+            0.5474,
+            0.7376
+          ],
+          "sensitivity": [
+            0.7445,
+            0.8838
+          ],
+          "specificity": [
+            0.5994,
+            0.7549
+          ],
+          "precision": [
+            0.4001,
+            0.5678
+          ],
+          "f1": [
+            0.5332,
+            0.6751
+          ],
+          "balanced_accuracy": [
+            0.709,
+            0.7864
+          ],
+          "brier_score": [
+            0.1761,
+            0.2202
+          ],
+          "log_loss": [
+            0.5362,
+            0.6369
+          ],
+          "ece_10bin": [
+            0.1879,
+            0.2828
+          ]
+        }
+      },
+      "per_subject_distribution": {
+        "subjects_with_both_classes_for_auroc": 25,
+        "subject_auroc": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.812005,
+          "std": 0.109388,
+          "median": 0.828232,
+          "q25": 0.780962,
+          "q75": 0.892441,
+          "iqr": 0.111479,
+          "p05": 0.599421,
+          "p95": 0.908625
+        },
+        "subject_sensitivity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.776846,
+          "std": 0.247079,
+          "median": 0.856655,
+          "q25": 0.777778,
+          "q75": 0.928315,
+          "iqr": 0.150538,
+          "p05": 0.309281,
+          "p95": 0.979998
+        },
+        "subject_specificity": {
+          "n": 25,
+          "null_count": 0,
+          "mean": 0.64069,
+          "std": 0.215908,
+          "median": 0.602104,
+          "q25": 0.536467,
+          "q75": 0.830012,
+          "iqr": 0.293546,
+          "p05": 0.284679,
+          "p95": 0.966681
+        }
+      }
+    }
+  }
+}

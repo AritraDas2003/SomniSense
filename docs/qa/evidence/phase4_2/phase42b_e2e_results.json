@@ -1,0 +1,48 @@
+{
+  "backendUrl": "http://localhost:8081",
+  "frontendUrl": "http://localhost:5173",
+  "checks": {
+    "unauth_401_and_csrf_403": true,
+    "live_by_default_and_login": true,
+    "dashboard_light_and_dark_theme_toggle": true,
+    "rbac_admin_200_operator_403": true,
+    "patient_list_and_monitoring_workspace_entry": true,
+    "simulator_start_pause_resume_and_diagnostics": true,
+    "trends_and_availability_tab": true,
+    "ai_analysis_sqe_and_uncalibrated_score": true,
+    "session_device_tab_and_info_sheet": true,
+    "responsive_no_overflow": true,
+    "session_cancel_guard_end_and_poll_stop": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedApiResponses": [],
+  "viewports": {
+    "desktop": {
+      "sw": 1440,
+      "iw": 1440
+    },
+    "tablet": {
+      "sw": 820,
+      "iw": 820
+    },
+    "mobile": {
+      "sw": 390,
+      "iw": 390
+    }
+  },
+  "screenshots": [
+    "01_login.png",
+    "02_dashboard_light.png",
+    "03_dashboard_dark.png",
+    "04_monitoring_trends.png",
+    "05_monitoring_overview_with_prediction.png",
+    "06_monitoring_ai_analysis_sqe.png",
+    "07_monitoring_mobile_overview.png"
+  ],
+  "expectedAuthOrSimResourceLogs": [
+    "Failed to load resource: the server responded with a status of 401 ()",
+    "Failed to load resource: the server responded with a status of 401 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ]
+}

@@ -1,0 +1,63 @@
+=== SOMNISENSE DOCKER DIAGNOSTIC SUMMARY (READ-ONLY) ===
+
+--- 1. Docker & Compose Versions ---
+Client=29.9.3 Server=29.9.3 OS=linux/amd64
+Docker Compose version v5.7.1
+
+--- 2. Environment & Ignore Hygiene (No Values Displayed) ---
+.env.docker present: True
+.env.docker git-ignored: True
+backups/*.dump git-ignored: True
+
+--- 3. Compose Services & Restart Counts ---
+NAME                            IMAGE                         COMMAND                  SERVICE            CREATED        STATUS                   PORTS
+somnisense-ai-service-1         somnisense-ai-service         "uvicorn app.main:ap…"   ai-service         19 hours ago   Up 2 minutes (healthy)   8090/tcp
+somnisense-backend-1            somnisense-backend            "java -XX:MaxRAMPerc…"   backend            19 hours ago   Up 2 minutes (healthy)   8080/tcp
+somnisense-frontend-1           somnisense-frontend           "/docker-entrypoint.…"   frontend           19 hours ago   Up 2 minutes (healthy)   127.0.0.1:8088->8080/tcp
+somnisense-postgres-1           postgres:19.0-alpine3.23      "docker-entrypoint.s…"   postgres           19 hours ago   Up 2 minutes (healthy)   5432/tcp
+somnisense-simulator-worker-1   somnisense-simulator-worker   "uvicorn app.main:ap…"   simulator-worker   19 hours ago   Up 2 minutes (healthy)   8095/tcp
+  postgres: status=running health=healthy restarts=0 ports={"5432/tcp":null}
+  ai-service: status=running health=healthy restarts=0 ports={"8090/tcp":null}
+  simulator-worker: status=running health=healthy restarts=0 ports={"8095/tcp":null}
+  backend: status=running health=healthy restarts=0 ports={"8080/tcp":null}
+  frontend: status=running health=healthy restarts=0 ports={"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8088"}]}
+
+--- 4. Network & Persistent Volume ---
+Network: somnisense_somnisense-net (bridge)
+Volume: somnisense_postgres_data (local)
+
+--- 5. Application HTTP Health ---
+Frontend http://localhost:8088/healthz => 200
+Backend http://localhost:8088/api/v1/health => UP
+
+--- 6. Database Readiness & Record Counts ---
+/run/postgresql:5432 - accepting connections
+ users | patients | sessions | readings | predictions | flyway_ok 
+-------+----------+----------+----------+-------------+-----------
+     2 |        1 |        1 |       66 |           1 |         8
+(1 row)
+
+
+--- 7. Repository Git State ---
+Branch: stage4/continuous-monitoring-simulator
+HEAD:   63c0b30c876ede8d7e0c610d5bd92ecbad4d16b5
+Changed/untracked entries: 85
+
+--- Flyway Schema History ---
+installed_rank | version |              description               | type |                     script                     |  checksum   | success 
+----------------+---------+----------------------------------------+------+------------------------------------------------+-------------+---------
+              1 | 1       | baseline                               | SQL  | V1__baseline.sql                               | -2064544496 | t
+              2 | 2       | device assignment active uniqueness    | SQL  | V2__device_assignment_active_uniqueness.sql    |  -321084529 | t
+              3 | 3       | monitoring session active uniqueness   | SQL  | V3__monitoring_session_active_uniqueness.sql   |  1490086168 | t
+              4 | 4       | sensor reading indexes                 | SQL  | V4__sensor_reading_indexes.sql                 | -1529944287 | t
+              5 | 5       | predictions indexes and simulator runs | SQL  | V5__predictions_indexes_and_simulator_runs.sql |  1802550825 | t
+              6 | 6       | inference jobs and simulation leases   | SQL  | V6__inference_jobs_and_simulation_leases.sql   |  1163196432 | t
+              7 | 7       | phase3a late data and backfill         | SQL  | V7__phase3a_late_data_and_backfill.sql         |  1860828453 | t
+              8 | 8       | phase3c sensor quality metadata        | SQL  | V8__phase3c_sensor_quality_metadata.sql        |   219617837 | t
+(8 rows)
+
+--- Internal Readiness ---
+AI_READY:  {"status":"READY","modelVersion":"phase7_model_c:1.0.0","modelSha256":"faef00b08c6406bb0277c6ca05f15239acfc8365561d9c9a07eba3554939a6ca","schemaSha256":"c4d1b2e26a15569cef6328d8e4d06f5dc5677f0d8b74f709f30c104715d472f7","authConfigured":true}
+SIM_READY: {"status":"READY","workerInstanceId":"sim-worker-6e2b42ce","activeRuns":0,"databaseAccess":false}
+
+--- Compose Image IDs ---

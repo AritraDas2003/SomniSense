@@ -1,0 +1,1222 @@
+[
+  {
+    "status": " M",
+    "path": ".gitignore"
+  },
+  {
+    "status": " M",
+    "path": "ai-service/app/model_engine.py"
+  },
+  {
+    "status": " M",
+    "path": "ai-service/app/schemas.py"
+  },
+  {
+    "status": " M",
+    "path": "ai-service/app/signal_processing.py"
+  },
+  {
+    "status": " M",
+    "path": "ai-service/tests/test_artifact_and_parity.py"
+  },
+  {
+    "status": " M",
+    "path": "ai-service/tests/test_fastapi_sidecar.py"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/ai/config/AiSchedulerProperties.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/ai/dto/AiEvaluateWindowResponse.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/ai/service/SlidingWindowScheduler.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/ai/service/WindowEvaluationService.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/ingestion/dto/IngestionResult.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/ingestion/service/IngestionService.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/dto/PredictionResponse.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/dto/RecordPredictionCommand.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/entity/InferenceWindowJob.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/entity/Prediction.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/repository/InferenceWindowJobRepository.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/repository/PredictionRepository.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/service/InferenceJobService.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/service/PredictionService.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/reading/repository/SensorReadingRepository.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/java/com/somnisense/backend/session/repository/MonitoringSessionRepository.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/main/resources/application.properties"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/test/java/com/somnisense/backend/ai/SlidingWindowSchedulerIntegrationTest.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/test/java/com/somnisense/backend/prediction/InferenceJobServiceTest.java"
+  },
+  {
+    "status": " M",
+    "path": "backend/src/test/java/com/somnisense/backend/simulation/SimulationMigrationV6AndFencingTest.java"
+  },
+  {
+    "status": " M",
+    "path": "frontend/README.md"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/App.css"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/App.jsx"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/components/common/StatusBadge.jsx"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/components/layout/AppLayout.jsx"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/components/ui/button.jsx"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/index.css"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/main.jsx"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/pages/dashboard/DashboardPage.jsx"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/pages/patients/PatientDetailsPage.jsx"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/services/api/apiConfig.js"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/services/deviceService.js"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/services/patientService.js"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/test/PatientDetailsPage.test.jsx"
+  },
+  {
+    "status": " M",
+    "path": "frontend/src/test/StatusBadge.test.jsx"
+  },
+  {
+    "status": "??",
+    "path": ".env.docker.example"
+  },
+  {
+    "status": "??",
+    "path": "ai-service/.dockerignore"
+  },
+  {
+    "status": "??",
+    "path": "ai-service/Dockerfile"
+  },
+  {
+    "status": "??",
+    "path": "ai-service/app/sensor_quality.py"
+  },
+  {
+    "status": "??",
+    "path": "ai-service/tests/test_phase3a2_readiness_parity.py"
+  },
+  {
+    "status": "??",
+    "path": "ai-service/tests/test_phase3c_score_consistency.py"
+  },
+  {
+    "status": "??",
+    "path": "ai-service/tests/test_phase41_rolling_baseline_backfill.py"
+  },
+  {
+    "status": "??",
+    "path": "ai-service/tests/test_sensor_quality_engine.py"
+  },
+  {
+    "status": "??",
+    "path": "backend/.dockerignore"
+  },
+  {
+    "status": "??",
+    "path": "backend/Dockerfile"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/java/com/somnisense/backend/ai/dto/AiSensorQualitySummary.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/java/com/somnisense/backend/common/domain/SensorDataContract.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/dto/SensorQualityInfo.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/entity/InferenceJobKind.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/service/BackfillCoverageReadiness.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/service/BackfillEligibilityPolicy.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/java/com/somnisense/backend/prediction/service/BackfillObservability.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/resources/db/migration/V7__phase3a_late_data_and_backfill.sql"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/main/resources/db/migration/V8__phase3c_sensor_quality_metadata.sql"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/test/java/com/somnisense/backend/ai/Phase3a1ClosureAuditIntegrationTest.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/test/java/com/somnisense/backend/ai/Phase3a2FragmentedDeliveryIntegrationTest.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/test/java/com/somnisense/backend/ai/Phase3aLateDataBackfillIntegrationTest.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/test/java/com/somnisense/backend/ai/Phase41RollingBaselineBackfillAuditTest.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/test/java/com/somnisense/backend/ingestion/SensorDataContractAndIngestionTest.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/test/java/com/somnisense/backend/prediction/BackfillCoverageReadinessAndPolicyTest.java"
+  },
+  {
+    "status": "??",
+    "path": "backend/src/test/java/com/somnisense/backend/prediction/Phase3cScoreAndQualityPropagationTest.java"
+  },
+  {
+    "status": "??",
+    "path": "compose.yaml"
+  },
+  {
+    "status": "??",
+    "path": "docs/SYSTEM_STATUS_AND_SETUP.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/deployment/DATABASE_BACKUP_AND_RESTORE.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/deployment/DOCKER_ARCHITECTURE.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/deployment/DOCKER_SECURITY_AND_DATA_PERSISTENCE.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/deployment/DOCKER_SETUP_GUIDE.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/deployment/DOCKER_TROUBLESHOOTING.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/deployment/OPERATIONS_AND_HEALTH_MONITORING.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/ANTIGRAVITY_ACCOUNT_MIGRATION_ENVIRONMENT_PREFLIGHT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_MASTER_VALIDATION_SCORECARD.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3A_1_CLOSURE_AUDIT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3A_1_CONCURRENCY_TEST_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3A_2_BACKFILL_CONTRACT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3A_2_FRAGMENTED_DELIVERY_TEST_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3A_2_IMPLEMENTATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3A_IMPLEMENTATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3A_REGRESSION_TEST_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3A_SENSOR_CONTRACT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3B_SENSOR_QUALITY_ENGINE_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3B_SIGNAL_QUALITY_TEST_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3B_THRESHOLD_RATIONALE.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3C_1_LIVE_BROWSER_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3C_IMPLEMENTATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3C_SCORE_CONSISTENCY_TEST_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3C_UI_AND_API_CONTRACT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_A_DATASET_FEASIBILITY_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_A_DATA_ACQUISITION_PLAN.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_A_EXTERNAL_VALIDATION_PROTOCOL.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_A_LABEL_HARMONIZATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_A_MODEL_FEATURE_COMPATIBILITY_MATRIX.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_A_UCDDB_PILOT_READINESS_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_B_FEATURE_DISTRIBUTION_SHIFT_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_B_LABEL_SENSITIVITY_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_B_MODEL_OUTPUT_EXPLORATORY_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_B_NSRR_ACCESS_APPLICATION_SUPPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_B_SENSOR_QUALITY_EXTERNAL_AUDIT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_B_UCDDB_EXPLORATORY_PILOT_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_C_MESA_CONFIRMATORY_EVALUATION_PROTOCOL.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_C_MESA_DATASET_ACCESS_AND_READINESS_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_C_MESA_DATA_ACQUISITION_CHECKLIST.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_C_MESA_FEATURE_COMPATIBILITY_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_C_MESA_LABEL_HARMONIZATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_C_NSRR_APPLICATION_SUPPORT_MESA.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3D_C_PIPELINE_READINESS_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3E_HARDWARE_ADAPTER_CONTRACT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3E_PRE_HARDWARE_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3E_SENSOR_REPLAY_TEST_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PHASE_3E_STABILITY_SOAK_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PRE_HARDWARE_MODEL_C_IMPROVEMENT_ROADMAP.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_PRE_HARDWARE_READINESS_MATRIX.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2A_PYTHON_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2B_BACKEND_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2C_FRONTEND_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2D_LIVE_SERVICE_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2E_FULL_STACK_E2E_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2F_MODEL_C_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2G_EVIDENCE_RECONCILIATION_ADDENDUM.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2G_STRESS_PERFORMANCE_VALIDATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_STEP_2H_FINAL_SYSTEM_AUDIT_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/SOMNISENSE_SYSTEM_PRETEST_AUDIT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/01_dashboard_empty_desktop.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/02_dashboard_operator_desktop.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/03_dashboard_active_desktop_1440x900.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/04_dashboard_active_tablet_820x1180.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/05_dashboard_active_mobile_390x844.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/06_patient_details_boundary_desktop_1440x900.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/07_patient_details_quality_desktop_1440x900.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/08_patient_details_tablet_820x1180.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/09_patient_details_mobile_390x844.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3c1/10_patient_details_historical_null_desktop.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/mesa/dry_run_readiness.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/mesa/mesa_exception_policy.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/mesa/model_c_hash_manifest.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/phase3d_a_baseline_and_hashes.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_event_label_summary.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_exploratory_model_metrics.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_feature_distribution_summary.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_final_integrity_manifest.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_inventory_manifest.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_preprocessing_sensitivity.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_signal_probe_summary.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_sqe_window_summary.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_subject_level_summary.csv"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3d/ucddb_window_level_audit.csv"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3e/01_phase3e_dashboard_physical_active.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3e/02_phase3e_patient_osa_physical.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3e/03_phase3e_patient_b2_rejected.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3e/04_phase3e_patient_c1_backfill_recovered.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3e/05_phase3e_mobile_dashboard.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3e/phase3e_e2e_results.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase3e/phase3e_soak_results.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_1/backend_surefire_summary.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_1/phase4_1_soak_results.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_2/01_login.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_2/02_dashboard_light.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_2/03_dashboard_dark.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_2/04_monitoring_trends.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_2/05_monitoring_overview_with_prediction.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_2/06_monitoring_ai_analysis_sqe.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_2/07_monitoring_mobile_overview.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_2/phase42b_e2e_results.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_3a/container_after_restart_persisted.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_3a/container_ai_analysis_sqe.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_3a/phase43a_container_results.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_4/backup_and_restore_verification.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_4/doctor_diagnostics_output.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_4/gate2_live_verification.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/backend_surefire_summary.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/docker_e2e_browser_report.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/frontend_regression_summary.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/model_c_and_sqe_integrity.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/pretest_backup.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/pytest_ai_service.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/pytest_phase3d.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/pytest_phase3e.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/pytest_simulator_worker.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/recovery_doctor.txt"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/screenshots/01_login_desktop.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/screenshots/02_dashboard_desktop.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/screenshots/03_patient_ai_light_desktop.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/screenshots/04_patient_ai_dark_desktop.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/screenshots/05_patient_overview_tablet.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/screenshots/06_patient_overview_mobile.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/stability_10min_telemetry.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/stability_posttest_summary.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/phase4_5/workstream_d_scenario_sqe_matrix.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_01_login.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_02_dashboard_empty.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_03_dashboard_active.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_04_patient_normal.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_05_patient_severe_osa.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_06_prediction_history.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_07_degraded_signal.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_08_mobile_dashboard.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2e/step2e_09_mobile_patient.png"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2f/feature_schema_audit.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2f/latency_benchmark.csv"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2f/model_validation_summary.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2f/quality_gate_results.csv"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2g/reconciliation/phase_a_raw_audit_matrix.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2g/reconciliation/retest_forensic_results.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/evidence/step2g/step2g_raw_results.json"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4/SOMNISENSE_COMPREHENSIVE_TECHNICAL_AUDIT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4/SOMNISENSE_MODEL_C_LIMITATIONS_AND_ERROR_ANALYSIS.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4/SOMNISENSE_PHASE_4_RECOMMENDATIONS_AND_ACTION_PLAN.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4/SOMNISENSE_SENSOR_QUALITY_ENGINE_AUDIT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_1/SOMNISENSE_BACKEND_INTEGRATION_TEST_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_1/SOMNISENSE_ENDURANCE_AND_PROCESS_TELEMETRY_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_1/SOMNISENSE_PHASE_4_1_EXECUTION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_1/SOMNISENSE_PHASE_4_1_FINAL_REGRESSION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_1/SOMNISENSE_ROLLING_BASELINE_BACKFILL_INVESTIGATION.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_1/SOMNISENSE_SQE_SUCCESSOR_VERSION_AUDIT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_2/SOMNISENSE_PHASE_4_2A_FRONTEND_BRANCH_AUDIT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_2/SOMNISENSE_PHASE_4_2A_INTEGRATION_COMPATIBILITY_MATRIX.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_2/SOMNISENSE_PHASE_4_2B_API_AND_SECURITY_VERIFICATION.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_2/SOMNISENSE_PHASE_4_2B_FINAL_REGRESSION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_2/SOMNISENSE_PHASE_4_2B_FRONTEND_INTEGRATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_2/SOMNISENSE_PHASE_4_2B_THEME_AND_RESPONSIVE_UI_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_3/SOMNISENSE_PHASE_4_3_CONTAINER_BUILD_AND_STARTUP_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_3/SOMNISENSE_PHASE_4_3_DOCKER_IMPLEMENTATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_3/SOMNISENSE_PHASE_4_3_FINAL_REGRESSION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_3/SOMNISENSE_PHASE_4_3_SECURITY_AND_PERSISTENCE_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_3a/SOMNISENSE_PHASE_4_3A_DATABASE_HEALTH_AND_INTEGRITY_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_3a/SOMNISENSE_PHASE_4_3A_POSTGRESQL_REMEDIATION_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_3a/SOMNISENSE_PHASE_4_3A_POSTGRESQL_ROOT_CAUSE_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_4/SOMNISENSE_PHASE_4_4_BACKUP_AND_RECOVERY_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_4/SOMNISENSE_PHASE_4_4_DEPLOYMENT_READINESS_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_4/SOMNISENSE_PHASE_4_4_FINAL_ACCEPTANCE_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_4/SOMNISENSE_PHASE_4_4_TEAM_HANDOVER_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_5/SOMNISENSE_PHASE_4_5_DOCKER_E2E_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_5/SOMNISENSE_PHASE_4_5_ENVIRONMENT_RECOVERY_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_5/SOMNISENSE_PHASE_4_5_FINAL_ACCEPTANCE_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_5/SOMNISENSE_PHASE_4_5_REGRESSION_TEST_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_5/SOMNISENSE_PHASE_4_5_SECURITY_AND_API_CONTRACT_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_5/SOMNISENSE_PHASE_4_5_STABILITY_AND_PERFORMANCE_REPORT.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/qa/phase4_5/SOMNISENSE_RELEASE_CANDIDATE_MANIFEST.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/team/PROJECT_STATUS_AND_NEXT_STEPS.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/team/SOMNISENSE_DEMONSTRATION_RUNBOOK.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/team/TEAM_HANDOVER_GUIDE.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/team/TEAM_RELEASE_CHECKLIST.md"
+  },
+  {
+    "status": "??",
+    "path": "docs/team/TEAM_SECURITY_AND_CREDENTIAL_POLICY.md"
+  },
+  {
+    "status": "??",
+    "path": "frontend/.dockerignore"
+  },
+  {
+    "status": "??",
+    "path": "frontend/.env.example"
+  },
+  {
+    "status": "??",
+    "path": "frontend/Dockerfile"
+  },
+  {
+    "status": "??",
+    "path": "frontend/nginx.conf"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/PatientMonitoringWorkspace.jsx"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/components/MonitoringCharts.jsx"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/components/MonitoringInfoSheet.jsx"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/components/PredictionDetails.jsx"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/components/SimulatorControls.jsx"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/monitoring.css"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/monitoringConfig.js"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/monitoringData.js"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/features/monitoring/useLiveMonitoring.js"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/lib/predictionDisplay.js"
+  },
+  {
+    "status": "??",
+    "path": "frontend/src/test/predictionDisplay.test.js"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/backup.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/backup.sh"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/doctor.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/health-check.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/logs.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/setup.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/setup.sh"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/start.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/start.sh"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/status.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/stop.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/docker/stop.sh"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/__init__.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/__init__.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/mesa_edf_inventory.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/mesa_exceptions.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/mesa_label_harmonizer.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/mesa_oxstatus_parser.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/mesa_signal_reader.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/mesa_validation_runner.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/mesa_window_builder.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/mesa_xml_parser.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/mesa/test_phase3d_c_mesa_pipeline.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/run_ucddb_pilot.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/test_phase3d_ucddb_pipeline.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/ucddb_annotation_parser.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/ucddb_edf_reader.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/ucddb_feature_and_model_runner.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/ucddb_signal_preprocessor.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/ucddb_statistics.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3d/ucddb_window_builder.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3e/__init__.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3e/phase3e_e2e_runner.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3e/phase3e_soak_runner.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3e/physical_sensor_adapter.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3e/physical_sensor_replay.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3e/replay_scenarios.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3e/run_phase3e_live.ps1"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase3e/test_phase3e_adapter_and_replay.py"
+  },
+  {
+    "status": "??",
+    "path": "scripts/qa/phase4_1/run_phase4_1_backend_tests.ps1"
+  },
+  {
+    "status": "??",
+    "path": "simulator-worker/.dockerignore"
+  },
+  {
+    "status": "??",
+    "path": "simulator-worker/Dockerfile"
+  }
+]

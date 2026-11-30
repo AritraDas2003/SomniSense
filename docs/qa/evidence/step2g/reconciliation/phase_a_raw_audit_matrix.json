@@ -1,0 +1,93 @@
+{
+  "campaign_window_utc": {
+    "start": "2026-11-27T14:21:43.530831Z",
+    "end": "2026-11-27T14:54:39.120080Z"
+  },
+  "stages_recalculated": [
+    {
+      "stage": "STAGE_A_1",
+      "sessions": 1,
+      "sim_submitted": 90,
+      "db_readings": 90,
+      "reading_delta_db_minus_sim": 0,
+      "predictions": 3,
+      "jobs_created": 0,
+      "dashboard_p95_ms": 37.349,
+      "xact_commit": 729,
+      "xact_rollback": 0,
+      "deadlocks": 0
+    },
+    {
+      "stage": "STAGE_B_3",
+      "sessions": 3,
+      "sim_submitted": 268,
+      "db_readings": 270,
+      "reading_delta_db_minus_sim": 2,
+      "predictions": 9,
+      "jobs_created": 0,
+      "dashboard_p95_ms": 32.489,
+      "xact_commit": 1168,
+      "xact_rollback": 0,
+      "deadlocks": 0
+    },
+    {
+      "stage": "STAGE_C_7",
+      "sessions": 7,
+      "sim_submitted": 703,
+      "db_readings": 707,
+      "reading_delta_db_minus_sim": 4,
+      "predictions": 35,
+      "jobs_created": 0,
+      "dashboard_p95_ms": 40.75,
+      "xact_commit": 2492,
+      "xact_rollback": 0,
+      "deadlocks": 0
+    },
+    {
+      "stage": "STAGE_D_10",
+      "sessions": 10,
+      "sim_submitted": 1101,
+      "db_readings": 1103,
+      "reading_delta_db_minus_sim": 2,
+      "predictions": 53,
+      "jobs_created": 0,
+      "dashboard_p95_ms": 38.467,
+      "xact_commit": 3667,
+      "xact_rollback": 0,
+      "deadlocks": 0
+    }
+  ],
+  "soak_recalculated": {
+    "duration_s": 907.66,
+    "readings": 9090,
+    "predictions": 850,
+    "jobs_created": 0,
+    "sim_worker_db_access_field": 11,
+    "recalculated_soak_cpu_avg_pct": 12.29,
+    "recalculated_soak_cpu_peak_pct": 29.48,
+    "recalculated_soak_min_free_ram_mb": 5018.8
+  },
+  "reconciliation_totals": {
+    "patients": 62,
+    "devices": 62,
+    "sessions": 62,
+    "readings": 14701,
+    "predictions": 1177,
+    "pred_status_sum": 1177,
+    "jobs_total": 16,
+    "jobs_sum": 16,
+    "buffer_hit_pct": 99.9978,
+    "api_parity_mismatches": 62,
+    "api_preds_matched": 0
+  },
+  "ui1_finding5_flags": {
+    "finding5_ui_contains_50pct": false,
+    "finding5_ui_contains_normal": false
+  },
+  "retest_summary": {
+    "api_parity_matched": 66,
+    "api_parity_total": 66,
+    "physical_b_cases": 11,
+    "aggregation_c_cases": 5
+  }
+}

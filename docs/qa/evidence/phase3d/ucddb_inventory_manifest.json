@@ -1,0 +1,713 @@
+{
+  "dataset": "UCDDB",
+  "version": "1.0.0",
+  "source_url": "https://physionet.org/content/ucddb/1.0.0/",
+  "license": "Open Data Commons Attribution License v1.0 (ODC-By)",
+  "local_path": "datasets/external/ucddb/1.0.0 (git-ignored)",
+  "holter_excluded": true,
+  "downloaded_file_count": 77,
+  "sha256_failures": 0,
+  "unique_channel_layouts": [
+    [
+      [
+        "Lefteye",
+        "NV",
+        64.0
+      ],
+      [
+        "RightEye",
+        "NV",
+        64.0
+      ],
+      [
+        "EMG",
+        "NV",
+        64.0
+      ],
+      [
+        "C3A2",
+        "NV",
+        128.0
+      ],
+      [
+        "C4A1",
+        "NV",
+        128.0
+      ],
+      [
+        "ECG",
+        "NV",
+        128.0
+      ],
+      [
+        "SpO2",
+        "%",
+        8.0
+      ],
+      [
+        "Sound",
+        "",
+        8.0
+      ],
+      [
+        "Flow",
+        "L/min",
+        8.0
+      ],
+      [
+        "Sum",
+        "",
+        8.0
+      ],
+      [
+        "ribcage",
+        "",
+        8.0
+      ],
+      [
+        "abdo",
+        "",
+        8.0
+      ],
+      [
+        "BodyPos",
+        "",
+        8.0
+      ],
+      [
+        "Pulse",
+        "1/min",
+        8.0
+      ]
+    ],
+    [
+      [
+        "Lefteye",
+        "NV",
+        64.0
+      ],
+      [
+        "RightEye",
+        "NV",
+        64.0
+      ],
+      [
+        "EMG",
+        "NV",
+        64.0
+      ],
+      [
+        "C3A2",
+        "NV",
+        128.0
+      ],
+      [
+        "C4A1",
+        "NV",
+        128.0
+      ],
+      [
+        "ECG",
+        "NV",
+        128.0
+      ],
+      [
+        "SpO2",
+        "%",
+        8.0
+      ],
+      [
+        "Soud",
+        "",
+        8.0
+      ],
+      [
+        "Flow",
+        "L/min",
+        8.0
+      ],
+      [
+        "Sum",
+        "",
+        8.0
+      ],
+      [
+        "ribcage",
+        "",
+        8.0
+      ],
+      [
+        "abdo",
+        "",
+        8.0
+      ],
+      [
+        "BodyPos",
+        "",
+        8.0
+      ],
+      [
+        "Pulse",
+        "1/min",
+        8.0
+      ]
+    ],
+    [
+      [
+        "Lefteye",
+        "NV",
+        64.0
+      ],
+      [
+        "RightEye",
+        "NV",
+        64.0
+      ],
+      [
+        "EMG",
+        "NV",
+        64.0
+      ],
+      [
+        "C3A2",
+        "NV",
+        128.0
+      ],
+      [
+        "C4A1",
+        "NV",
+        128.0
+      ],
+      [
+        "Right leg",
+        "NV",
+        64.0
+      ],
+      [
+        "ECG",
+        "NV",
+        128.0
+      ],
+      [
+        "Left leg",
+        "NV",
+        64.0
+      ],
+      [
+        "SpO2",
+        "%",
+        8.0
+      ],
+      [
+        "Sound",
+        "",
+        8.0
+      ],
+      [
+        "Flow",
+        "L/min",
+        8.0
+      ],
+      [
+        "Sum",
+        "",
+        8.0
+      ],
+      [
+        "ribcage",
+        "",
+        8.0
+      ],
+      [
+        "abdo",
+        "",
+        8.0
+      ],
+      [
+        "BodyPos",
+        "",
+        8.0
+      ],
+      [
+        "Pulse",
+        "1/min",
+        8.0
+      ]
+    ]
+  ],
+  "event_type_totals": {
+    "HYP-C": 1076,
+    "HYP-O": 1433,
+    "APNEA-O": 216,
+    "HYP-M": 114,
+    "APNEA-M": 136,
+    "POSSIBLE": 19,
+    "APNEA-C": 343,
+    "PB": 91
+  },
+  "stage_code_totals": {
+    "0": 4707,
+    "2": 3403,
+    "3": 6985,
+    "4": 673,
+    "5": 1990,
+    "1": 3016,
+    "8": 15
+  },
+  "pbcs_totals": {
+    "E": 19,
+    "T  PB": 91
+  },
+  "recordings": [
+    {
+      "subject_id": "ucddb002",
+      "edf_start_date": "01.01.02",
+      "edf_start_time": "00.11.04",
+      "edf_total_seconds": 22470.0,
+      "stage_epochs": 748,
+      "stage_total_seconds": 22440.0,
+      "edf_minus_stage_seconds": 30.0,
+      "resp_event_count": 124,
+      "first_event_clock": "00:29:13",
+      "last_event_clock": "05:05:49",
+      "spo2_hz": 8.0,
+      "spo2_min": 3.766,
+      "spo2_max": 98.066,
+      "spo2_pct_below_50": 0.1619,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb003",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.07.50",
+      "edf_total_seconds": 26478.0,
+      "stage_epochs": 882,
+      "stage_total_seconds": 26460.0,
+      "edf_minus_stage_seconds": 18.0,
+      "resp_event_count": 306,
+      "first_event_clock": "00:33:02",
+      "last_event_clock": "06:21:11",
+      "spo2_hz": 8.0,
+      "spo2_min": -0.379,
+      "spo2_max": 97.9,
+      "spo2_pct_below_50": 0.0656,
+      "spo2_pct_zero_or_neg": 0.0255,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb005",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.28.42",
+      "edf_total_seconds": 24798.0,
+      "stage_epochs": 826,
+      "stage_total_seconds": 24780.0,
+      "edf_minus_stage_seconds": 18.0,
+      "resp_event_count": 57,
+      "first_event_clock": "23:32:39",
+      "last_event_clock": "04:11:15",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.0,
+      "spo2_max": 100.056,
+      "spo2_pct_below_50": 0.6543,
+      "spo2_pct_zero_or_neg": 0.6533,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb006",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.57.14",
+      "edf_total_seconds": 24267.0,
+      "stage_epochs": 808,
+      "stage_total_seconds": 24240.0,
+      "edf_minus_stage_seconds": 27.0,
+      "resp_event_count": 222,
+      "first_event_clock": "00:12:51",
+      "last_event_clock": "06:40:07",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.0,
+      "spo2_max": 95.034,
+      "spo2_pct_below_50": 2.6595,
+      "spo2_pct_zero_or_neg": 2.6002,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb007",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.30.22",
+      "edf_total_seconds": 24405.0,
+      "stage_epochs": 813,
+      "stage_total_seconds": 24390.0,
+      "edf_minus_stage_seconds": 15.0,
+      "resp_event_count": 74,
+      "first_event_clock": "00:04:14",
+      "last_event_clock": "06:15:02",
+      "spo2_hz": 8.0,
+      "spo2_min": 2.937,
+      "spo2_max": 96.976,
+      "spo2_pct_below_50": 0.0077,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb008",
+      "edf_start_date": "01.01.02",
+      "edf_start_time": "23.29.11",
+      "edf_total_seconds": 23041.0,
+      "stage_epochs": 768,
+      "stage_total_seconds": 23040.0,
+      "edf_minus_stage_seconds": 1.0,
+      "resp_event_count": 20,
+      "first_event_clock": "00:18:20",
+      "last_event_clock": "05:31:18",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.0,
+      "spo2_max": 96.147,
+      "spo2_pct_below_50": 4.8278,
+      "spo2_pct_zero_or_neg": 4.8262,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb009",
+      "edf_start_date": "01.01.02",
+      "edf_start_time": "22.35.22",
+      "edf_total_seconds": 27759.0,
+      "stage_epochs": 925,
+      "stage_total_seconds": 27750.0,
+      "edf_minus_stage_seconds": 9.0,
+      "resp_event_count": 77,
+      "first_event_clock": "23:51:14",
+      "last_event_clock": "06:14:26",
+      "spo2_hz": 8.0,
+      "spo2_min": 2.89,
+      "spo2_max": 96.858,
+      "spo2_pct_below_50": 0.0005,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb010",
+      "edf_start_date": "01.01.02",
+      "edf_start_time": "22.51.18",
+      "edf_total_seconds": 27211.0,
+      "stage_epochs": 907,
+      "stage_total_seconds": 27210.0,
+      "edf_minus_stage_seconds": 1.0,
+      "resp_event_count": 234,
+      "first_event_clock": "23:17:56",
+      "last_event_clock": "05:52:02",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.071,
+      "spo2_max": 97.9,
+      "spo2_pct_below_50": 0.0175,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb011",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "22.47.38",
+      "edf_total_seconds": 27030.0,
+      "stage_epochs": 900,
+      "stage_total_seconds": 27000.0,
+      "edf_minus_stage_seconds": 30.0,
+      "resp_event_count": 35,
+      "first_event_clock": "00:05:54",
+      "last_event_clock": "05:36:29",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.071,
+      "spo2_max": 97.876,
+      "spo2_pct_below_50": 0.0509,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb012",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.23.21",
+      "edf_total_seconds": 25941.0,
+      "stage_epochs": 864,
+      "stage_total_seconds": 25920.0,
+      "edf_minus_stage_seconds": 21.0,
+      "resp_event_count": 153,
+      "first_event_clock": "00:08:04",
+      "last_event_clock": "06:27:10",
+      "spo2_hz": 8.0,
+      "spo2_min": -0.379,
+      "spo2_max": 97.853,
+      "spo2_pct_below_50": 8.1218,
+      "spo2_pct_zero_or_neg": 0.0154,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb013",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.44.00",
+      "edf_total_seconds": 24333.0,
+      "stage_epochs": 811,
+      "stage_total_seconds": 24330.0,
+      "edf_minus_stage_seconds": 3.0,
+      "resp_event_count": 65,
+      "first_event_clock": "01:26:34",
+      "last_event_clock": "06:02:03",
+      "spo2_hz": 8.0,
+      "spo2_min": 2.084,
+      "spo2_max": 97.947,
+      "spo2_pct_below_50": 0.1808,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb014",
+      "edf_start_date": "01.01.02",
+      "edf_start_time": "23.37.59",
+      "edf_total_seconds": 23239.0,
+      "stage_epochs": 774,
+      "stage_total_seconds": 23220.0,
+      "edf_minus_stage_seconds": 19.0,
+      "resp_event_count": 183,
+      "first_event_clock": "00:05:25",
+      "last_event_clock": "05:58:46",
+      "spo2_hz": 8.0,
+      "spo2_min": 2.132,
+      "spo2_max": 97.853,
+      "spo2_pct_below_50": 0.9305,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb015",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.02.45",
+      "edf_total_seconds": 27488.0,
+      "stage_epochs": 916,
+      "stage_total_seconds": 27480.0,
+      "edf_minus_stage_seconds": 8.0,
+      "resp_event_count": 37,
+      "first_event_clock": "00:01:41",
+      "last_event_clock": "06:11:44",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.0,
+      "spo2_max": 96.953,
+      "spo2_pct_below_50": 2.1878,
+      "spo2_pct_zero_or_neg": 1.7135,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb017",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.16.05",
+      "edf_total_seconds": 23684.0,
+      "stage_epochs": 789,
+      "stage_total_seconds": 23670.0,
+      "edf_minus_stage_seconds": 14.0,
+      "resp_event_count": 68,
+      "first_event_clock": "00:40:51",
+      "last_event_clock": "05:30:40",
+      "spo2_hz": 8.0,
+      "spo2_min": 2.061,
+      "spo2_max": 97.829,
+      "spo2_pct_below_50": 0.7315,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb018",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.49.02",
+      "edf_total_seconds": 24685.0,
+      "stage_epochs": 822,
+      "stage_total_seconds": 24660.0,
+      "edf_minus_stage_seconds": 25.0,
+      "resp_event_count": 9,
+      "first_event_clock": "04:44:53",
+      "last_event_clock": "06:01:27",
+      "spo2_hz": 8.0,
+      "spo2_min": 3.032,
+      "spo2_max": 98.161,
+      "spo2_pct_below_50": 0.3697,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb019",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.30.33",
+      "edf_total_seconds": 25573.0,
+      "stage_epochs": 852,
+      "stage_total_seconds": 25560.0,
+      "edf_minus_stage_seconds": 13.0,
+      "resp_event_count": 105,
+      "first_event_clock": "00:09:43",
+      "last_event_clock": "06:31:27",
+      "spo2_hz": 8.0,
+      "spo2_min": -0.332,
+      "spo2_max": 100.221,
+      "spo2_pct_below_50": 0.3431,
+      "spo2_pct_zero_or_neg": 0.3402,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb020",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.48.21",
+      "edf_total_seconds": 22586.0,
+      "stage_epochs": 752,
+      "stage_total_seconds": 22560.0,
+      "edf_minus_stage_seconds": 26.0,
+      "resp_event_count": 73,
+      "first_event_clock": "00:22:11",
+      "last_event_clock": "06:03:04",
+      "spo2_hz": 8.0,
+      "spo2_min": 2.179,
+      "spo2_max": 100.032,
+      "spo2_pct_below_50": 0.0675,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb021",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "22.52.05",
+      "edf_total_seconds": 27409.0,
+      "stage_epochs": 913,
+      "stage_total_seconds": 27390.0,
+      "edf_minus_stage_seconds": 19.0,
+      "resp_event_count": 80,
+      "first_event_clock": "23:21:47",
+      "last_event_clock": "06:07:28",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.0,
+      "spo2_max": 100.198,
+      "spo2_pct_below_50": 0.986,
+      "spo2_pct_zero_or_neg": 0.9851,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb022",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "23.35.05",
+      "edf_total_seconds": 23640.0,
+      "stage_epochs": 787,
+      "stage_total_seconds": 23610.0,
+      "edf_minus_stage_seconds": 30.0,
+      "resp_event_count": 29,
+      "first_event_clock": "01:16:28",
+      "last_event_clock": "05:59:53",
+      "spo2_hz": 8.0,
+      "spo2_min": 1.942,
+      "spo2_max": 97.876,
+      "spo2_pct_below_50": 1.5408,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb023",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "22.55.51",
+      "edf_total_seconds": 25850.0,
+      "stage_epochs": 861,
+      "stage_total_seconds": 25830.0,
+      "edf_minus_stage_seconds": 20.0,
+      "resp_event_count": 192,
+      "first_event_clock": "23:26:09",
+      "last_event_clock": "05:56:48",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.0,
+      "spo2_max": 98.919,
+      "spo2_pct_below_50": 1.6543,
+      "spo2_pct_zero_or_neg": 1.265,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb024",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "22.58.02",
+      "edf_total_seconds": 27250.0,
+      "stage_epochs": 908,
+      "stage_total_seconds": 27240.0,
+      "edf_minus_stage_seconds": 10.0,
+      "resp_event_count": 155,
+      "first_event_clock": "23:30:27",
+      "last_event_clock": "06:00:24",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.0,
+      "spo2_max": 98.161,
+      "spo2_pct_below_50": 0.0702,
+      "spo2_pct_zero_or_neg": 0.0367,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb025",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "00.25.37",
+      "edf_total_seconds": 21350.0,
+      "stage_epochs": 711,
+      "stage_total_seconds": 21330.0,
+      "edf_minus_stage_seconds": 20.0,
+      "resp_event_count": 436,
+      "first_event_clock": "00:31:29",
+      "last_event_clock": "06:18:57",
+      "spo2_hz": 8.0,
+      "spo2_min": 2.156,
+      "spo2_max": 99.842,
+      "spo2_pct_below_50": 0.1224,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb026",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "22.58.13",
+      "edf_total_seconds": 25160.0,
+      "stage_epochs": 838,
+      "stage_total_seconds": 25140.0,
+      "edf_minus_stage_seconds": 20.0,
+      "resp_event_count": 85,
+      "first_event_clock": "23:15:33",
+      "last_event_clock": "05:54:51",
+      "spo2_hz": 8.0,
+      "spo2_min": 3.577,
+      "spo2_max": 98.113,
+      "spo2_pct_below_50": 0.3453,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb027",
+      "edf_start_date": "01.01.03",
+      "edf_start_time": "22.56.30",
+      "edf_total_seconds": 26791.0,
+      "stage_epochs": 893,
+      "stage_total_seconds": 26790.0,
+      "edf_minus_stage_seconds": 1.0,
+      "resp_event_count": 410,
+      "first_event_clock": "23:14:11",
+      "last_event_clock": "06:09:13",
+      "spo2_hz": 8.0,
+      "spo2_min": 0.071,
+      "spo2_max": 98.658,
+      "spo2_pct_below_50": 0.028,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    },
+    {
+      "subject_id": "ucddb028",
+      "edf_start_date": "01.01.02",
+      "edf_start_time": "00.29.08",
+      "edf_total_seconds": 21660.0,
+      "stage_epochs": 721,
+      "stage_total_seconds": 21630.0,
+      "edf_minus_stage_seconds": 30.0,
+      "resp_event_count": 199,
+      "first_event_clock": "01:06:26",
+      "last_event_clock": "06:27:35",
+      "spo2_hz": 8.0,
+      "spo2_min": 3.743,
+      "spo2_max": 98.895,
+      "spo2_pct_below_50": 7.5629,
+      "spo2_pct_zero_or_neg": 0.0,
+      "sha256_rec_verified": true
+    }
+  ]
+}

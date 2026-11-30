@@ -1,0 +1,73 @@
+{
+  "actualDurationSec": 609.84,
+  "ipv4DirectHealthLatencyMs": [
+    50.07,
+    15.69,
+    2.75,
+    28.78,
+    16.0
+  ],
+  "localhostHealthLatencyMs": [
+    2078.98,
+    2068.61,
+    2041.51,
+    2052.33,
+    2071.58
+  ],
+  "sqeStatusesSeen": [
+    "TRUSTWORTHY"
+  ],
+  "pgActiveConnectionsRange": [
+    11,
+    11
+  ],
+  "containerSummary": {
+    "somnisense-postgres-1": {
+      "firstCpu": "0.24%",
+      "lastCpu": "0.13%",
+      "maxCpu": "0.68%",
+      "firstMem": "71.53MiB / 11.5GiB",
+      "lastMem": "70.93MiB / 11.5GiB",
+      "allHealthy": true,
+      "maxRestarts": 0
+    },
+    "somnisense-backend-1": {
+      "firstCpu": "8.40%",
+      "lastCpu": "0.53%",
+      "maxCpu": "15.69%",
+      "firstMem": "459.4MiB / 11.5GiB",
+      "lastMem": "465.4MiB / 11.5GiB",
+      "allHealthy": true,
+      "maxRestarts": 0
+    },
+    "somnisense-ai-service-1": {
+      "firstCpu": "0.13%",
+      "lastCpu": "0.12%",
+      "maxCpu": "19.33%",
+      "firstMem": "182.9MiB / 11.5GiB",
+      "lastMem": "184.7MiB / 11.5GiB",
+      "allHealthy": true,
+      "maxRestarts": 0
+    },
+    "somnisense-simulator-worker-1": {
+      "firstCpu": "0.74%",
+      "lastCpu": "0.70%",
+      "maxCpu": "20.03%",
+      "firstMem": "88.03MiB / 11.5GiB",
+      "lastMem": "87.5MiB / 11.5GiB",
+      "allHealthy": true,
+      "maxRestarts": 0
+    },
+    "somnisense-frontend-1": {
+      "firstCpu": "0.00%",
+      "lastCpu": "0.00%",
+      "maxCpu": "0.00%",
+      "firstMem": "23.17MiB / 11.5GiB",
+      "lastMem": "23.61MiB / 11.5GiB",
+      "allHealthy": true,
+      "maxRestarts": 0
+    }
+  },
+  "postTestDbCounts": "6,5,4,890,66,8",
+  "patientBreakdown": "patient_code |       alias       | sessions | readings \n--------------+-------------------+----------+----------\n PT-UBAPY9YJ  | Docker-Sim-966500 |        1 |       66\n PT-896V4JQR  | QA45-E2E-162301   |        0 |        0\n PT-9QK3QB22  | QA45-E2E-162455   |        1 |      136\n PT-7FFKPP9W  | QA45-E2E-162744   |        1 |       69\n PT-TFNGW2DQ  | QA45-STAB-163016  |        1 |      619\n(5 rows)"
+}

@@ -1,0 +1,22 @@
+BASH_SYNTAX_OK: scripts/docker/backup.sh
+--- Backup Archive Verified via pg_restore --list ---
+Archive Name: somnisense_db_20261129_212308.dump
+Size Bytes:   44464
+Timestamp:    2026-11-29T21:23:08.9138981+05:30
+TOC Items:    85
+pg_restore --list exit code: 0
+
+--- Isolated Temporary DB Restore (somnisense_restore_verify_tmp) ---
+pg_restore exit code: 0
+Temporary DB counts after restore:
+users | patients | sessions | readings | predictions | flyway_ok 
+-------+----------+----------+----------+-------------+-----------
+     2 |        1 |        1 |       66 |           1 |         8
+(1 row)
+Temporary DB dropped cleanly: true
+
+--- Live Active DB Verification (somnisense_db untouched) ---
+users | patients | sessions | readings | predictions | flyway_ok 
+-------+----------+----------+----------+-------------+-----------
+     2 |        1 |        1 |       66 |           1 |         8
+(1 row)

@@ -1,0 +1,788 @@
+{
+  "campaign_step": "Step 2F \u2014 Comprehensive Model C Validation and Evaluation",
+  "execution_timestamp_utc": "2026-11-27T12:39:07.950051+00:00",
+  "repository": "SomniSense_Team",
+  "git_branch": "stage4/continuous-monitoring-simulator",
+  "git_commit_baseline": "63c0b30c876ede8d7e0c610d5bd92ecbad4d16b5",
+  "verdict": "STEP 2F TECHNICAL PASS \u2014 PREDICTIVE VALIDATION NOT VERIFIED",
+  "model_contract": "phase7_model_c:1.0.0",
+  "environment": {
+    "python_version": "3.14.10",
+    "scikit_learn_version": "1.9.1",
+    "numpy_version": "2.5.3",
+    "pandas_version": "3.0.5"
+  },
+  "artifact_integrity": {
+    "all_5_hashes_match_before_and_after": true,
+    "hashes_sha256": {
+      "feature_schema.json": "C4D1B2E26A15569CEF6328D8E4D06F5DC5677F0D8B74F709F30C104715D472F7",
+      "inference.py": "EEAE1F80AFF0CC477398CD7B1A3D9BE3C7E5D2B4C8EE775E1EDD284BD87928BB",
+      "model_c_pipeline.joblib": "FAEF00B08C6406BB0277C6CA05F15239ACFC8365561D9C9A07EBA3554939A6CA",
+      "model_manifest.json": "14D63230374DF51179BFD7694B70D4C9B19226311D7D57D7A2D006D9F2481418",
+      "model_metadata.json": "02304CC6C5FA958D818BF899AB067C74D01C7D1A97580C63BAF2AB669CF5A714"
+    }
+  },
+  "parameter_immutability": {
+    "imputer_statistics": true,
+    "scaler_mean": true,
+    "scaler_scale": true,
+    "scaler_var": true,
+    "classifier_coef": true,
+    "classifier_intercept": true,
+    "classifier_classes": true,
+    "classifier_n_iter": true
+  },
+  "existing_ai_service_pytest": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "feature_contract_audit": {
+    "feature_count": 16,
+    "exact_16_match_all_sources": true,
+    "pipeline_n_features_in": 16,
+    "validation_rejects_missing_extra_bool_inf": true
+  },
+  "model_structure": {
+    "engine_ready": true,
+    "model_version_contract": "phase7_model_c:1.0.0",
+    "pipeline_steps": [
+      "imputer",
+      "scaler",
+      "classifier"
+    ],
+    "imputer_class": "SimpleImputer",
+    "imputer_strategy": "median",
+    "imputer_dim": [
+      16
+    ],
+    "scaler_class": "StandardScaler",
+    "scaler_with_mean": true,
+    "scaler_with_std": true,
+    "scaler_dim": [
+      16
+    ],
+    "classifier_class": "LogisticRegression",
+    "classifier_params": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "random_state": 42,
+      "l1_ratio": 0.0
+    },
+    "classifier_classes": [
+      0,
+      1
+    ],
+    "classifier_coef_shape": [
+      1,
+      16
+    ],
+    "classifier_intercept": 0.2877293864654034,
+    "classifier_n_iter": [
+      81
+    ],
+    "has_predict_proba": true,
+    "n_features_in": 16,
+    "all_parameters_finite": true,
+    "metadata_max_abs_diff": {
+      "imputer_statistics": 0.0,
+      "scaler_mean": 0.0,
+      "scaler_scale": 0.0,
+      "classifier_coef": 0.0,
+      "classifier_intercept": 0.0
+    }
+  },
+  "signal_processing": {
+    "grid_shape": 360,
+    "causal_context_seconds": 360,
+    "window_duration_seconds": 60,
+    "baseline_buffer_seconds": 300,
+    "spo2_valid_range": [
+      50.0,
+      100.0
+    ],
+    "hr_valid_range": [
+      30.0,
+      220.0
+    ],
+    "shuffled_order_bitwise_equal": true,
+    "duplicate_subsecond_last_write_wins": true,
+    "duplicate_received_at_tiebreak": true,
+    "boundary_start_included": true,
+    "boundary_359_999_included": true,
+    "boundary_null_overwrite_behavior": {
+      "bucket10_spo2_is_nan": true,
+      "bucket10_hr": 66.0
+    },
+    "missing_bucket_stays_nan": true,
+    "spo2_sanitization_bounds": {
+      "49.9": null,
+      "50.0": 50.0,
+      "100.0": 100.0,
+      "100.1": null,
+      "None": null,
+      "dash": null,
+      "bool": null,
+      "inf": null
+    },
+    "hr_sanitization_bounds": {
+      "29.9": null,
+      "30.0": 30.0,
+      "220.0": 220.0,
+      "220.1": null,
+      "None": null,
+      "empty": null,
+      "bool": null,
+      "nan": null
+    },
+    "future_contamination_zero_leakage": true,
+    "rolling_baseline_causal_prefix_identical": true,
+    "cold_baseline_all_nan_in_60s": true,
+    "cold_baseline_still_valid_via_imputer": {
+      "predictionStatus": "COMPLETED",
+      "inputQualityStatus": "VALID",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.112236
+    }
+  },
+  "reproducibility_and_direct_parity": {
+    "normal_baseline": {
+      "direct_pipeline_prob": 0.1689915910088227,
+      "inference_helper_prob": 0.1689915910088227,
+      "model_engine_confidenceScore": 0.168992,
+      "abs_diff_helper_vs_direct": 0.0,
+      "abs_diff_engine_rounded_vs_direct": 4.0899117731418855e-07,
+      "within_1e_9_unrounded": true,
+      "within_rounding_5e_7_engine": true,
+      "predictedClass": "NORMAL",
+      "predictionStatus": "COMPLETED",
+      "inputQualityStatus": "VALID",
+      "repeat_runs": 120,
+      "bit_identical_across_120_runs": true
+    },
+    "desaturation_heavy": {
+      "direct_pipeline_prob": 0.6932220420264052,
+      "inference_helper_prob": 0.6932220420264052,
+      "model_engine_confidenceScore": 0.693222,
+      "abs_diff_helper_vs_direct": 0.0,
+      "abs_diff_engine_rounded_vs_direct": 4.202640524475498e-08,
+      "within_1e_9_unrounded": true,
+      "within_rounding_5e_7_engine": true,
+      "predictedClass": "APNEA_EVENT",
+      "predictionStatus": "NEEDS_REVIEW",
+      "inputQualityStatus": "VALID",
+      "repeat_runs": 120,
+      "bit_identical_across_120_runs": true
+    },
+    "irregular_hr": {
+      "direct_pipeline_prob": 0.8492079222911393,
+      "inference_helper_prob": 0.8492079222911393,
+      "model_engine_confidenceScore": 0.849208,
+      "abs_diff_helper_vs_direct": 0.0,
+      "abs_diff_engine_rounded_vs_direct": 7.770886067959282e-08,
+      "within_1e_9_unrounded": true,
+      "within_rounding_5e_7_engine": true,
+      "predictedClass": "APNEA_EVENT",
+      "predictionStatus": "NEEDS_REVIEW",
+      "inputQualityStatus": "VALID",
+      "repeat_runs": 120,
+      "bit_identical_across_120_runs": true
+    },
+    "mixed_valid": {
+      "direct_pipeline_prob": 0.3617298641704462,
+      "inference_helper_prob": 0.3617298641704462,
+      "model_engine_confidenceScore": 0.36173,
+      "abs_diff_helper_vs_direct": 0.0,
+      "abs_diff_engine_rounded_vs_direct": 1.358295537712273e-07,
+      "within_1e_9_unrounded": true,
+      "within_rounding_5e_7_engine": true,
+      "predictedClass": "NORMAL",
+      "predictionStatus": "COMPLETED",
+      "inputQualityStatus": "VALID",
+      "repeat_runs": 120,
+      "bit_identical_across_120_runs": true
+    }
+  },
+  "threshold_verification": {
+    "decision_threshold": 0.5,
+    "positive_class_index": 1,
+    "classes": [
+      0,
+      1
+    ],
+    "operator": "probability >= 0.50 -> 1 (APNEA_EVENT / NEEDS_REVIEW)",
+    "boundary_vectors": {
+      "below_low": {
+        "target_logit": -2.0,
+        "spo2_min_adjusted": 94.6279890306226,
+        "probability": 0.11920292202211707,
+        "prediction": 0,
+        "expected_prediction_ge_050": 0,
+        "operator_ge_verified": true,
+        "finite_in_unit_interval": true
+      },
+      "just_below_threshold": {
+        "target_logit": -1e-06,
+        "spo2_min_adjusted": 92.04234482722653,
+        "probability": 0.49999975000000085,
+        "prediction": 0,
+        "expected_prediction_ge_050": 0,
+        "operator_ge_verified": true,
+        "finite_in_unit_interval": true
+      },
+      "exact_zero_logit": {
+        "target_logit": 0.0,
+        "spo2_min_adjusted": 92.04234353440378,
+        "probability": 0.5000000000000002,
+        "prediction": 1,
+        "expected_prediction_ge_050": 1,
+        "operator_ge_verified": true,
+        "finite_in_unit_interval": true
+      },
+      "just_above_threshold": {
+        "target_logit": 1e-06,
+        "spo2_min_adjusted": 92.04234224158104,
+        "probability": 0.5000002499999996,
+        "prediction": 1,
+        "expected_prediction_ge_050": 1,
+        "operator_ge_verified": true,
+        "finite_in_unit_interval": true
+      },
+      "above_high": {
+        "target_logit": 2.0,
+        "spo2_min_adjusted": 89.45669803818498,
+        "probability": 0.8807970779778819,
+        "prediction": 1,
+        "expected_prediction_ge_050": 1,
+        "operator_ge_verified": true,
+        "finite_in_unit_interval": true
+      }
+    },
+    "mock_exact_0_50": {
+      "probability": 0.5,
+      "prediction": 1
+    },
+    "mock_0_499999": {
+      "probability": 0.499999,
+      "prediction": 0
+    },
+    "rounding_order_observation": {
+      "raw_prob": 0.4999996,
+      "returned_confidenceScore": 0.5,
+      "returned_predictedClass": "NORMAL",
+      "returned_predictionStatus": "COMPLETED",
+      "note": "Binary prediction uses unrounded float64 probability prior to round(..., 6) for API serialization."
+    },
+    "natural_signal_sweep": [
+      {
+        "desat_depth_pct": 0.0,
+        "predictedClass": "NORMAL",
+        "predictionStatus": "COMPLETED",
+        "confidenceScore": 0.093025
+      },
+      {
+        "desat_depth_pct": 3.0,
+        "predictedClass": "NORMAL",
+        "predictionStatus": "COMPLETED",
+        "confidenceScore": 0.340637
+      },
+      {
+        "desat_depth_pct": 5.0,
+        "predictedClass": "NORMAL",
+        "predictionStatus": "COMPLETED",
+        "confidenceScore": 0.429763
+      },
+      {
+        "desat_depth_pct": 7.0,
+        "predictedClass": "APNEA_EVENT",
+        "predictionStatus": "NEEDS_REVIEW",
+        "confidenceScore": 0.564186
+      },
+      {
+        "desat_depth_pct": 8.0,
+        "predictedClass": "APNEA_EVENT",
+        "predictionStatus": "NEEDS_REVIEW",
+        "confidenceScore": 0.616242
+      },
+      {
+        "desat_depth_pct": 9.0,
+        "predictedClass": "APNEA_EVENT",
+        "predictionStatus": "NEEDS_REVIEW",
+        "confidenceScore": 0.653409
+      },
+      {
+        "desat_depth_pct": 11.0,
+        "predictedClass": "APNEA_EVENT",
+        "predictionStatus": "NEEDS_REVIEW",
+        "confidenceScore": 0.727481
+      },
+      {
+        "desat_depth_pct": 14.0,
+        "predictedClass": "APNEA_EVENT",
+        "predictionStatus": "NEEDS_REVIEW",
+        "confidenceScore": 0.793596
+      }
+    ]
+  },
+  "quality_gate_summary": {
+    "total_cases": 14,
+    "passed_cases": 14,
+    "degraded_and_rejected_inference_calls": 0
+  },
+  "robustness_cases": [
+    {
+      "scenario": "sim_normal_sleep_CLEAN",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.247451,
+      "rejectionReason": null,
+      "runtime_ms": 8.6483
+    },
+    {
+      "scenario": "sim_normal_sleep_DEFAULT",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.247451,
+      "rejectionReason": null,
+      "runtime_ms": 13.6672
+    },
+    {
+      "scenario": "sim_severe_osa_CLEAN",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "NEEDS_REVIEW",
+      "predictedClass": "APNEA_EVENT",
+      "confidenceScore": 0.961809,
+      "rejectionReason": null,
+      "runtime_ms": 8.7966
+    },
+    {
+      "scenario": "sim_moderate_hypopnea_NOISY",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.222578,
+      "rejectionReason": null,
+      "runtime_ms": 10.9377
+    },
+    {
+      "scenario": "sim_cheyne_stokes_csa_CLEAN",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "NEEDS_REVIEW",
+      "predictedClass": "APNEA_EVENT",
+      "confidenceScore": 0.738541,
+      "rejectionReason": null,
+      "runtime_ms": 8.481
+    },
+    {
+      "scenario": "sim_normal_sleep_TRANSIENT_DROPOUT_win1",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.265747,
+      "rejectionReason": null,
+      "runtime_ms": 12.1441
+    },
+    {
+      "scenario": "sim_normal_sleep_DEGRADED",
+      "inputQualityStatus": "DEGRADED",
+      "feature_completeness": "12/16",
+      "inference_occurred": false,
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "rejectionReason": "SPO2:SENSITIVITY_ONLY_COVERAGE_55PCT;HR:SENSITIVITY_ONLY_COVERAGE_55PCT",
+      "runtime_ms": 1.8656
+    },
+    {
+      "scenario": "sim_normal_sleep_PROLONGED_DISCONNECT_early",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.247435,
+      "rejectionReason": null,
+      "runtime_ms": 13.87
+    },
+    {
+      "scenario": "gaussian_and_pink_stress",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "NEEDS_REVIEW",
+      "predictedClass": "APNEA_EVENT",
+      "confidenceScore": 0.681552,
+      "rejectionReason": null,
+      "runtime_ms": 18.4721
+    },
+    {
+      "scenario": "custom_transient_gap_inside_win",
+      "inputQualityStatus": "DEGRADED",
+      "feature_completeness": "16/16",
+      "inference_occurred": false,
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "rejectionReason": "SPO2:SENSITIVITY_ONLY_GAP_10S;HR:SENSITIVITY_ONLY_GAP_10S",
+      "runtime_ms": 5.4494
+    },
+    {
+      "scenario": "custom_extended_disconnect_inside_win",
+      "inputQualityStatus": "REJECTED",
+      "feature_completeness": "16/16",
+      "inference_occurred": false,
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "rejectionReason": "SPO2:REJECT_GAP_DOMINATED_25S;HR:REJECT_GAP_DOMINATED_25S",
+      "runtime_ms": 5.9259
+    },
+    {
+      "scenario": "isolated_out_of_range_outliers_2samples",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.119984,
+      "rejectionReason": null,
+      "runtime_ms": 8.0404
+    },
+    {
+      "scenario": "irregular_subsecond_2hz_sampling",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.10288,
+      "rejectionReason": null,
+      "runtime_ms": 9.9093
+    },
+    {
+      "scenario": "irregular_0_5hz_sampling",
+      "inputQualityStatus": "DEGRADED",
+      "feature_completeness": "12/16",
+      "inference_occurred": false,
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "rejectionReason": "SPO2:SENSITIVITY_ONLY_COVERAGE_50PCT;HR:SENSITIVITY_ONLY_COVERAGE_50PCT",
+      "runtime_ms": 0.5335
+    },
+    {
+      "scenario": "partial_channel_missing_hr",
+      "inputQualityStatus": "REJECTED",
+      "feature_completeness": "8/16",
+      "inference_occurred": false,
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "rejectionReason": "HR:REJECT_EMPTY",
+      "runtime_ms": 7.2263
+    },
+    {
+      "scenario": "partial_channel_missing_spo2",
+      "inputQualityStatus": "REJECTED",
+      "feature_completeness": "8/16",
+      "inference_occurred": false,
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "rejectionReason": "SPO2:REJECT_EMPTY",
+      "runtime_ms": 0.8959
+    },
+    {
+      "scenario": "edge_validity_lower_bounds_spo2_50_hr_30",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 6e-06,
+      "rejectionReason": null,
+      "runtime_ms": 8.726
+    },
+    {
+      "scenario": "edge_validity_upper_bounds_spo2_100_hr_220",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.003757,
+      "rejectionReason": null,
+      "runtime_ms": 8.9445
+    },
+    {
+      "scenario": "constant_flatline_normal",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.119984,
+      "rejectionReason": null,
+      "runtime_ms": 10.2246
+    },
+    {
+      "scenario": "constant_flatline_low_spo2",
+      "inputQualityStatus": "VALID",
+      "feature_completeness": "16/16",
+      "inference_occurred": true,
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.09907,
+      "rejectionReason": null,
+      "runtime_ms": 8.0895
+    }
+  ],
+  "calibration_audit": {
+    "pipeline_has_calibration_stage": false,
+    "calibration_established": false,
+    "statement": "Probability calibration has not been established.",
+    "historical_oof_calibration_diagnostics": {
+      "calibration_slope": 0.859357,
+      "calibration_intercept": -0.034045,
+      "ece_10bins_uniform": 0.080328,
+      "deciles": [
+        {
+          "bin": "0.0-0.1",
+          "count": 1948,
+          "mean_predicted_prob": 0.0853,
+          "observed_positive_freq": 0.0595,
+          "diff_obs_minus_pred": -0.0257
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 13953,
+          "mean_predicted_prob": 0.1524,
+          "observed_positive_freq": 0.0892,
+          "diff_obs_minus_pred": -0.0632
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 14883,
+          "mean_predicted_prob": 0.2515,
+          "observed_positive_freq": 0.1867,
+          "diff_obs_minus_pred": -0.0648
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 13343,
+          "mean_predicted_prob": 0.347,
+          "observed_positive_freq": 0.333,
+          "diff_obs_minus_pred": -0.014
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 9346,
+          "mean_predicted_prob": 0.4471,
+          "observed_positive_freq": 0.5171,
+          "diff_obs_minus_pred": 0.07
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 6972,
+          "mean_predicted_prob": 0.5478,
+          "observed_positive_freq": 0.7166,
+          "diff_obs_minus_pred": 0.1688
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 5928,
+          "mean_predicted_prob": 0.6499,
+          "observed_positive_freq": 0.8347,
+          "diff_obs_minus_pred": 0.1848
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 6259,
+          "mean_predicted_prob": 0.7512,
+          "observed_positive_freq": 0.876,
+          "diff_obs_minus_pred": 0.1248
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 7412,
+          "mean_predicted_prob": 0.8524,
+          "observed_positive_freq": 0.8648,
+          "diff_obs_minus_pred": 0.0124
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 16615,
+          "mean_predicted_prob": 0.9637,
+          "observed_positive_freq": 0.8504,
+          "diff_obs_minus_pred": -0.1132
+        }
+      ]
+    }
+  },
+  "independent_labelled_data_audit": {
+    "team_repo_dataset_files_count": 0,
+    "independent_labelled_validation_set_available": false,
+    "predictive_accuracy_verdict": "NOT VERIFIED \u2014 NO SUITABLE INDEPENDENT LABELLED VALIDATION SET AVAILABLE",
+    "sibling_prototype_all_50_patients_used_in_final_fit": true,
+    "historical_oof_development_metrics_provenance_only": {
+      "auroc": 0.850019,
+      "auprc": 0.817601,
+      "sensitivity": 0.728342,
+      "specificity": 0.847304,
+      "precision": 0.832839,
+      "f1_score": 0.777094,
+      "balanced_accuracy": 0.787823,
+      "accuracy": 0.786528,
+      "brier_score": 0.160477,
+      "log_loss": 0.523337
+    },
+    "resubstitution_development_metrics_provenance_only": {
+      "auroc": 0.862096,
+      "auprc": 0.838145,
+      "accuracy": 0.793894,
+      "brier_score": 0.154181,
+      "log_loss": 0.494162
+    }
+  },
+  "api_parity_and_auth": {
+    "ready_payload": {
+      "status": "READY",
+      "modelVersion": "phase7_model_c:1.0.0",
+      "modelSha256": "faef00b08c6406bb0277c6ca05f15239acfc8365561d9c9a07eba3554939a6ca",
+      "schemaSha256": "c4d1b2e26a15569cef6328d8e4d06f5dc5677f0d8b74f709f30c104715d472f7",
+      "authConfigured": true
+    },
+    "health_check": {
+      "status": "UP",
+      "service": "somnisense-ai"
+    },
+    "missing_key_status": 401,
+    "wrong_key_status": 401,
+    "invalid_window_duration_status": 400,
+    "naive_timestamp_status": 400,
+    "degraded_http_status": "REJECTED",
+    "degraded_http_quality": "DEGRADED",
+    "parity": {
+      "normal_valid": {
+        "direct_pipeline_prob": 0.1689915910088227,
+        "inference_helper_prob": 0.1689915910088227,
+        "model_engine_confidenceScore": 0.168992,
+        "http_api_confidenceScore": 0.168992,
+        "model_engine_class": "NORMAL",
+        "http_api_class": "NORMAL",
+        "exact_engine_api_parity": true,
+        "correlation_echoed": true
+      },
+      "apnea_valid": {
+        "direct_pipeline_prob": 0.6932220420264052,
+        "inference_helper_prob": 0.6932220420264052,
+        "model_engine_confidenceScore": 0.693222,
+        "http_api_confidenceScore": 0.693222,
+        "model_engine_class": "APNEA_EVENT",
+        "http_api_class": "APNEA_EVENT",
+        "exact_engine_api_parity": true,
+        "correlation_echoed": true
+      }
+    }
+  },
+  "latency_benchmarks": {
+    "cold_model_engine_init_ms": 3.92,
+    "uvicorn_startup_to_ready_ms": 2168.7,
+    "first_direct_inference_ms": 0.769,
+    "first_http_evaluate_ms": 13.3647,
+    "direct_inference_500_calls": {
+      "count": 500,
+      "min_ms": 0.2395,
+      "mean_ms": 0.5573,
+      "median_ms": 0.6263,
+      "p90_ms": 0.7893,
+      "p95_ms": 0.9401,
+      "p99_ms": 1.3409,
+      "max_ms": 1.4512,
+      "std_ms": 0.2256,
+      "throughput_per_sec": 1794.5
+    },
+    "model_engine_evaluate_200_calls": {
+      "count": 200,
+      "min_ms": 7.6083,
+      "mean_ms": 12.8664,
+      "median_ms": 12.5041,
+      "p90_ms": 17.5277,
+      "p95_ms": 18.095,
+      "p99_ms": 21.2499,
+      "max_ms": 23.9722,
+      "std_ms": 3.4324,
+      "throughput_per_sec": 77.7
+    },
+    "http_sequential_150_calls": {
+      "count": 150,
+      "min_ms": 9.0025,
+      "mean_ms": 15.3616,
+      "median_ms": 13.0176,
+      "p90_ms": 22.5453,
+      "p95_ms": 24.5245,
+      "p99_ms": 28.149,
+      "max_ms": 78.8967,
+      "std_ms": 7.3159,
+      "throughput_per_sec": 65.0
+    },
+    "http_server_processing_time_reported_ms": {
+      "count": 150,
+      "min_ms": 7.0,
+      "mean_ms": 10.9267,
+      "median_ms": 9.0,
+      "p90_ms": 17.0,
+      "p95_ms": 19.0,
+      "p99_ms": 21.51,
+      "max_ms": 23.0,
+      "std_ms": 4.4633
+    },
+    "http_concurrent_4workers_40calls": {
+      "count": 40,
+      "min_ms": 22.4458,
+      "mean_ms": 51.3343,
+      "median_ms": 49.4099,
+      "p90_ms": 76.9156,
+      "p95_ms": 84.0362,
+      "p99_ms": 88.2973,
+      "max_ms": 89.4222,
+      "std_ms": 17.7724,
+      "ok_count": 40,
+      "total_count": 40,
+      "parity_exact_across_threads": true,
+      "wall_time_ms": 641.9,
+      "throughput_per_sec": 62.3
+    }
+  },
+  "acceptance_gates": {
+    "Gate_A_Artifact_Integrity": "PASS",
+    "Gate_B_Model_Architecture": "PASS",
+    "Gate_C_Feature_Contract": "PASS",
+    "Gate_D_Signal_Processing": "PASS",
+    "Gate_E_Inference_Reproducibility": "PASS",
+    "Gate_F_Quality_Gate": "PASS",
+    "Gate_G_Probability_and_Threshold": "PASS",
+    "Gate_H_Robustness": "PASS_WITH_OBSERVATIONS",
+    "Gate_I_Calibration": "NOT_ESTABLISHED",
+    "Gate_J_Independent_Predictive_Performance": "NOT_VERIFIED",
+    "Gate_K_API_Parity": "PASS",
+    "Gate_L_Performance": "PASS",
+    "Gate_M_Immutability": "PASS"
+  }
+}

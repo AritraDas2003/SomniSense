@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\LORD\Downloads\Minor_Project\SomniSense\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LORD\Downloads\Minor_Project\SomniSense_Team
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+scripts/qa/phase3e/test_phase3e_adapter_and_replay.py::test_adapter_contract_bounds_and_payload_mapping PASSED [ 33%]
+scripts/qa/phase3e/test_phase3e_adapter_and_replay.py::test_seeded_replay_is_bit_deterministic_and_preserves_counts PASSED [ 66%]
+scripts/qa/phase3e/test_phase3e_adapter_and_replay.py::test_scenario_library_b1_through_b8_and_gap_lengths PASSED [100%]
+
+============================== 3 passed in 0.20s ==============================

@@ -1,0 +1,1915 @@
+{
+  "testType": "Controlled 10-minute synthetic monitoring stability test (NOT a 120-minute endurance test)",
+  "startedUtc": "2026-11-30T11:00:37Z",
+  "finishedUtc": "2026-11-30T11:10:59Z",
+  "actualDurationSec": 609.84,
+  "qaRecordsCreated": {
+    "patientCode": "PT-TFNGW2DQ",
+    "patientAlias": "QA45-STAB-163016",
+    "deviceCode": "DEV-QA45-STAB-163016",
+    "sessionCode": "SES-20261130-URU9JR",
+    "sessionId": "db36e244-c337-4b98-99f6-410d4227e0b6"
+  },
+  "summary": {
+    "sampleCount": 31,
+    "totalPollRequests": 124,
+    "http5xxErrors": 0,
+    "finalSessionReadings": 619,
+    "finalSessionPredictions": 56,
+    "simulatorReadyAfterStop": {
+      "status": "READY",
+      "workerInstanceId": "sim-worker-6e2b42ce",
+      "activeRuns": 0,
+      "databaseAccess": false
+    },
+    "originalDemoPatientReadingsIntact": 66,
+    "maxContainerRestarts": 0
+  },
+  "samples": [
+    {
+      "elapsedSec": 0.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2048.07,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2058.23,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2085.54,
+      "pgReadings": 15,
+      "pgPredictions": 0,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.17MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "8.40%",
+          "memUsage": "459.4MiB / 11.5GiB",
+          "memPerc": "3.90%",
+          "pids": "68"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.24%",
+          "memUsage": "71.53MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "182.9MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.74%",
+          "memUsage": "88.03MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 20.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2083.58,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2048.32,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2079.77,
+      "pgReadings": 35,
+      "pgPredictions": 0,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.65MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "1.67%",
+          "memUsage": "460MiB / 11.5GiB",
+          "memPerc": "3.91%",
+          "pids": "66"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.24%",
+          "memUsage": "72.26MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.12%",
+          "memUsage": "181.8MiB / 11.5GiB",
+          "memPerc": "1.54%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.79%",
+          "memUsage": "88.21MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 40.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2063.47,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2083.73,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2081.47,
+      "pgReadings": 55,
+      "pgPredictions": 0,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "21.93MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "1.15%",
+          "memUsage": "460.2MiB / 11.5GiB",
+          "memPerc": "3.91%",
+          "pids": "66"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.25%",
+          "memUsage": "72.26MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "183MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "2.20%",
+          "memUsage": "88.55MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 60.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2053.78,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2067.62,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2080.38,
+      "pgReadings": 75,
+      "pgPredictions": 2,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.73MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "3.46%",
+          "memUsage": "460.6MiB / 11.5GiB",
+          "memPerc": "3.91%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.45%",
+          "memUsage": "73.24MiB / 11.5GiB",
+          "memPerc": "0.62%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.52%",
+          "memUsage": "182MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.71%",
+          "memUsage": "88.76MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 80.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2046.4,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2074.94,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2068.5,
+      "pgReadings": 95,
+      "pgPredictions": 4,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.61MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "7.25%",
+          "memUsage": "460.2MiB / 11.5GiB",
+          "memPerc": "3.91%",
+          "pids": "69"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.61%",
+          "memUsage": "70.4MiB / 11.5GiB",
+          "memPerc": "0.60%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.59%",
+          "memUsage": "182.8MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.85%",
+          "memUsage": "88.36MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 100.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2041.29,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2062.92,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2068.02,
+      "pgReadings": 115,
+      "pgPredictions": 6,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.99MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "5.71%",
+          "memUsage": "460.5MiB / 11.5GiB",
+          "memPerc": "3.91%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.46%",
+          "memUsage": "70.88MiB / 11.5GiB",
+          "memPerc": "0.60%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.55%",
+          "memUsage": "182.5MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.86%",
+          "memUsage": "88.74MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 120.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2047.81,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2075.56,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2067.6,
+      "pgReadings": 135,
+      "pgPredictions": 8,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.73MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "1.91%",
+          "memUsage": "460.9MiB / 11.5GiB",
+          "memPerc": "3.91%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.38%",
+          "memUsage": "71.33MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.56%",
+          "memUsage": "182.5MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.75%",
+          "memUsage": "87.98MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 140.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2058.12,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2060.88,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2051.95,
+      "pgReadings": 155,
+      "pgPredictions": 10,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.39MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.01%",
+          "memUsage": "461.3MiB / 11.5GiB",
+          "memPerc": "3.92%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.39%",
+          "memUsage": "71.39MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.61%",
+          "memUsage": "182.2MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.72%",
+          "memUsage": "89.45MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 160.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2057.43,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2079.32,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2056.67,
+      "pgReadings": 175,
+      "pgPredictions": 12,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.93MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "13.27%",
+          "memUsage": "462.4MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "70"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.68%",
+          "memUsage": "69.08MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.63%",
+          "memUsage": "181.7MiB / 11.5GiB",
+          "memPerc": "1.54%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.72%",
+          "memUsage": "89.84MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 180.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2065.93,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2083.93,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2066.27,
+      "pgReadings": 195,
+      "pgPredictions": 14,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.35MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "1.61%",
+          "memUsage": "461.7MiB / 11.5GiB",
+          "memPerc": "3.92%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.56%",
+          "memUsage": "70.24MiB / 11.5GiB",
+          "memPerc": "0.60%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.63%",
+          "memUsage": "183.1MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.75%",
+          "memUsage": "89.34MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 200.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2078.43,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2036.31,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2061.28,
+      "pgReadings": 215,
+      "pgPredictions": 16,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.03MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "7.89%",
+          "memUsage": "462.5MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.49%",
+          "memUsage": "68.64MiB / 11.5GiB",
+          "memPerc": "0.58%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.67%",
+          "memUsage": "182.9MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.71%",
+          "memUsage": "89MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 220.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2035.65,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2070.24,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2049.87,
+      "pgReadings": 235,
+      "pgPredictions": 18,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.64MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "3.63%",
+          "memUsage": "461.9MiB / 11.5GiB",
+          "memPerc": "3.92%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.43%",
+          "memUsage": "69.93MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.89%",
+          "memUsage": "183.1MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.74%",
+          "memUsage": "88.64MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 240.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2072.43,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2078.54,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2044.26,
+      "pgReadings": 255,
+      "pgPredictions": 20,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.37MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "11.31%",
+          "memUsage": "461.9MiB / 11.5GiB",
+          "memPerc": "3.92%",
+          "pids": "69"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.12%",
+          "memUsage": "70.61MiB / 11.5GiB",
+          "memPerc": "0.60%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "183.2MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.74%",
+          "memUsage": "88.57MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 260.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2077.98,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2059.94,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2051.33,
+      "pgReadings": 275,
+      "pgPredictions": 22,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.32MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.50%",
+          "memUsage": "462.6MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "69.05MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.14%",
+          "memUsage": "183.1MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.72%",
+          "memUsage": "88.4MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 280.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2068.09,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2058.94,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2064.52,
+      "pgReadings": 295,
+      "pgPredictions": 24,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.57MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.56%",
+          "memUsage": "463.1MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "68"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.27%",
+          "memUsage": "68.85MiB / 11.5GiB",
+          "memPerc": "0.58%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "182.6MiB / 11.5GiB",
+          "memPerc": "1.55%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.77%",
+          "memUsage": "88.78MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 300.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2061.57,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2074.89,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2075.67,
+      "pgReadings": 315,
+      "pgPredictions": 26,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.61MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "15.69%",
+          "memUsage": "462.8MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.16%",
+          "memUsage": "69.82MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "183.6MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.73%",
+          "memUsage": "89.23MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 320.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2062.75,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2075.64,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2054.12,
+      "pgReadings": 335,
+      "pgPredictions": 28,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.1MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.50%",
+          "memUsage": "463MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.14%",
+          "memUsage": "69.51MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.12%",
+          "memUsage": "184.4MiB / 11.5GiB",
+          "memPerc": "1.57%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.77%",
+          "memUsage": "89.18MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 340.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2075.62,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2052.1,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2076.01,
+      "pgReadings": 355,
+      "pgPredictions": 30,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.13MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.53%",
+          "memUsage": "463.2MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "69.38MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.14%",
+          "memUsage": "184MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.73%",
+          "memUsage": "89.1MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 360.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2062.01,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2045.93,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2070.03,
+      "pgReadings": 375,
+      "pgPredictions": 32,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.39MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.58%",
+          "memUsage": "462.5MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.14%",
+          "memUsage": "68.93MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.11%",
+          "memUsage": "183.8MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.77%",
+          "memUsage": "89.2MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 380.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2073.5,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2075.97,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2042.88,
+      "pgReadings": 395,
+      "pgPredictions": 33,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.46MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "5.20%",
+          "memUsage": "462.9MiB / 11.5GiB",
+          "memPerc": "3.93%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.14%",
+          "memUsage": "69.41MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "184.2MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.70%",
+          "memUsage": "88.79MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 400.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2054.7,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2085.56,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2057.18,
+      "pgReadings": 415,
+      "pgPredictions": 35,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.57MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.83%",
+          "memUsage": "464MiB / 11.5GiB",
+          "memPerc": "3.94%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.14%",
+          "memUsage": "69.57MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.14%",
+          "memUsage": "184MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.73%",
+          "memUsage": "88.81MiB / 11.5GiB",
+          "memPerc": "0.75%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 420.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2077.38,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2087.49,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2054.02,
+      "pgReadings": 435,
+      "pgPredictions": 38,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.81MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.59%",
+          "memUsage": "464.7MiB / 11.5GiB",
+          "memPerc": "3.95%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "71.14MiB / 11.5GiB",
+          "memPerc": "0.60%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "184.4MiB / 11.5GiB",
+          "memPerc": "1.57%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.78%",
+          "memUsage": "89.07MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 440.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2074.19,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2044.77,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2057.82,
+      "pgReadings": 455,
+      "pgPredictions": 40,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.28MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.56%",
+          "memUsage": "464.6MiB / 11.5GiB",
+          "memPerc": "3.95%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.14%",
+          "memUsage": "71.68MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "183.9MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.75%",
+          "memUsage": "88.97MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 460.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2056.91,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2069.97,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2066.56,
+      "pgReadings": 475,
+      "pgPredictions": 42,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.64MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.58%",
+          "memUsage": "464.5MiB / 11.5GiB",
+          "memPerc": "3.94%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.22%",
+          "memUsage": "71.03MiB / 11.5GiB",
+          "memPerc": "0.60%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "183.6MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.78%",
+          "memUsage": "89.54MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 480.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2088.07,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2090.44,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2071.48,
+      "pgReadings": 495,
+      "pgPredictions": 44,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.37MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "3.12%",
+          "memUsage": "464.5MiB / 11.5GiB",
+          "memPerc": "3.94%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "71.03MiB / 11.5GiB",
+          "memPerc": "0.60%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "19.33%",
+          "memUsage": "183.6MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "20.03%",
+          "memUsage": "89.7MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 500.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2057.09,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2057.71,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2067.6,
+      "pgReadings": 514,
+      "pgPredictions": 46,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "22.89MiB / 11.5GiB",
+          "memPerc": "0.19%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "1.58%",
+          "memUsage": "464.5MiB / 11.5GiB",
+          "memPerc": "3.94%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.55%",
+          "memUsage": "71.51MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "1.12%",
+          "memUsage": "183.7MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.91%",
+          "memUsage": "89.59MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 520.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2069.83,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2061.07,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2052.14,
+      "pgReadings": 534,
+      "pgPredictions": 48,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.51MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "4.95%",
+          "memUsage": "465.3MiB / 11.5GiB",
+          "memPerc": "3.95%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.47%",
+          "memUsage": "71.37MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "1.06%",
+          "memUsage": "183.4MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.73%",
+          "memUsage": "89.59MiB / 11.5GiB",
+          "memPerc": "0.76%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 540.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2065.37,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2071.07,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2057.99,
+      "pgReadings": 554,
+      "pgPredictions": 50,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.4MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.43%",
+          "memUsage": "464.6MiB / 11.5GiB",
+          "memPerc": "3.95%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.42%",
+          "memUsage": "67.69MiB / 11.5GiB",
+          "memPerc": "0.57%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "1.12%",
+          "memUsage": "183.9MiB / 11.5GiB",
+          "memPerc": "1.56%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.74%",
+          "memUsage": "87.06MiB / 11.5GiB",
+          "memPerc": "0.74%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 560.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2088.55,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2100.89,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2055.65,
+      "pgReadings": 575,
+      "pgPredictions": 52,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.81MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "2.62%",
+          "memUsage": "466.1MiB / 11.5GiB",
+          "memPerc": "3.96%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.16%",
+          "memUsage": "68.98MiB / 11.5GiB",
+          "memPerc": "0.59%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.11%",
+          "memUsage": "185.2MiB / 11.5GiB",
+          "memPerc": "1.57%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.91%",
+          "memUsage": "87.05MiB / 11.5GiB",
+          "memPerc": "0.74%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 580.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2081.99,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2051.82,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2067.74,
+      "pgReadings": 594,
+      "pgPredictions": 54,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.6MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "0.57%",
+          "memUsage": "464.9MiB / 11.5GiB",
+          "memPerc": "3.95%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.23%",
+          "memUsage": "71.27MiB / 11.5GiB",
+          "memPerc": "0.61%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.11%",
+          "memUsage": "185.1MiB / 11.5GiB",
+          "memPerc": "1.57%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.79%",
+          "memUsage": "87.46MiB / 11.5GiB",
+          "memPerc": "0.74%",
+          "pids": "26"
+        }
+      }
+    },
+    {
+      "elapsedSec": 600.0,
+      "healthStatus": 200,
+      "healthLatencyMs": 2064.76,
+      "readingsLatestStatus": 200,
+      "readingsLatencyMs": 2077.4,
+      "predictionsLatestStatus": 200,
+      "predictionsLatencyMs": 2067.09,
+      "pgReadings": 614,
+      "pgPredictions": 56,
+      "pgConnections": 11,
+      "sqeOverallStatusesSeen": [
+        "TRUSTWORTHY"
+      ],
+      "restarts": {
+        "somnisense-postgres-1": 0,
+        "somnisense-backend-1": 0,
+        "somnisense-ai-service-1": 0,
+        "somnisense-simulator-worker-1": 0,
+        "somnisense-frontend-1": 0
+      },
+      "health": {
+        "somnisense-postgres-1": "healthy",
+        "somnisense-backend-1": "healthy",
+        "somnisense-ai-service-1": "healthy",
+        "somnisense-simulator-worker-1": "healthy",
+        "somnisense-frontend-1": "healthy"
+      },
+      "containerStats": {
+        "somnisense-frontend-1": {
+          "cpuPerc": "0.00%",
+          "memUsage": "23.61MiB / 11.5GiB",
+          "memPerc": "0.20%",
+          "pids": "25"
+        },
+        "somnisense-backend-1": {
+          "cpuPerc": "0.53%",
+          "memUsage": "465.4MiB / 11.5GiB",
+          "memPerc": "3.95%",
+          "pids": "67"
+        },
+        "somnisense-postgres-1": {
+          "cpuPerc": "0.13%",
+          "memUsage": "70.93MiB / 11.5GiB",
+          "memPerc": "0.60%",
+          "pids": "18"
+        },
+        "somnisense-ai-service-1": {
+          "cpuPerc": "0.12%",
+          "memUsage": "184.7MiB / 11.5GiB",
+          "memPerc": "1.57%",
+          "pids": "48"
+        },
+        "somnisense-simulator-worker-1": {
+          "cpuPerc": "0.70%",
+          "memUsage": "87.5MiB / 11.5GiB",
+          "memPerc": "0.74%",
+          "pids": "26"
+        }
+      }
+    }
+  ]
+}

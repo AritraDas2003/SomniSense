@@ -1,0 +1,123 @@
+{
+  "targetUrl": "http://localhost:8088",
+  "securityChecks": {
+    "unauthPatientsStatus": 401,
+    "missingCsrfPostStatus": 403,
+    "nginxInternalAiReadyStatus": 404,
+    "nginxInternalSimReadyStatus": 404,
+    "internalPortsClosedOnHost": {
+      "8090": true,
+      "8095": true
+    },
+    "hostPort8080NotSomnisenseStatus": 404,
+    "dockerPortBindings": {
+      "postgres": {
+        "5432/tcp": null
+      },
+      "backend": {
+        "8080/tcp": null
+      },
+      "ai-service": {
+        "8090/tcp": null
+      },
+      "simulator-worker": {
+        "8095/tcp": null
+      },
+      "frontend": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8088"
+          }
+        ]
+      }
+    }
+  },
+  "rbacChecks": {
+    "adminCreateUserStatus": 201,
+    "tempOperatorUsername": "qa45_op_162744",
+    "operatorPatientsStatus": 200,
+    "operatorGetUsersStatus": 403,
+    "operatorPostUsersStatus": 403,
+    "operatorDeactivateStatus": 200,
+    "operatorSessionAfterDeactivateStatus": 401
+  },
+  "qaRecordsCreated": {
+    "patientId": "3036ba4f-aa91-4fda-a328-ae68d8a72582",
+    "patientCode": "PT-7FFKPP9W",
+    "patientAlias": "QA45-E2E-162744",
+    "deviceId": "2c326e94-ee6e-4667-ae66-9ce88259b3f7",
+    "deviceCode": "DEV-QA45-162744",
+    "sessionCode": "SES-20261130-Z7PR6D",
+    "deactivatedTempOperator": "qa45_op_162744"
+  },
+  "e2eFlow": {
+    "darkThemeToggleVerified": true,
+    "postEndPollingRequestsOver6_5s": 0,
+    "endedCleanly": true,
+    "logoutRedirectVerified": true
+  },
+  "responsiveChecks": [
+    {
+      "label": "dashboard_desktop",
+      "viewport": "1440x900",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "offenders": []
+    },
+    {
+      "label": "patients_desktop",
+      "viewport": "1440x900",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "offenders": []
+    },
+    {
+      "label": "devices_desktop",
+      "viewport": "1440x900",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "offenders": []
+    },
+    {
+      "label": "patient_ai_dark_desktop",
+      "viewport": "1440x900",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "offenders": []
+    },
+    {
+      "label": "patient_overview_tablet",
+      "viewport": "820x1180",
+      "scrollWidth": 820,
+      "innerWidth": 820,
+      "overflow": false,
+      "offenders": []
+    },
+    {
+      "label": "patient_overview_mobile",
+      "viewport": "390x844",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "right": 393
+        }
+      ]
+    }
+  ],
+  "telemetry": {
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "unexpectedHttpErrors": 0,
+    "secretLeaksInNetworkPayloads": 0
+  },
+  "postE2eDbCounts": "6,4,3,271,10,1"
+}

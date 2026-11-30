@@ -1,0 +1,301 @@
+{
+  "scenarios": {
+    "normal_sleep": {
+      "simSpo2Range": [
+        97.26,
+        97.75
+      ],
+      "simHrRange": [
+        61.54,
+        66.51
+      ],
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.247451,
+      "inputQualityStatus": "VALID",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "TRUSTWORTHY",
+        "modelGateStatus": "VALID",
+        "modelEligible": true,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [],
+        "summary": "Both SpO2 and HR channels passed Phase 3B integrity checks"
+      }
+    },
+    "severe_osa": {
+      "simSpo2Range": [
+        84.36,
+        96.7
+      ],
+      "simHrRange": [
+        58.58,
+        84.34
+      ],
+      "predictionStatus": "NEEDS_REVIEW",
+      "predictedClass": "APNEA_EVENT",
+      "confidenceScore": 0.961809,
+      "inputQualityStatus": "VALID",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "TRUSTWORTHY",
+        "modelGateStatus": "VALID",
+        "modelEligible": true,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [],
+        "summary": "Both SpO2 and HR channels passed Phase 3B integrity checks"
+      }
+    },
+    "cheyne_stokes_csa": {
+      "simSpo2Range": [
+        88.91,
+        95.25
+      ],
+      "simHrRange": [
+        66.08,
+        80.3
+      ],
+      "predictionStatus": "NEEDS_REVIEW",
+      "predictedClass": "APNEA_EVENT",
+      "confidenceScore": 0.738541,
+      "inputQualityStatus": "VALID",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "TRUSTWORTHY",
+        "modelGateStatus": "VALID",
+        "modelEligible": true,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [],
+        "summary": "Both SpO2 and HR channels passed Phase 3B integrity checks"
+      }
+    },
+    "moderate_hypopnea": {
+      "simSpo2Range": [
+        90.38,
+        96.25
+      ],
+      "simHrRange": [
+        62.78,
+        72.93
+      ],
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.169596,
+      "inputQualityStatus": "VALID",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "TRUSTWORTHY",
+        "modelGateStatus": "VALID",
+        "modelEligible": true,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [],
+        "summary": "Both SpO2 and HR channels passed Phase 3B integrity checks"
+      }
+    }
+  },
+  "sqe_edge_cases": {
+    "missing_spo2_window": {
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "inputQualityStatus": "REJECTED",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "INSUFFICIENT_EVIDENCE",
+        "modelGateStatus": "REJECTED",
+        "modelEligible": false,
+        "spo2Status": "EMPTY",
+        "hrStatus": "VALID",
+        "reasonCodes": [
+          "SPO2:REJECT_EMPTY",
+          "STALE_SENSOR_DATA"
+        ],
+        "summary": "Window gated by coverage/domain policy (INSUFFICIENT_EVIDENCE): SPO2:REJECT_EMPTY"
+      }
+    },
+    "missing_hr_window": {
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "inputQualityStatus": "REJECTED",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "INSUFFICIENT_EVIDENCE",
+        "modelGateStatus": "REJECTED",
+        "modelEligible": false,
+        "spo2Status": "VALID",
+        "hrStatus": "EMPTY",
+        "reasonCodes": [
+          "HR:REJECT_EMPTY",
+          "STALE_SENSOR_DATA"
+        ],
+        "summary": "Window gated by coverage/domain policy (INSUFFICIENT_EVIDENCE): HR:REJECT_EMPTY"
+      }
+    },
+    "sensor_disconnect_gap": {
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "inputQualityStatus": "REJECTED",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "INSUFFICIENT_EVIDENCE",
+        "modelGateStatus": "REJECTED",
+        "modelEligible": false,
+        "spo2Status": "GAP_DOMINATED",
+        "hrStatus": "GAP_DOMINATED",
+        "reasonCodes": [
+          "SPO2:REJECT_GAP_DOMINATED_45S",
+          "HR:REJECT_GAP_DOMINATED_45S"
+        ],
+        "summary": "Window gated by coverage/domain policy (INSUFFICIENT_EVIDENCE): SPO2:REJECT_GAP_DOMINATED_45S;HR:REJECT_GAP_DOMINATED_45S"
+      }
+    },
+    "joint_flatline_freeze": {
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "inputQualityStatus": "REJECTED",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "SENSOR_INTEGRITY_FAILURE",
+        "modelGateStatus": "REJECTED",
+        "modelEligible": false,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [
+          "SPO2_FLATLINE_SUSPECTED",
+          "HR_FLATLINE_SUSPECTED",
+          "JOINT_SIGNAL_FREEZE",
+          "JOINT_EXTENDED_FREEZE"
+        ],
+        "summary": "Sensor-integrity failure detected: SPO2_FLATLINE_SUSPECTED;HR_FLATLINE_SUSPECTED;JOINT_SIGNAL_FREEZE;JOINT_EXTENDED_FREEZE"
+      }
+    },
+    "severe_noise_oscillation": {
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "inputQualityStatus": "REJECTED",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "SENSOR_INTEGRITY_FAILURE",
+        "modelGateStatus": "REJECTED",
+        "modelEligible": false,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [
+          "EXCESSIVE_SIGNAL_NOISE"
+        ],
+        "summary": "Sensor-integrity failure detected: EXCESSIVE_SIGNAL_NOISE"
+      }
+    },
+    "out_of_model_range_b9": {
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.247294,
+      "inputQualityStatus": "VALID",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "TRUSTWORTHY",
+        "modelGateStatus": "VALID",
+        "modelEligible": true,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [],
+        "summary": "Both SpO2 and HR channels passed Phase 3B integrity checks"
+      }
+    },
+    "incomplete_window_20s": {
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "inputQualityStatus": "REJECTED",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "INSUFFICIENT_EVIDENCE",
+        "modelGateStatus": "REJECTED",
+        "modelEligible": false,
+        "spo2Status": "GAP_DOMINATED",
+        "hrStatus": "GAP_DOMINATED",
+        "reasonCodes": [
+          "SPO2:REJECT_GAP_DOMINATED_40S",
+          "HR:REJECT_GAP_DOMINATED_40S"
+        ],
+        "summary": "Window gated by coverage/domain policy (INSUFFICIENT_EVIDENCE): SPO2:REJECT_GAP_DOMINATED_40S;HR:REJECT_GAP_DOMINATED_40S"
+      }
+    },
+    "missing_context_baseline_60s_only": {
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.171411,
+      "inputQualityStatus": "VALID",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "TRUSTWORTHY",
+        "modelGateStatus": "VALID",
+        "modelEligible": true,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [],
+        "summary": "Both SpO2 and HR channels passed Phase 3B integrity checks"
+      }
+    },
+    "out_of_model_range_spo2_45": {
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "inputQualityStatus": "REJECTED",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "SENSOR_INTEGRITY_FAILURE",
+        "modelGateStatus": "REJECTED",
+        "modelEligible": false,
+        "spo2Status": "OUT_OF_MODEL_RANGE",
+        "hrStatus": "VALID",
+        "reasonCodes": [
+          "SPO2:OUT_OF_MODEL_RANGE"
+        ],
+        "summary": "Window gated by coverage/domain policy (SENSOR_INTEGRITY_FAILURE): SPO2:OUT_OF_MODEL_RANGE"
+      }
+    },
+    "out_of_physical_range_spo2_35_all": {
+      "predictionStatus": "REJECTED",
+      "predictedClass": null,
+      "confidenceScore": null,
+      "inputQualityStatus": "REJECTED",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "SENSOR_INTEGRITY_FAILURE",
+        "modelGateStatus": "REJECTED",
+        "modelEligible": false,
+        "spo2Status": "INVALID_INPUT",
+        "hrStatus": "VALID",
+        "reasonCodes": [
+          "SPO2:REJECT_INVALID_VALUES"
+        ],
+        "summary": "Window gated by coverage/domain policy (SENSOR_INTEGRITY_FAILURE): SPO2:REJECT_INVALID_VALUES"
+      }
+    },
+    "late_arrival_backfill_90s": {
+      "predictionStatus": "COMPLETED",
+      "predictedClass": "NORMAL",
+      "confidenceScore": 0.195355,
+      "inputQualityStatus": "VALID",
+      "sensorQuality": {
+        "qualityEngineVersion": "phase3b_sqe:1.0.1",
+        "overallStatus": "TRUSTWORTHY",
+        "modelGateStatus": "VALID",
+        "modelEligible": true,
+        "spo2Status": "VALID",
+        "hrStatus": "VALID",
+        "reasonCodes": [],
+        "summary": "Both SpO2 and HR channels passed Phase 3B integrity checks"
+      }
+    }
+  }
+}

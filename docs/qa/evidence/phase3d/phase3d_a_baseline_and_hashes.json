@@ -1,0 +1,45 @@
+{
+  "phase": "3D-A",
+  "date": "2026-11-28",
+  "workspace": "C:\\Users\\LORD\\Downloads\\Minor_Project\\SomniSense_Team",
+  "git_branch": "stage4/continuous-monitoring-simulator",
+  "baseline_head": "63c0b30c876ede8d7e0c610d5bd92ecbad4d16b5",
+  "frozen_model": "phase7_model_c:1.0.0",
+  "decision_threshold": 0.50,
+  "model_c_sha256_verified": {
+    "feature_schema.json": "C4D1B2E26A15569CEF6328D8E4D06F5DC5677F0D8B74F709F30C104715D472F7",
+    "inference.py": "EEAE1F80AFF0CC477398CD7B1A3D9BE3C7E5D2B4C8EE775E1EDD284BD87928BB",
+    "model_c_pipeline.joblib": "FAEF00B08C6406BB0277C6CA05F15239ACFC8365561D9C9A07EBA3554939A6CA",
+    "model_manifest.json": "14D63230374DF51179BFD7694B70D4C9B19226311D7D57D7A2D006D9F2481418",
+    "model_metadata.json": "02304CC6C5FA958D818BF899AB067C74D01C7D1A97580C63BAF2AB669CF5A714"
+  },
+  "datasets_inventory": {
+    "training_cohort": {
+      "location": "C:\\Users\\LORD\\Downloads\\Minor_Project\\SomniSense\\Sleep_Apnea_Dataset (read-only)",
+      "patients": 50,
+      "windows_generated": 163540,
+      "benchmark_windows": 96659,
+      "overlap_with_model_c_weights_pct": 100.0,
+      "eligible_external_test": false
+    },
+    "shhs": {
+      "status": "NOT_DOWNLOADED_DUA_REQUIRED",
+      "url": "https://sleepdata.org/datasets/shhs/",
+      "strict_v1_compatibility": "CONDITIONAL_PENDING_EDF_INSPECTION_HETEROGENEOUS_VISITS"
+    },
+    "mesa": {
+      "status": "NOT_DOWNLOADED_DUA_REQUIRED",
+      "url": "https://sleepdata.org/datasets/mesa/",
+      "strict_v1_compatibility": "CONDITIONAL_PENDING_EDF_AND_HR_DERIVATION_VERIFICATION"
+    },
+    "ucddb": {
+      "status": "DOWNLOADED_PUBLIC_NON_HOLTER_VERIFIED",
+      "url": "https://physionet.org/content/ucddb/1.0.0/",
+      "local_path": "datasets/external/ucddb/1.0.0",
+      "files_downloaded": 77,
+      "total_mb": 768.86,
+      "sha256_failures": 0,
+      "strict_v1_compatibility": "NOT_COMPATIBLE_FOR_STRICT_MODEL_C_V1_VALIDATION_EXPLORATORY_PILOT_ONLY"
+    }
+  }
+}

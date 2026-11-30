@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\LORD\Downloads\Minor_Project\SomniSense\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LORD\Downloads\Minor_Project\SomniSense_Team
+plugins: anyio-4.16.0
+collecting ... collected 22 items
+
+ai-service/tests/test_artifact_and_parity.py::test_frozen_artifact_hashes_and_zero_fitting PASSED [  4%]
+ai-service/tests/test_artifact_and_parity.py::test_16_feature_schema_ordering_and_probability_parity PASSED [  9%]
+ai-service/tests/test_artifact_and_parity.py::test_1hz_timestamp_bucketing_duplicates_subsecond_and_sanitization PASSED [ 13%]
+ai-service/tests/test_artifact_and_parity.py::test_channel_wise_partial_null_aggregation_c1_and_c2 PASSED [ 18%]
+ai-service/tests/test_artifact_and_parity.py::test_canonical_classification_bounds_and_invalid_vs_empty PASSED [ 22%]
+ai-service/tests/test_artifact_and_parity.py::test_c5_deterministic_ordering_permutations_duplicates_and_conflicts PASSED [ 27%]
+ai-service/tests/test_fastapi_sidecar.py::test_health_ready_and_auth_enforcement PASSED [ 31%]
+ai-service/tests/test_fastapi_sidecar.py::test_evaluate_window_normal_and_apnea_valid_windows PASSED [ 36%]
+ai-service/tests/test_fastapi_sidecar.py::test_degraded_and_rejected_windows_never_reach_predict_proba PASSED [ 40%]
+ai-service/tests/test_fastapi_sidecar.py::test_invalid_window_boundaries_return_400 PASSED [ 45%]
+ai-service/tests/test_fastapi_sidecar.py::test_partial_null_interleaved_stream_evaluates_valid_c1_c2 PASSED [ 50%]
+ai-service/tests/test_fastapi_sidecar.py::test_out_of_model_range_b9_blocks_inference_and_emits_explicit_reason PASSED [ 54%]
+ai-service/tests/test_phase3a2_readiness_parity.py::test_phase3a2_fragmented_four_batch_sequence_aligns_with_python_sqe_and_model_c PASSED [ 59%]
+ai-service/tests/test_phase3a2_readiness_parity.py::test_phase3a2_readiness_boundaries_match_assess_window_quality_exactly PASSED [ 63%]
+ai-service/tests/test_phase3c_score_consistency.py::test_boundary_safe_score_serialization_unit PASSED [ 68%]
+ai-service/tests/test_phase3c_score_consistency.py::test_fastapi_roundtrip_preserves_threshold_boundary_and_sensor_quality PASSED [ 72%]
+ai-service/tests/test_phase41_rolling_baseline_backfill.py::test_aud005_partial_context_triggers_median_imputation_while_window_stays_valid PASSED [ 77%]
+ai-service/tests/test_sensor_quality_engine.py::test_b1_through_b8_historical_fixtures PASSED [ 81%]
+ai-service/tests/test_sensor_quality_engine.py::test_valid_synthetic_physiological_scenarios_pass_to_model_c PASSED [ 86%]
+ai-service/tests/test_sensor_quality_engine.py::test_edge_cases_spikes_missing_quantized_gradual_and_b9_interaction PASSED [ 90%]
+ai-service/tests/test_sensor_quality_engine.py::test_quality_engine_fail_safe_on_internal_exception_and_latency_benchmark PASSED [ 95%]
+ai-service/tests/test_sensor_quality_engine.py::test_phase3b_sqe_101_extended_freeze_boundaries_recovery_and_v1_0_0_legacy PASSED [100%]
+
+============================== warnings summary ===============================
+..\SomniSense\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\LORD\Downloads\Minor_Project\SomniSense\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 22 passed, 1 warning in 4.28s ========================

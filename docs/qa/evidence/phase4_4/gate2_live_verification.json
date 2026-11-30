@@ -1,0 +1,120 @@
+{
+  "base_url": "http://127.0.0.1:8088",
+  "http_checks": {
+    "unauth_patients_status": 401,
+    "missing_csrf_login_status": 403,
+    "login_status": 200,
+    "login_role": "ADMIN",
+    "login_username": "admin",
+    "users_status": 200,
+    "users_count": 2,
+    "users_roles": [
+      "ADMIN",
+      "OPERATOR"
+    ],
+    "patients_status": 200,
+    "patients_count": 1,
+    "patient_code": "PT-UBAPY9YJ",
+    "sessions_status": 200,
+    "sessions_count": 1,
+    "session_code": "SES-20261129-LS8LH9",
+    "latest_reading_status": 200,
+    "latest_prediction_status": 200,
+    "has_prediction": true,
+    "latest_prediction_class": "APNEA_EVENT",
+    "latest_sqe_version": null,
+    "logout_status": 204
+  },
+  "model_c_sha256": {
+    "feature_schema.json": "c4d1b2e26a15569cef6328d8e4d06f5dc5677f0d8b74f709f30c104715d472f7",
+    "inference.py": "eeae1f80aff0cc477398cd7b1a3d9be3c7e5d2b4c8ee775e1edd284bd87928bb",
+    "model_c_pipeline.joblib": "faef00b08c6406bb0277c6ca05f15239acfc8365561d9c9a07eba3554939a6ca",
+    "model_manifest.json": "14d63230374df51179bfd7694b70d4c9b19226311d7d57d7a2d006d9f2481418",
+    "model_metadata.json": "02304cc6c5fa958d818bf899ab067c74d01c7d1a97580c63baf2ab669cf5a714"
+  },
+  "secret_leak_scan": {
+    "files_scanned": 25,
+    "leaks_found": 0,
+    "leaked_files": []
+  },
+  "docker_digest_audit": [
+    {
+      "source": "compose.yaml",
+      "image": "postgres:19.0-alpine3.23",
+      "localImagePresent": true,
+      "repoDigests": [
+        "postgres@sha256:40ad7e457013448b5522c6c5d30dccb8248959c41adc0e56c1785be4293bbd67"
+      ],
+      "digestPinnedInSource": false
+    },
+    {
+      "source": "backend\\Dockerfile",
+      "image": "eclipse-temurin:21-jdk-alpine",
+      "localImagePresent": false,
+      "repoDigests": [],
+      "digestPinnedInSource": false
+    },
+    {
+      "source": "backend\\Dockerfile",
+      "image": "eclipse-temurin:21-jre-alpine",
+      "localImagePresent": false,
+      "repoDigests": [],
+      "digestPinnedInSource": false
+    },
+    {
+      "source": "frontend\\Dockerfile",
+      "image": "node:24-alpine",
+      "localImagePresent": false,
+      "repoDigests": [],
+      "digestPinnedInSource": false
+    },
+    {
+      "source": "frontend\\Dockerfile",
+      "image": "nginxinc/nginx-unprivileged:1.28-alpine",
+      "localImagePresent": false,
+      "repoDigests": [],
+      "digestPinnedInSource": false
+    },
+    {
+      "source": "ai-service\\Dockerfile",
+      "image": "python:3.14-slim-trixie",
+      "localImagePresent": false,
+      "repoDigests": [],
+      "digestPinnedInSource": false
+    },
+    {
+      "source": "ai-service\\Dockerfile",
+      "image": "python:3.14-slim-trixie",
+      "localImagePresent": false,
+      "repoDigests": [],
+      "digestPinnedInSource": false
+    },
+    {
+      "source": "simulator-worker\\Dockerfile",
+      "image": "python:3.14-slim-trixie",
+      "localImagePresent": false,
+      "repoDigests": [],
+      "digestPinnedInSource": false
+    },
+    {
+      "source": "simulator-worker\\Dockerfile",
+      "image": "python:3.14-slim-trixie",
+      "localImagePresent": false,
+      "repoDigests": [],
+      "digestPinnedInSource": false
+    }
+  ],
+  "ai_ready": {
+    "status": "READY",
+    "modelVersion": "phase7_model_c:1.0.0",
+    "modelSha256": "faef00b08c6406bb0277c6ca05f15239acfc8365561d9c9a07eba3554939a6ca",
+    "schemaSha256": "c4d1b2e26a15569cef6328d8e4d06f5dc5677f0d8b74f709f30c104715d472f7",
+    "authConfigured": true
+  },
+  "sim_ready": {
+    "status": "READY",
+    "workerInstanceId": "sim-worker-64badea3",
+    "activeRuns": 0,
+    "databaseAccess": false
+  }
+}

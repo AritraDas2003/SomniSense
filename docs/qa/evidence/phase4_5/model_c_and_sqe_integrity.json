@@ -1,0 +1,43 @@
+{
+    "hashes":  [
+                   {
+                       "file":  "feature_schema.json",
+                       "hostSha256":  "c4d1b2e26a15569cef6328d8e4d06f5dc5677f0d8b74f709f30c104715d472f7",
+                       "containerSha256":  "c4d1b2e26a15569cef6328d8e4d06f5dc5677f0d8b74f709f30c104715d472f7",
+                       "match":  true
+                   },
+                   {
+                       "file":  "inference.py",
+                       "hostSha256":  "eeae1f80aff0cc477398cd7b1a3d9be3c7e5d2b4c8ee775e1edd284bd87928bb",
+                       "containerSha256":  "eeae1f80aff0cc477398cd7b1a3d9be3c7e5d2b4c8ee775e1edd284bd87928bb",
+                       "match":  true
+                   },
+                   {
+                       "file":  "model_c_pipeline.joblib",
+                       "hostSha256":  "faef00b08c6406bb0277c6ca05f15239acfc8365561d9c9a07eba3554939a6ca",
+                       "containerSha256":  "faef00b08c6406bb0277c6ca05f15239acfc8365561d9c9a07eba3554939a6ca",
+                       "match":  true
+                   },
+                   {
+                       "file":  "model_manifest.json",
+                       "hostSha256":  "14d63230374df51179bfd7694b70d4c9b19226311d7d57d7a2d006d9f2481418",
+                       "containerSha256":  "14d63230374df51179bfd7694b70d4c9b19226311d7d57d7a2d006d9f2481418",
+                       "match":  true
+                   },
+                   {
+                       "file":  "model_metadata.json",
+                       "hostSha256":  "02304cc6c5fa958d818bf899ab067c74d01c7d1a97580c63baf2ab669cf5a714",
+                       "containerSha256":  "02304cc6c5fa958d818bf899ab067c74d01c7d1a97580c63baf2ab669cf5a714",
+                       "match":  true
+                   }
+               ],
+    "runtimeVersions":  {
+                            "modelVersion":  "phase7_model_c:1.0.0",
+                            "decisionThreshold":  0.5,
+                            "featureCount":  16,
+                            "sqeActive":  "phase3b_sqe:1.0.1",
+                            "sqeLegacy":  "phase3b_sqe:1.0.0",
+                            "modelSha256":  "faef00b08c6406bb0277c6ca05f15239acfc8365561d9c9a07eba3554939a6ca",
+                            "schemaSha256":  "c4d1b2e26a15569cef6328d8e4d06f5dc5677f0d8b74f709f30c104715d472f7"
+                        }
+}

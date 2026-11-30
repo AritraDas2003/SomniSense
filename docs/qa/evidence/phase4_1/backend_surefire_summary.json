@@ -1,0 +1,310 @@
+﻿{
+    "exitCode":  0,
+    "durationSec":  64.559,
+    "isolatedPort":  54433,
+    "suiteCount":  37,
+    "totalTests":  222,
+    "passed":  222,
+    "failed":  0,
+    "failures":  0,
+    "errors":  0,
+    "skipped":  0,
+    "suites":  [
+                   {
+                       "suite":  "com.somnisense.backend.ai.AiSidecarClientRetryTest",
+                       "tests":  2,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  1.32
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ai.Phase3a1ClosureAuditIntegrationTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  7.773
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ai.Phase3a2FragmentedDeliveryIntegrationTest",
+                       "tests":  6,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  2.104
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ai.Phase3aLateDataBackfillIntegrationTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.623
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ai.Phase41RollingBaselineBackfillAuditTest",
+                       "tests":  1,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.76
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ai.SlidingWindowSchedulerIntegrationTest",
+                       "tests":  6,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  3.433
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ai.WindowEvaluationServiceTest",
+                       "tests":  5,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  1.473
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.assignment.AssignmentTest",
+                       "tests":  13,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  7.044
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.assignment.ConcurrentAssignmentTest",
+                       "tests":  10,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.701
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.auth.AuthFlowTest",
+                       "tests":  18,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  4.539
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.BackendApplicationTests",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.034
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.common.exception.GlobalExceptionHandlerTest",
+                       "tests":  14,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  1.29
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.common.web.CorrelationIdFilterTest",
+                       "tests":  4,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.047
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.dashboard.DashboardSummaryIntegrationTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  1.132
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.device.DeviceManagementTest",
+                       "tests":  11,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  3.188
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.device.service.DeviceUnitTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.379
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ingestion.ConcurrentIngestionTest",
+                       "tests":  5,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.896
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ingestion.IngestionTest",
+                       "tests":  13,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  2.308
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ingestion.ReadingQueryTest",
+                       "tests":  5,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  1.212
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.ingestion.SensorDataContractAndIngestionTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.533
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.patient.PatientManagementTest",
+                       "tests":  11,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  3.046
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.patient.service.PatientCodeTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.395
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.prediction.BackfillCoverageReadinessAndPolicyTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.007
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.prediction.InferenceJobServiceTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.407
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.prediction.Phase3cScoreAndQualityPropagationTest",
+                       "tests":  2,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.48
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.prediction.PredictionApiTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.899
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.prediction.PredictionMigrationAndConstraintsTest",
+                       "tests":  3,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.337
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.prediction.PredictionServiceTest",
+                       "tests":  5,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.601
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.security.AdminBootstrapIntegrationTest",
+                       "tests":  2,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  1.202
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.security.AdminBootstrapTest",
+                       "tests":  6,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.13
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.security.RestAccessDeniedHandlerTest",
+                       "tests":  1,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.007
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.session.ConcurrentSessionTest",
+                       "tests":  10,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.738
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.session.SessionTest",
+                       "tests":  9,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  2.648
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.simulation.SimulationControllerIntegrationTest",
+                       "tests":  1,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.39
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.simulation.SimulationMigrationV6AndFencingTest",
+                       "tests":  5,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.7
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.user.LastAdminProtectionTest",
+                       "tests":  6,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  0.401
+                   },
+                   {
+                       "suite":  "com.somnisense.backend.user.UserManagementTest",
+                       "tests":  18,
+                       "failures":  0,
+                       "errors":  0,
+                       "skipped":  0,
+                       "timeSec":  4.974
+                   }
+               ]
+}

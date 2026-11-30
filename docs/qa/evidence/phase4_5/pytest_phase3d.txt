@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\LORD\Downloads\Minor_Project\SomniSense\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LORD\Downloads\Minor_Project\SomniSense_Team
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+scripts/qa/phase3d/mesa/test_phase3d_c_mesa_pipeline.py::test_model_c_hashes_match_expected PASSED [ 10%]
+scripts/qa/phase3d/mesa/test_phase3d_c_mesa_pipeline.py::test_dynamic_edf_inventory_handles_reordered_and_missing_channels PASSED [ 20%]
+scripts/qa/phase3d/mesa/test_phase3d_c_mesa_pipeline.py::test_profusion_and_nsrr_xml_equivalence_and_unsure_inclusion PASSED [ 30%]
+scripts/qa/phase3d/mesa/test_phase3d_c_mesa_pipeline.py::test_oxstatus_non_destructive_and_signal_preservation PASSED [ 40%]
+scripts/qa/phase3d/mesa/test_phase3d_c_mesa_pipeline.py::test_pre_registered_exception_policy_decisions PASSED [ 50%]
+scripts/qa/phase3d/mesa/test_phase3d_c_mesa_pipeline.py::test_baseline_parity_and_dry_run_runner PASSED [ 60%]
+scripts/qa/phase3d/test_phase3d_ucddb_pipeline.py::test_fast_baseline_matches_streaming_baseline_bit_for_bit PASSED [ 70%]
+scripts/qa/phase3d/test_phase3d_ucddb_pipeline.py::test_8hz_block_mean_vs_mask_overshoot_and_decimate PASSED [ 80%]
+scripts/qa/phase3d/test_phase3d_ucddb_pipeline.py::test_label_merging_and_pb_possible_quarantine PASSED [ 90%]
+scripts/qa/phase3d/test_phase3d_ucddb_pipeline.py::test_causal_ecg_hr_recovers_synthetic_60bpm_sinus PASSED [100%]
+
+============================= 10 passed in 2.45s ==============================

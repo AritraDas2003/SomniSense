@@ -1,0 +1,356 @@
+{
+  "branch": "stage4/continuous-monitoring-simulator",
+  "head": "63c0b30c876ede8d7e0c610d5bd92ecbad4d16b5",
+  "remotes": [
+    "origin\thttps://github.com/AritraDas2003/SomniSense.git (fetch)",
+    "origin\thttps://github.com/AritraDas2003/SomniSense.git (push)",
+    "personal\thttps://github.com/lordsins000/SomniSense.git (fetch)",
+    "personal\thttps://github.com/lordsins000/SomniSense.git (push)"
+  ],
+  "branchesAndTracking": [
+    "stage1/frontend-spring-boot-integration                  5baaefb [origin/stage1/frontend-spring-boot-integration] docs(integration): document permanent workspace migration",
+    "  stage2/prediction-persistence                            9588050 [origin/stage2/prediction-persistence] docs(api): reconcile README contract test counts for Stage 2",
+    "  stage3/fastapi-model-c-integration                       113b131 [origin/stage3/fastapi-model-c-integration] docs(stage3): mark pre-implementation audit historical and use portable ai-service venv",
+    "* stage4/continuous-monitoring-simulator                   63c0b30 [origin/stage4/continuous-monitoring-simulator] docs(stage4): add Milestone 4D QA runners, Chromium E2E evidence, and Stage 4 completion reports",
+    "  remotes/origin/HEAD                                      -> origin/main",
+    "  remotes/origin/main                                      47ee5a7 Add Spring Boot backend: auth, staff, patients, devices, assignments, sessions, readings",
+    "  remotes/origin/stage1/frontend-spring-boot-integration   5baaefb docs(integration): document permanent workspace migration",
+    "  remotes/origin/stage2/prediction-persistence             9588050 docs(api): reconcile README contract test counts for Stage 2",
+    "  remotes/origin/stage3/fastapi-model-c-integration        113b131 docs(stage3): mark pre-implementation audit historical and use portable ai-service venv",
+    "  remotes/origin/stage4/continuous-monitoring-simulator    63c0b30 docs(stage4): add Milestone 4D QA runners, Chromium E2E evidence, and Stage 4 completion reports",
+    "  remotes/personal/HEAD                                    -> personal/main",
+    "  remotes/personal/main                                    47ee5a7 Add Spring Boot backend: auth, staff, patients, devices, assignments, sessions, readings",
+    "  remotes/personal/stage1/frontend-spring-boot-integration 5baaefb docs(integration): document permanent workspace migration",
+    "  remotes/personal/stage2/prediction-persistence           9588050 docs(api): reconcile README contract test counts for Stage 2",
+    "  remotes/personal/stage3/fastapi-model-c-integration      113b131 docs(stage3): mark pre-implementation audit historical and use portable ai-service venv",
+    "  remotes/personal/stage4/continuous-monitoring-simulator  63c0b30 docs(stage4): add Milestone 4D QA runners, Chromium E2E evidence, and Stage 4 completion reports"
+  ],
+  "showRefs": [
+    "5baaefb254e059386d6fa2fdf19350146e3fc1a4 refs/heads/stage1/frontend-spring-boot-integration",
+    "95880508f84dc830fb4d49b29618bee1e73d20c9 refs/heads/stage2/prediction-persistence",
+    "113b131e072ebb3afb504e952e4ce1b4e50c7add refs/heads/stage3/fastapi-model-c-integration",
+    "63c0b30c876ede8d7e0c610d5bd92ecbad4d16b5 refs/heads/stage4/continuous-monitoring-simulator",
+    "47ee5a725a263e3c7266aeabd1e3e198a18742b6 refs/remotes/origin/HEAD",
+    "47ee5a725a263e3c7266aeabd1e3e198a18742b6 refs/remotes/origin/main",
+    "5baaefb254e059386d6fa2fdf19350146e3fc1a4 refs/remotes/origin/stage1/frontend-spring-boot-integration",
+    "95880508f84dc830fb4d49b29618bee1e73d20c9 refs/remotes/origin/stage2/prediction-persistence",
+    "113b131e072ebb3afb504e952e4ce1b4e50c7add refs/remotes/origin/stage3/fastapi-model-c-integration",
+    "63c0b30c876ede8d7e0c610d5bd92ecbad4d16b5 refs/remotes/origin/stage4/continuous-monitoring-simulator",
+    "47ee5a725a263e3c7266aeabd1e3e198a18742b6 refs/remotes/personal/HEAD",
+    "47ee5a725a263e3c7266aeabd1e3e198a18742b6 refs/remotes/personal/main",
+    "5baaefb254e059386d6fa2fdf19350146e3fc1a4 refs/remotes/personal/stage1/frontend-spring-boot-integration",
+    "95880508f84dc830fb4d49b29618bee1e73d20c9 refs/remotes/personal/stage2/prediction-persistence",
+    "113b131e072ebb3afb504e952e4ce1b4e50c7add refs/remotes/personal/stage3/fastapi-model-c-integration",
+    "63c0b30c876ede8d7e0c610d5bd92ecbad4d16b5 refs/remotes/personal/stage4/continuous-monitoring-simulator"
+  ],
+  "gitConfigSanitized": [
+    "file:C:/Program Files/Git/etc/gitconfig\tcredential.helper=manager",
+    "file:C:/Program Files/Git/etc/gitconfig\tcredential.https://dev.azure.com.usehttppath=true",
+    "file:C:/Users/LORD/.gitconfig\tuser.name=LEARN",
+    "file:C:/Users/LORD/.gitconfig\tuser.email=le***0@gmail.com",
+    "file:.git/config\tremote.origin.url=https://github.com/AritraDas2003/SomniSense.git",
+    "file:.git/config\tremote.origin.fetch=+refs/heads/*:refs/remotes/origin/*",
+    "file:.git/config\tbranch.stage1/frontend-spring-boot-integration.remote=origin",
+    "file:.git/config\tbranch.stage1/frontend-spring-boot-integration.merge=refs/heads/stage1/frontend-spring-boot-integration",
+    "file:.git/config\tbranch.stage1/frontend-spring-boot-integration.vscode-merge-base=origin/main",
+    "file:.git/config\tremote.personal.url=https://github.com/lordsins000/SomniSense.git",
+    "file:.git/config\tremote.personal.fetch=+refs/heads/*:refs/remotes/personal/*",
+    "file:.git/config\tbranch.stage2/prediction-persistence.vscode-merge-base=origin/stage1/frontend-spring-boot-integration",
+    "file:.git/config\tbranch.stage2/prediction-persistence.remote=origin",
+    "file:.git/config\tbranch.stage2/prediction-persistence.merge=refs/heads/stage2/prediction-persistence",
+    "file:.git/config\tbranch.stage3/fastapi-model-c-integration.vscode-merge-base=origin/stage2/prediction-persistence",
+    "file:.git/config\tbranch.stage3/fastapi-model-c-integration.remote=origin",
+    "file:.git/config\tbranch.stage3/fastapi-model-c-integration.merge=refs/heads/stage3/fastapi-model-c-integration",
+    "file:.git/config\tbranch.stage4/continuous-monitoring-simulator.remote=origin",
+    "file:.git/config\tbranch.stage4/continuous-monitoring-simulator.merge=refs/heads/stage4/continuous-monitoring-simulator",
+    "file:.git/config\tbranch.stage4/continuous-monitoring-simulator.vscode-merge-base=origin/stage3/fastapi-model-c-integration"
+  ],
+  "statusEntriesCount": 305,
+  "ignoredCount": 20,
+  "ignoredSample": [
+    "!! .env.docker",
+    "!! .pytest_cache/",
+    "!! .vscode/",
+    "!! ai-service/.pytest_cache/",
+    "!! ai-service/app/__pycache__/",
+    "!! ai-service/artifacts/model_c/__pycache__/",
+    "!! ai-service/tests/__pycache__/",
+    "!! backend/target/",
+    "!! backups/",
+    "!! datasets/",
+    "!! frontend/dist/",
+    "!! frontend/node_modules/",
+    "!! scripts/qa/__pycache__/",
+    "!! scripts/qa/phase3d/__pycache__/",
+    "!! scripts/qa/phase3d/mesa/__pycache__/",
+    "!! scripts/qa/phase3e/__pycache__/",
+    "!! simulator-worker/.pytest_cache/",
+    "!! simulator-worker/app/__pycache__/",
+    "!! simulator-worker/app/engine/__pycache__/",
+    "!! simulator-worker/tests/__pycache__/"
+  ],
+  "commitCountTotalAllBranches": 22,
+  "authorCommitCounts": {
+    "LEARN <le***0@gmail.com>": 19,
+    "Aritra Das <ar***7@gmail.com>": 2,
+    "Diya019 <di***7@gmail.com>": 1
+  },
+  "topLevelDirCommitsByAuthor": {
+    "docs": {
+      "LEARN <le***0@gmail.com>": 11
+    },
+    "scripts": {
+      "LEARN <le***0@gmail.com>": 3
+    },
+    "frontend": {
+      "LEARN <le***0@gmail.com>": 2,
+      "Diya019 <di***7@gmail.com>": 1
+    },
+    "backend": {
+      "LEARN <le***0@gmail.com>": 7,
+      "Aritra Das <ar***7@gmail.com>": 1
+    },
+    "simulator-worker": {
+      "LEARN <le***0@gmail.com>": 1
+    },
+    "ai-service": {
+      "LEARN <le***0@gmail.com>": 2
+    },
+    ".gitignore": {
+      "LEARN <le***0@gmail.com>": 1,
+      "Diya019 <di***7@gmail.com>": 1
+    },
+    "README.md": {
+      "Diya019 <di***7@gmail.com>": 1
+    }
+  },
+  "recentCommits": [
+    {
+      "hash": "63c0b30c876e",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-27 12:54:10 +0530",
+      "refs": "HEAD -> stage4/continuous-monitoring-simulator, personal/stage4/continuous-monitoring-simulator, origin/stage4/continuous-monitoring-simulator",
+      "subject": "docs(stage4): add Milestone 4D QA runners, Chromium E2E evidence, and Stage 4 completion reports"
+    },
+    {
+      "hash": "a1c396d54bf6",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-27 12:53:20 +0530",
+      "refs": "",
+      "subject": "feat(frontend): integrate live dashboard summary, Model C prediction UI, and Vitest suite"
+    },
+    {
+      "hash": "60cd503e18fc",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-27 12:52:58 +0530",
+      "refs": "",
+      "subject": "feat(backend): add dashboard summary endpoint and patient review status"
+    },
+    {
+      "hash": "422a0ba856fe",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 21:28:41 +0530",
+      "refs": "",
+      "subject": "docs(simulation): document milestone 4C acceptance"
+    },
+    {
+      "hash": "d800830ca748",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 21:28:40 +0530",
+      "refs": "",
+      "subject": "feat(simulation): add deterministic simulator worker"
+    },
+    {
+      "hash": "5db5ab10bdc5",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 20:56:35 +0530",
+      "refs": "",
+      "subject": "docs(stage4): add Milestone 4B implementation and verification report"
+    },
+    {
+      "hash": "422eb5ce50b9",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 20:56:35 +0530",
+      "refs": "",
+      "subject": "feat(stage4): implement Milestone 4B sliding-window scheduler and retry engine"
+    },
+    {
+      "hash": "1a17667c6318",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 20:30:41 +0530",
+      "refs": "",
+      "subject": "docs(stage4): add Milestone 4A implementation and verification report"
+    },
+    {
+      "hash": "c761a897a30a",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 20:30:40 +0530",
+      "refs": "",
+      "subject": "feat(stage4): implement Milestone 4A backend foundation (V6, retry jobs, simulator fencing)"
+    },
+    {
+      "hash": "4811d6165a4f",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 19:26:45 +0530",
+      "refs": "",
+      "subject": "docs(stage4): record approved Stage 4 pre-implementation audit v2.3"
+    },
+    {
+      "hash": "113b131e072e",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 02:04:57 +0530",
+      "refs": "personal/stage3/fastapi-model-c-integration, origin/stage3/fastapi-model-c-integration, stage3/fastapi-model-c-integration",
+      "subject": "docs(stage3): mark pre-implementation audit historical and use portable ai-service venv"
+    },
+    {
+      "hash": "097ef522467e",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 01:59:33 +0530",
+      "refs": "",
+      "subject": "docs(integration): add Stage 3 implementation report"
+    },
+    {
+      "hash": "398b41d6bf3f",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 01:58:34 +0530",
+      "refs": "",
+      "subject": "feat(ai): integrate frozen Model C inference sidecar"
+    },
+    {
+      "hash": "95880508f84d",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 01:27:22 +0530",
+      "refs": "personal/stage2/prediction-persistence, origin/stage2/prediction-persistence, stage2/prediction-persistence",
+      "subject": "docs(api): reconcile README contract test counts for Stage 2"
+    },
+    {
+      "hash": "a62b25999196",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 01:06:32 +0530",
+      "refs": "",
+      "subject": "docs(integration): add Stage 2 audit and implementation reports"
+    },
+    {
+      "hash": "187e4bb1a425",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 01:05:37 +0530",
+      "refs": "",
+      "subject": "feat(backend): add prediction persistence and APIs"
+    },
+    {
+      "hash": "5baaefb254e0",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-26 00:11:31 +0530",
+      "refs": "personal/stage1/frontend-spring-boot-integration, origin/stage1/frontend-spring-boot-integration, stage1/frontend-spring-boot-integration",
+      "subject": "docs(integration): document permanent workspace migration"
+    },
+    {
+      "hash": "00bf16796158",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-25 23:11:19 +0530",
+      "refs": "",
+      "subject": "docs(integration): add Stage 1 final milestone report"
+    },
+    {
+      "hash": "a4e6e0ecd34e",
+      "authorName": "LEARN",
+      "authorEmailMasked": "le***0@gmail.com",
+      "committerName": "LEARN",
+      "committerEmailMasked": "le***0@gmail.com",
+      "date": "2026-11-25 23:01:29 +0530",
+      "refs": "",
+      "subject": "feat(integration): complete Stage 1 frontend and backend integration"
+    },
+    {
+      "hash": "47ee5a725a26",
+      "authorName": "Aritra Das",
+      "authorEmailMasked": "ar***7@gmail.com",
+      "committerName": "Aritra Das",
+      "committerEmailMasked": "ar***7@gmail.com",
+      "date": "2026-11-22 23:20:17 +0530",
+      "refs": "personal/main, personal/HEAD, origin/main, origin/HEAD",
+      "subject": "Add Spring Boot backend: auth, staff, patients, devices, assignments, sessions, readings"
+    },
+    {
+      "hash": "65b0e87d2671",
+      "authorName": "Diya019",
+      "authorEmailMasked": "di***7@gmail.com",
+      "committerName": "Diya019",
+      "committerEmailMasked": "di***7@gmail.com",
+      "date": "2026-11-21 18:41:23 +0530",
+      "refs": "",
+      "subject": "feat: add patient management features including patient registration, details, and listing"
+    },
+    {
+      "hash": "b81fd50fbcfd",
+      "authorName": "Aritra Das",
+      "authorEmailMasked": "ar***7@gmail.com",
+      "committerName": "Aritra Das",
+      "committerEmailMasked": "ar***7@gmail.com",
+      "date": "2026-11-21 01:44:35 +0530",
+      "refs": "",
+      "subject": "Initial commit: Set up SomniSense frontend"
+    }
+  ],
+  "diffStatSummary": [
+    " frontend/src/services/deviceService.js             |   5 +",
+    " frontend/src/services/patientService.js            |  41 +-",
+    " frontend/src/test/PatientDetailsPage.test.jsx      | 332 ++++++---",
+    " frontend/src/test/StatusBadge.test.jsx             |   4 +",
+    " 41 files changed, 2407 insertions(+), 1365 deletions(-)"
+  ]
+}

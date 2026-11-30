@@ -1,0 +1,61 @@
+{
+  "status_banner": "EXPLORATORY UCDDB PILOT \u2014 LABEL HARMONIZATION SUMMARY",
+  "stage_code_totals": {
+    "0": 4707,
+    "2": 3403,
+    "3": 6985,
+    "4": 673,
+    "5": 1990,
+    "1": 3016,
+    "_trailing_unscored_seconds": 428,
+    "8": 15
+  },
+  "respevt_type_totals": {
+    "HYP-C": 1076,
+    "HYP-O": 1433,
+    "APNEA-O": 216,
+    "HYP-M": 114,
+    "APNEA-M": 136,
+    "POSSIBLE": 19,
+    "APNEA-C": 343,
+    "PB": 91
+  },
+  "window_attrition": {
+    "total_60s_10s_windows": 62276,
+    "stage_category_counts": {
+      "FULL_SLEEP": 44065,
+      "WAKE_ONLY": 10659,
+      "MIXED_SLEEP_WAKE": 7453,
+      "UNKNOWN_OR_PARTIAL": 99
+    },
+    "target_a_obstr_counts": {
+      "ELIGIBLE_NEG": 30594,
+      "EXCLUDED": 18211,
+      "ELIGIBLE_POS": 6626,
+      "EXCLUDED_CENTRAL_MIXED_CONTAM": 5632,
+      "AMBIGUOUS": 1038,
+      "EXCLUDED_PB_OR_POSSIBLE": 175
+    },
+    "target_b_all_ah_counts": {
+      "ELIGIBLE_NEG": 30594,
+      "EXCLUDED": 18211,
+      "ELIGIBLE_POS": 11918,
+      "AMBIGUOUS": 1378,
+      "EXCLUDED_PB_OR_POSSIBLE": 175
+    },
+    "pb_overlapping_windows": 322,
+    "possible_overlapping_windows": 129,
+    "target_c_obstr_excl_pb_poss_eligible": {
+      "pos": 6591,
+      "neg": 30594
+    },
+    "target_c_all_ah_excl_pb_poss_eligible": {
+      "pos": 11764,
+      "neg": 30594
+    },
+    "target_d_central_mixed_eligible": {
+      "pos": 6240,
+      "neg": 30769
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "nginx_health_proxy_unauth_csrf_internal_block": true,
+    "first_admin_bootstrap_and_login": true,
+    "rbac_admin_200_operator_403": true,
+    "simulator_ingestion_model_c_sqe_and_session_end": true
+  },
+  "patientId": "73f25f33-201c-481f-bdb7-661d7a9714a8",
+  "patientCode": "PT-UBAPY9YJ",
+  "sessionId": "9124d5bc-651d-4df5-99b3-e22f7a3092b7",
+  "readingsTotal": 66,
+  "predictionsTotal": 1,
+  "apiHosts": [
+    "localhost:8088"
+  ],
+  "runtimeConsoleErrors": [],
+  "persistence": {
+    "persistedPatientId": "73f25f33-201c-481f-bdb7-661d7a9714a8",
+    "persistedReadings": 66,
+    "persistedPredictions": 1,
+    "persistenceVerified": true
+  }
+}

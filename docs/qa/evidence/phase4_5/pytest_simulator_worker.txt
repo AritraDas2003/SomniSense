@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\LORD\Downloads\Minor_Project\SomniSense\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LORD\Downloads\Minor_Project\SomniSense_Team\simulator-worker
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/test_engine_s1_s3.py::test_seeded_determinism_and_step_resume_fast_forward PASSED [ 10%]
+tests/test_engine_s1_s3.py::test_s2_scenarios_produce_distinct_physiological_dynamics PASSED [ 20%]
+tests/test_engine_s1_s3.py::test_s3_quality_presets_and_transient_dropouts PASSED [ 30%]
+tests/test_engine_s1_s3.py::test_simulator_worker_contains_no_database_or_ai_model_dependencies PASSED [ 40%]
+tests/test_worker_lifecycle_and_fencing.py::test_health_ready_and_internal_key_auth PASSED [ 50%]
+tests/test_worker_lifecycle_and_fencing.py::test_start_pause_resume_continuity_and_older_gen_protection PASSED [ 60%]
+tests/test_worker_lifecycle_and_fencing.py::test_http_control_endpoints_drive_lifecycle_and_graceful_shutdown PASSED [ 70%]
+tests/test_worker_lifecycle_and_fencing.py::test_stale_generation_409_terminates_immediately_without_retries PASSED [ 80%]
+tests/test_worker_lifecycle_and_fencing.py::test_network_retry_preserves_batch_order_and_backpressure_limits PASSED [ 90%]
+tests/test_worker_lifecycle_and_fencing.py::test_lease_expiration_halts_worker_when_backend_unreachable PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\SomniSense\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\LORD\Downloads\Minor_Project\SomniSense\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 10 passed, 1 warning in 4.96s ========================

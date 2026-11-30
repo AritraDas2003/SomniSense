@@ -1,0 +1,205 @@
+{
+  "phase": "3E-SOAK",
+  "targetFullDurationSeconds": 7200,
+  "actualDurationSeconds": 180,
+  "wallElapsedSeconds": 195.22,
+  "full120MinVerified": false,
+  "concurrentSessions": 10,
+  "seed": 35000,
+  "adapterStats": {
+    "generatedFrames": 1800,
+    "sentFrames": 1800,
+    "acceptedReadings": 1800,
+    "duplicateReadings": 0,
+    "outOfModelRangeReadings": 0,
+    "rejectedReadings": 0,
+    "rejectedRequests": 0,
+    "httpRetries": 0,
+    "requestCount": 320,
+    "latencyMsP50": 23.385,
+    "latencyMsP95": 33.697,
+    "latencyMsP99": 49.753,
+    "lastReceivedAt": "2026-11-28T15:51:45.624649Z"
+  },
+  "dbTotals": {
+    "total_readings": 1800,
+    "distinct_keys": 1800,
+    "total_predictions": 130,
+    "backfilled_predictions": 6,
+    "pending_retries": 0,
+    "failed_exhausted": 0,
+    "xact_rollbacks": 0,
+    "deadlocks": 0,
+    "blks_hit": 97742,
+    "blks_read": 35
+  },
+  "staleObservedBeforeReconnect": {
+    "PHY-SOAK-04": "STALE",
+    "PHY-SOAK-03": "STALE"
+  },
+  "dashboardApi": {
+    "pollCount": 38,
+    "errorCount": 0,
+    "latencyMsP50": 26.381,
+    "latencyMsP95": 37.074,
+    "latencyMsP99": 46.835
+  },
+  "resourceSamples": [
+    {
+      "processes": [
+        {
+          "Id": 24068,
+          "ProcessName": "cmd",
+          "CPU": 0,
+          "WorkingSetMB": 7.57,
+          "PrivateMB": 6.74
+        },
+        {
+          "Id": 31856,
+          "ProcessName": "cmd",
+          "CPU": 0.046875,
+          "WorkingSetMB": 10.74,
+          "PrivateMB": 7.84
+        },
+        {
+          "Id": 10776,
+          "ProcessName": "postgres",
+          "CPU": 0.046875,
+          "WorkingSetMB": 31.59,
+          "PrivateMB": 3.64
+        }
+      ],
+      "tSec": 0.3
+    },
+    {
+      "processes": [
+        {
+          "Id": 24068,
+          "ProcessName": "cmd",
+          "CPU": 0,
+          "WorkingSetMB": 7.57,
+          "PrivateMB": 6.74
+        },
+        {
+          "Id": 31856,
+          "ProcessName": "cmd",
+          "CPU": 0.046875,
+          "WorkingSetMB": 10.74,
+          "PrivateMB": 7.84
+        },
+        {
+          "Id": 10776,
+          "ProcessName": "postgres",
+          "CPU": 0.046875,
+          "WorkingSetMB": 31.59,
+          "PrivateMB": 3.64
+        }
+      ],
+      "tSec": 5.6
+    },
+    {
+      "processes": [
+        {
+          "Id": 24068,
+          "ProcessName": "cmd",
+          "CPU": 0,
+          "WorkingSetMB": 7.57,
+          "PrivateMB": 6.74
+        },
+        {
+          "Id": 31856,
+          "ProcessName": "cmd",
+          "CPU": 0.046875,
+          "WorkingSetMB": 10.74,
+          "PrivateMB": 7.84
+        },
+        {
+          "Id": 10776,
+          "ProcessName": "postgres",
+          "CPU": 0.046875,
+          "WorkingSetMB": 31.59,
+          "PrivateMB": 3.64
+        }
+      ],
+      "tSec": 10.8
+    },
+    {
+      "processes": [
+        {
+          "Id": 24068,
+          "ProcessName": "cmd",
+          "CPU": 0,
+          "WorkingSetMB": 7.53,
+          "PrivateMB": 3.72
+        },
+        {
+          "Id": 31856,
+          "ProcessName": "cmd",
+          "CPU": 0.046875,
+          "WorkingSetMB": 10.7,
+          "PrivateMB": 4.82
+        },
+        {
+          "Id": 10776,
+          "ProcessName": "postgres",
+          "CPU": 0.078125,
+          "WorkingSetMB": 31.57,
+          "PrivateMB": 3.55
+        }
+      ],
+      "tSec": 183.8
+    },
+    {
+      "processes": [
+        {
+          "Id": 24068,
+          "ProcessName": "cmd",
+          "CPU": 0,
+          "WorkingSetMB": 7.53,
+          "PrivateMB": 3.72
+        },
+        {
+          "Id": 31856,
+          "ProcessName": "cmd",
+          "CPU": 0.046875,
+          "WorkingSetMB": 10.7,
+          "PrivateMB": 4.82
+        },
+        {
+          "Id": 10776,
+          "ProcessName": "postgres",
+          "CPU": 0.078125,
+          "WorkingSetMB": 31.57,
+          "PrivateMB": 3.55
+        }
+      ],
+      "tSec": 189.0
+    },
+    {
+      "processes": [
+        {
+          "Id": 24068,
+          "ProcessName": "cmd",
+          "CPU": 0,
+          "WorkingSetMB": 7.53,
+          "PrivateMB": 3.72
+        },
+        {
+          "Id": 31856,
+          "ProcessName": "cmd",
+          "CPU": 0.046875,
+          "WorkingSetMB": 10.7,
+          "PrivateMB": 4.82
+        },
+        {
+          "Id": 10776,
+          "ProcessName": "postgres",
+          "CPU": 0.078125,
+          "WorkingSetMB": 31.57,
+          "PrivateMB": 3.55
+        }
+      ],
+      "tSec": 194.3
+    }
+  ]
+}

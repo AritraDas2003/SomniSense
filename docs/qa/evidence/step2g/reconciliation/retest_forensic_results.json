@@ -1,0 +1,1827 @@
+{
+  "retest_started_utc": "2026-11-27T16:07:36.660304Z",
+  "issue_a_api_db_parity": {
+    "reproduced_size_200_error": {
+      "status_code": 400,
+      "body": {
+        "timestamp": "2026-11-27T16:10:24.937642800Z",
+        "status": 400,
+        "error": "Bad Request",
+        "code": "VALIDATION_FAILED",
+        "message": "Request has invalid fields",
+        "path": "/api/v1/sessions/cc5849ad-6c1c-46e3-9232-3062ba6f15f1/predictions",
+        "correlationId": "c9686e91-86c3-4a51-bdcf-58079b93cb40",
+        "fieldErrors": [
+          {
+            "field": "size",
+            "message": "must be less than or equal to 100"
+          }
+        ]
+      }
+    },
+    "sessions_tested": 20,
+    "total_db_predictions": 66,
+    "total_api_predictions": 66,
+    "total_matched_ids": 66,
+    "total_unmatched_ids": 0,
+    "total_status_mismatches": 0,
+    "total_timestamp_mismatches": 0,
+    "all_orders_exact": true,
+    "per_session": [
+      {
+        "tag": "A_1_normal",
+        "session_id": "cc5849ad-6c1c-46e3-9232-3062ba6f15f1",
+        "db_count": 7,
+        "api_total_elements": 7,
+        "api_fetched_count": 7,
+        "matched_ids": 7,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": true
+      },
+      {
+        "tag": "A_2_severe",
+        "session_id": "c845217c-7b06-450c-91f4-54b71ab9b6fa",
+        "db_count": 7,
+        "api_total_elements": 7,
+        "api_fetched_count": 7,
+        "matched_ids": 7,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": true
+      },
+      {
+        "tag": "A_3_modera",
+        "session_id": "d2f851ae-e9e5-43be-9916-7edd23bec7d1",
+        "db_count": 7,
+        "api_total_elements": 7,
+        "api_fetched_count": 7,
+        "matched_ids": 7,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": true
+      },
+      {
+        "tag": "D_JOB_TRACE",
+        "session_id": "951982b7-05a9-49a3-af97-358953a75bea",
+        "db_count": 7,
+        "api_total_elements": 7,
+        "api_fetched_count": 7,
+        "matched_ids": 7,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B1_FLAT_97_64",
+        "session_id": "4b985b4c-2fb3-4559-8627-73084b346c3e",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B2_FLAT_88_72",
+        "session_id": "9d683557-91e6-4ddd-b6f5-c4e942c20eea",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B3_FLAT_50_30",
+        "session_id": "253634d7-fb0e-400b-96e0-87502b054edc",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B4_FLAT_SPO2_VAR_HR",
+        "session_id": "6c770916-5dfb-4f7d-abab-e239eaaef304",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B5_FLAT_HR_VAR_SPO2",
+        "session_id": "a4bce597-b015-48ff-88e5-930e9b47135a",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B6_HEAVY_NOISE_1F",
+        "session_id": "16f0e820-8fab-4578-bcff-cd94d60b8656",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B7_DRIFT_THEN_STUCK",
+        "session_id": "5433e4ce-47d1-419a-8182-7c98d525ece8",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B7B_GRADUAL_DRIFT",
+        "session_id": "e9196e58-1f88-4a0d-a7ba-94364b229d55",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B8_STUCK_RECOVERY",
+        "session_id": "f9d417bd-2520-45e1-be27-043f8b3f746b",
+        "db_count": 8,
+        "api_total_elements": 8,
+        "api_fetched_count": 8,
+        "matched_ids": 8,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B9_RANGE_MISMATCH_45",
+        "session_id": "7f465886-4541-4f88-b1d4-c7c5a321b3e8",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "B10_FINDING5_CAND",
+        "session_id": "38d6b008-15f7-4596-a23c-59c29e340583",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "C1_NULL_SPO2_SAME_TS",
+        "session_id": "d1778656-feda-4ec8-8cde-698187f29952",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "C2_NULL_HR_SAME_TS",
+        "session_id": "97da163d-a377-4a05-a409-d5e3dc6dce64",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "C3_SUBSEC_BUCKETS",
+        "session_id": "865a4a80-eb8d-480f-87a3-84756c4ab438",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "C4_DUP_KEYS",
+        "session_id": "216ac695-6b55-4b34-99bd-d82ec895b1d5",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      },
+      {
+        "tag": "C5_CONCURRENT_DELAYED",
+        "session_id": "caf81c7e-d9cf-42c1-9fec-7d8ef0cb2f81",
+        "db_count": 2,
+        "api_total_elements": 2,
+        "api_fetched_count": 2,
+        "matched_ids": 2,
+        "unmatched_ids": 0,
+        "status_mismatches": 0,
+        "timestamp_mismatches": 0,
+        "order_exact_match": true,
+        "small_page_size2_verified": null
+      }
+    ]
+  },
+  "issue_b_physical_signals": [
+    {
+      "name": "B1_FLAT_97_64",
+      "session_id": "4b985b4c-2fb3-4559-8627-73084b346c3e",
+      "started_at": "2026-11-27T16:08:00.463634500Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.463635+05:30",
+        "window_end": "2026-11-27 21:39:00.463635+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.080353,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:00.563634+05:30",
+        "db_last_measured_at": "2026-11-27 21:38:59.563634+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 97.0,
+        "spo2_grid_max": 97.0,
+        "spo2_grid_std": 0.0,
+        "spo2_grid_sample_first5": [
+          97.0,
+          97.0,
+          97.0,
+          97.0,
+          97.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 64.0,
+        "hr_grid_max": 64.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          64.0,
+          64.0,
+          64.0,
+          64.0,
+          64.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.080353,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B2_FLAT_88_72",
+      "session_id": "9d683557-91e6-4ddd-b6f5-c4e942c20eea",
+      "started_at": "2026-11-27T16:08:00.515482Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.515482+05:30",
+        "window_end": "2026-11-27 21:39:00.515482+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.129899,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:00.615482+05:30",
+        "db_last_measured_at": "2026-11-27 21:38:59.615482+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 88.0,
+        "spo2_grid_max": 88.0,
+        "spo2_grid_std": 0.0,
+        "spo2_grid_sample_first5": [
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 72.0,
+        "hr_grid_max": 72.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          72.0,
+          72.0,
+          72.0,
+          72.0,
+          72.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.129899,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B3_FLAT_50_30",
+      "session_id": "253634d7-fb0e-400b-96e0-87502b054edc",
+      "started_at": "2026-11-27T16:08:00.570012500Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.570013+05:30",
+        "window_end": "2026-11-27 21:39:00.570013+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.00028,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:00.670012+05:30",
+        "db_last_measured_at": "2026-11-27 21:38:59.670012+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 50.0,
+        "spo2_grid_max": 50.0,
+        "spo2_grid_std": 0.0,
+        "spo2_grid_sample_first5": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 30.0,
+        "hr_grid_max": 30.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.00028,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B4_FLAT_SPO2_VAR_HR",
+      "session_id": "6c770916-5dfb-4f7d-abab-e239eaaef304",
+      "started_at": "2026-11-27T16:08:00.628133200Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.628133+05:30",
+        "window_end": "2026-11-27 21:39:00.628133+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.10605,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:00.728133+05:30",
+        "db_last_measured_at": "2026-11-27 21:38:59.728133+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 96.0,
+        "spo2_grid_max": 96.0,
+        "spo2_grid_std": 0.0,
+        "spo2_grid_sample_first5": [
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 60.5,
+        "hr_grid_max": 75.5,
+        "hr_grid_std": 5.4327,
+        "hr_grid_sample_first5": [
+          68.0,
+          69.49,
+          70.92,
+          72.23,
+          73.38
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.10605,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B5_FLAT_HR_VAR_SPO2",
+      "session_id": "a4bce597-b015-48ff-88e5-930e9b47135a",
+      "started_at": "2026-11-27T16:08:00.705172400Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.705172+05:30",
+        "window_end": "2026-11-27 21:39:00.705172+05:30",
+        "predictionStatus": "NEEDS_REVIEW",
+        "predictedClass": "APNEA_EVENT",
+        "confidenceScore": 0.793791,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:00.805172+05:30",
+        "db_last_measured_at": "2026-11-27 21:38:59.805172+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 86.5,
+        "spo2_grid_max": 96.49,
+        "spo2_grid_std": 3.454,
+        "spo2_grid_sample_first5": [
+          91.5,
+          92.4,
+          93.26,
+          94.07,
+          94.8
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 68.0,
+        "hr_grid_max": 68.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "NEEDS_REVIEW",
+          "predictedClass": "APNEA_EVENT",
+          "confidenceScore": 0.793791,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B6_HEAVY_NOISE_1F",
+      "session_id": "16f0e820-8fab-4578-bcff-cd94d60b8656",
+      "started_at": "2026-11-27T16:08:00.780552200Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.780552+05:30",
+        "window_end": "2026-11-27 21:39:00.780552+05:30",
+        "predictionStatus": "NEEDS_REVIEW",
+        "predictedClass": "APNEA_EVENT",
+        "confidenceScore": 0.999228,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:00.880552+05:30",
+        "db_last_measured_at": "2026-11-27 21:38:59.880552+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 89.56,
+        "spo2_grid_max": 100.0,
+        "spo2_grid_std": 2.5693,
+        "spo2_grid_sample_first5": [
+          94.98,
+          96.68,
+          96.34,
+          96.29,
+          98.6
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 32.99,
+        "hr_grid_max": 84.29,
+        "hr_grid_std": 11.7478,
+        "hr_grid_sample_first5": [
+          76.11,
+          71.84,
+          69.51,
+          59.25,
+          61.4
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "NEEDS_REVIEW",
+          "predictedClass": "APNEA_EVENT",
+          "confidenceScore": 0.999228,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B7_DRIFT_THEN_STUCK",
+      "session_id": "5433e4ce-47d1-419a-8182-7c98d525ece8",
+      "started_at": "2026-11-27T16:08:00.849809900Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.84981+05:30",
+        "window_end": "2026-11-27 21:39:00.84981+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.484481,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:00.949809+05:30",
+        "db_last_measured_at": "2026-11-27 21:38:59.949809+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 90.5,
+        "spo2_grid_max": 98.0,
+        "spo2_grid_std": 2.4897,
+        "spo2_grid_sample_first5": [
+          98.0,
+          97.75,
+          97.5,
+          97.25,
+          97.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 64.0,
+        "hr_grid_max": 73.0,
+        "hr_grid_std": 2.9876,
+        "hr_grid_sample_first5": [
+          64.0,
+          64.3,
+          64.6,
+          64.9,
+          65.2
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.484481,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B7B_GRADUAL_DRIFT",
+      "session_id": "e9196e58-1f88-4a0d-a7ba-94364b229d55",
+      "started_at": "2026-11-27T16:08:00.933167800Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.933168+05:30",
+        "window_end": "2026-11-27 21:39:00.933168+05:30",
+        "predictionStatus": "NEEDS_REVIEW",
+        "predictedClass": "APNEA_EVENT",
+        "confidenceScore": 0.731003,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:01.033167+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:00.033167+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 91.51,
+        "spo2_grid_max": 98.0,
+        "spo2_grid_std": 1.9211,
+        "spo2_grid_sample_first5": [
+          98.0,
+          97.89,
+          97.78,
+          97.67,
+          97.56
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 62.0,
+        "hr_grid_max": 76.75,
+        "hr_grid_std": 4.3661,
+        "hr_grid_sample_first5": [
+          62.0,
+          62.25,
+          62.5,
+          62.75,
+          63.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "NEEDS_REVIEW",
+          "predictedClass": "APNEA_EVENT",
+          "confidenceScore": 0.731003,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B8_STUCK_RECOVERY",
+      "session_id": "f9d417bd-2520-45e1-be27-043f8b3f746b",
+      "started_at": "2026-11-27T16:08:00.994754400Z",
+      "api_accepted": 120,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 120,
+      "db_predictions_count": 8,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:00.994754+05:30",
+        "window_end": "2026-11-27 21:39:00.994754+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.060216,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:01.094754+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:00.094754+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 96.0,
+        "spo2_grid_max": 96.0,
+        "spo2_grid_std": 0.0,
+        "spo2_grid_sample_first5": [
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 68.0,
+        "hr_grid_max": 68.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.060216,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      },
+      "w1_db_prediction": {
+        "window_start": "2026-11-27 21:39:00.994754+05:30",
+        "window_end": "2026-11-27 21:40:00.994754+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.142175,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w1_local_grid_and_model": {
+        "db_rows_in_context": 120,
+        "db_first_measured_at": "2026-11-27 21:38:01.094754+05:30",
+        "db_last_measured_at": "2026-11-27 21:40:00.094754+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 95.7,
+        "spo2_grid_max": 97.2,
+        "spo2_grid_std": 0.4718,
+        "spo2_grid_sample_first5": [
+          97.2,
+          97.02,
+          96.84,
+          96.67,
+          96.51
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 61.0,
+        "hr_grid_max": 68.99,
+        "hr_grid_std": 2.8533,
+        "hr_grid_sample_first5": [
+          65.0,
+          65.99,
+          66.92,
+          67.73,
+          68.37
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.142175,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "name": "B9_RANGE_MISMATCH_45",
+      "session_id": "7f465886-4541-4f88-b1d4-c7c5a321b3e8",
+      "started_at": "2026-11-27T16:08:01.033792300Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:01.033792+05:30",
+        "window_end": "2026-11-27 21:39:01.033792+05:30",
+        "predictionStatus": "REJECTED",
+        "predictedClass": null,
+        "confidenceScore": null,
+        "inputQualityStatus": "REJECTED",
+        "errorMessage": "SPO2:REJECT_EMPTY"
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:01.133792+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:00.133792+05:30",
+        "spo2_grid_valid_in_win": 0,
+        "spo2_grid_nan_in_win": 60,
+        "spo2_grid_min": null,
+        "spo2_grid_max": null,
+        "spo2_grid_std": null,
+        "spo2_grid_sample_first5": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 68.0,
+        "hr_grid_max": 68.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0
+        ],
+        "spo2_quality": "EMPTY",
+        "spo2_reason": "REJECT_EMPTY",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "REJECTED",
+        "inference_invoked": false,
+        "local_model_output": {
+          "predictionStatus": "REJECTED",
+          "predictedClass": null,
+          "confidenceScore": null,
+          "inputQualityStatus": "REJECTED",
+          "errorMessage": "SPO2:REJECT_EMPTY"
+        }
+      }
+    },
+    {
+      "name": "B10_FINDING5_CAND",
+      "session_id": "38d6b008-15f7-4596-a23c-59c29e340583",
+      "started_at": "2026-11-27T16:08:01.104681100Z",
+      "api_accepted": 60,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:01.104681+05:30",
+        "window_end": "2026-11-27 21:39:01.104681+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.5,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:01.204681+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:00.204681+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 90.3,
+        "spo2_grid_max": 95.09,
+        "spo2_grid_std": 1.7035,
+        "spo2_grid_sample_first5": [
+          92.73,
+          93.2,
+          93.62,
+          94.11,
+          94.46
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 64.51,
+        "hr_grid_max": 71.5,
+        "hr_grid_std": 2.5583,
+        "hr_grid_sample_first5": [
+          71.5,
+          71.45,
+          71.3,
+          71.05,
+          70.72
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.5,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      }
+    }
+  ],
+  "issue_c_aggregation": [
+    {
+      "name": "C1_NULL_SPO2_SAME_TS",
+      "session_id": "d1778656-feda-4ec8-8cde-698187f29952",
+      "started_at": "2026-11-27T16:08:01.215314600Z",
+      "api_accepted": 120,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 120,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:01.215315+05:30",
+        "window_end": "2026-11-27 21:39:01.215315+05:30",
+        "predictionStatus": "REJECTED",
+        "predictedClass": null,
+        "confidenceScore": null,
+        "inputQualityStatus": "REJECTED",
+        "errorMessage": "SPO2:REJECT_EMPTY"
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 120,
+        "db_first_measured_at": "2026-11-27 21:38:01.315314+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:00.315314+05:30",
+        "spo2_grid_valid_in_win": 0,
+        "spo2_grid_nan_in_win": 60,
+        "spo2_grid_min": null,
+        "spo2_grid_max": null,
+        "spo2_grid_std": null,
+        "spo2_grid_sample_first5": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 70.0,
+        "hr_grid_max": 70.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0
+        ],
+        "spo2_quality": "EMPTY",
+        "spo2_reason": "REJECT_EMPTY",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "REJECTED",
+        "inference_invoked": false,
+        "local_model_output": {
+          "predictionStatus": "REJECTED",
+          "predictedClass": null,
+          "confidenceScore": null,
+          "inputQualityStatus": "REJECTED",
+          "errorMessage": "SPO2:REJECT_EMPTY"
+        }
+      },
+      "sample_db_rows_first8": [
+        [
+          "c1w1-0",
+          "2026-11-27 21:38:01.315314+05:30",
+          "2026-11-27 21:38:01.657923+05:30",
+          "96.50",
+          "68.00"
+        ],
+        [
+          "c1w2-0",
+          "2026-11-27 21:38:01.315314+05:30",
+          "2026-11-27 21:38:01.67544+05:30",
+          "NULL",
+          "70.00"
+        ],
+        [
+          "c1w1-1",
+          "2026-11-27 21:38:02.315314+05:30",
+          "2026-11-27 21:38:01.657923+05:30",
+          "96.50",
+          "68.00"
+        ],
+        [
+          "c1w2-1",
+          "2026-11-27 21:38:02.315314+05:30",
+          "2026-11-27 21:38:01.67544+05:30",
+          "NULL",
+          "70.00"
+        ],
+        [
+          "c1w1-2",
+          "2026-11-27 21:38:03.315314+05:30",
+          "2026-11-27 21:38:01.657923+05:30",
+          "96.50",
+          "68.00"
+        ],
+        [
+          "c1w2-2",
+          "2026-11-27 21:38:03.315314+05:30",
+          "2026-11-27 21:38:01.67544+05:30",
+          "NULL",
+          "70.00"
+        ],
+        [
+          "c1w1-3",
+          "2026-11-27 21:38:04.315314+05:30",
+          "2026-11-27 21:38:01.657923+05:30",
+          "96.50",
+          "68.00"
+        ],
+        [
+          "c1w2-3",
+          "2026-11-27 21:38:04.315314+05:30",
+          "2026-11-27 21:38:02.912839+05:30",
+          "NULL",
+          "70.00"
+        ]
+      ]
+    },
+    {
+      "name": "C2_NULL_HR_SAME_TS",
+      "session_id": "97da163d-a377-4a05-a409-d5e3dc6dce64",
+      "started_at": "2026-11-27T16:08:01.257183400Z",
+      "api_accepted": 120,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 120,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:01.257183+05:30",
+        "window_end": "2026-11-27 21:39:01.257183+05:30",
+        "predictionStatus": "REJECTED",
+        "predictedClass": null,
+        "confidenceScore": null,
+        "inputQualityStatus": "REJECTED",
+        "errorMessage": "HR:REJECT_EMPTY"
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 120,
+        "db_first_measured_at": "2026-11-27 21:38:01.357183+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:00.357183+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 95.5,
+        "spo2_grid_max": 95.5,
+        "spo2_grid_std": 0.0,
+        "spo2_grid_sample_first5": [
+          95.5,
+          95.5,
+          95.5,
+          95.5,
+          95.5
+        ],
+        "hr_grid_valid_in_win": 0,
+        "hr_grid_nan_in_win": 60,
+        "hr_grid_min": null,
+        "hr_grid_max": null,
+        "hr_grid_std": null,
+        "hr_grid_sample_first5": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "EMPTY",
+        "hr_reason": "REJECT_EMPTY",
+        "combined_quality": "REJECTED",
+        "inference_invoked": false,
+        "local_model_output": {
+          "predictionStatus": "REJECTED",
+          "predictedClass": null,
+          "confidenceScore": null,
+          "inputQualityStatus": "REJECTED",
+          "errorMessage": "HR:REJECT_EMPTY"
+        }
+      },
+      "sample_db_rows_first8": [
+        [
+          "c2w1-0",
+          "2026-11-27 21:38:01.357183+05:30",
+          "2026-11-27 21:38:01.688472+05:30",
+          "96.50",
+          "68.00"
+        ],
+        [
+          "c2w2-0",
+          "2026-11-27 21:38:01.357183+05:30",
+          "2026-11-27 21:38:01.704388+05:30",
+          "95.50",
+          "NULL"
+        ],
+        [
+          "c2w1-1",
+          "2026-11-27 21:38:02.357183+05:30",
+          "2026-11-27 21:38:01.688472+05:30",
+          "96.50",
+          "68.00"
+        ],
+        [
+          "c2w2-1",
+          "2026-11-27 21:38:02.357183+05:30",
+          "2026-11-27 21:38:01.704388+05:30",
+          "95.50",
+          "NULL"
+        ],
+        [
+          "c2w1-2",
+          "2026-11-27 21:38:03.357183+05:30",
+          "2026-11-27 21:38:01.688472+05:30",
+          "96.50",
+          "68.00"
+        ],
+        [
+          "c2w2-2",
+          "2026-11-27 21:38:03.357183+05:30",
+          "2026-11-27 21:38:01.704388+05:30",
+          "95.50",
+          "NULL"
+        ],
+        [
+          "c2w1-3",
+          "2026-11-27 21:38:04.357183+05:30",
+          "2026-11-27 21:38:01.688472+05:30",
+          "96.50",
+          "68.00"
+        ],
+        [
+          "c2w2-3",
+          "2026-11-27 21:38:04.357183+05:30",
+          "2026-11-27 21:38:02.936906+05:30",
+          "95.50",
+          "NULL"
+        ]
+      ]
+    },
+    {
+      "name": "C3_SUBSEC_BUCKETS",
+      "session_id": "865a4a80-eb8d-480f-87a3-84756c4ab438",
+      "started_at": "2026-11-27T16:08:01.306441400Z",
+      "api_accepted": 120,
+      "api_duplicates": 0,
+      "api_rejected": 0,
+      "db_readings": 120,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:01.306441+05:30",
+        "window_end": "2026-11-27 21:39:01.306441+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.089965,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 120,
+        "db_first_measured_at": "2026-11-27 21:38:01.456441+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:01.156441+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 91.0,
+        "spo2_grid_max": 91.0,
+        "spo2_grid_std": 0.0,
+        "spo2_grid_sample_first5": [
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 78.0,
+        "hr_grid_max": 78.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          78.0,
+          78.0,
+          78.0,
+          78.0,
+          78.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.089965,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      },
+      "sample_db_rows_first8": [
+        [
+          "c3a-0",
+          "2026-11-27 21:38:01.456441+05:30",
+          "2026-11-27 21:38:01.717995+05:30",
+          "96.00",
+          "64.00"
+        ],
+        [
+          "c3b-0",
+          "2026-11-27 21:38:02.156441+05:30",
+          "2026-11-27 21:38:01.732951+05:30",
+          "91.00",
+          "78.00"
+        ],
+        [
+          "c3a-1",
+          "2026-11-27 21:38:02.456441+05:30",
+          "2026-11-27 21:38:01.717995+05:30",
+          "96.00",
+          "64.00"
+        ],
+        [
+          "c3b-1",
+          "2026-11-27 21:38:03.156441+05:30",
+          "2026-11-27 21:38:01.732951+05:30",
+          "91.00",
+          "78.00"
+        ],
+        [
+          "c3a-2",
+          "2026-11-27 21:38:03.456441+05:30",
+          "2026-11-27 21:38:01.717995+05:30",
+          "96.00",
+          "64.00"
+        ],
+        [
+          "c3b-2",
+          "2026-11-27 21:38:04.156441+05:30",
+          "2026-11-27 21:38:01.732951+05:30",
+          "91.00",
+          "78.00"
+        ],
+        [
+          "c3a-3",
+          "2026-11-27 21:38:04.456441+05:30",
+          "2026-11-27 21:38:01.717995+05:30",
+          "96.00",
+          "64.00"
+        ],
+        [
+          "c3b-3",
+          "2026-11-27 21:38:05.156441+05:30",
+          "2026-11-27 21:38:02.95767+05:30",
+          "91.00",
+          "78.00"
+        ]
+      ]
+    },
+    {
+      "name": "C4_DUP_KEYS",
+      "session_id": "216ac695-6b55-4b34-99bd-d82ec895b1d5",
+      "started_at": "2026-11-27T16:08:01.357453500Z",
+      "api_accepted": 60,
+      "api_duplicates": 30,
+      "api_rejected": 0,
+      "db_readings": 60,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:01.357454+05:30",
+        "window_end": "2026-11-27 21:39:01.357454+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.07828,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 60,
+        "db_first_measured_at": "2026-11-27 21:38:01.457453+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:00.457453+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 97.0,
+        "spo2_grid_max": 97.0,
+        "spo2_grid_std": 0.0,
+        "spo2_grid_sample_first5": [
+          97.0,
+          97.0,
+          97.0,
+          97.0,
+          97.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 65.0,
+        "hr_grid_max": 65.0,
+        "hr_grid_std": 0.0,
+        "hr_grid_sample_first5": [
+          65.0,
+          65.0,
+          65.0,
+          65.0,
+          65.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.07828,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      },
+      "sample_db_rows_first8": [
+        [
+          "c4-0",
+          "2026-11-27 21:38:01.457453+05:30",
+          "2026-11-27 21:38:01.75881+05:30",
+          "97.00",
+          "65.00"
+        ],
+        [
+          "c4-1",
+          "2026-11-27 21:38:02.457453+05:30",
+          "2026-11-27 21:38:01.75881+05:30",
+          "97.00",
+          "65.00"
+        ],
+        [
+          "c4-2",
+          "2026-11-27 21:38:03.457453+05:30",
+          "2026-11-27 21:38:01.75881+05:30",
+          "97.00",
+          "65.00"
+        ],
+        [
+          "c4-3",
+          "2026-11-27 21:38:04.457453+05:30",
+          "2026-11-27 21:38:01.75881+05:30",
+          "97.00",
+          "65.00"
+        ],
+        [
+          "c4-4",
+          "2026-11-27 21:38:05.457453+05:30",
+          "2026-11-27 21:38:01.75881+05:30",
+          "97.00",
+          "65.00"
+        ],
+        [
+          "c4-5",
+          "2026-11-27 21:38:06.457453+05:30",
+          "2026-11-27 21:38:02.96698+05:30",
+          "97.00",
+          "65.00"
+        ],
+        [
+          "c4-6",
+          "2026-11-27 21:38:07.457453+05:30",
+          "2026-11-27 21:38:04.10667+05:30",
+          "97.00",
+          "65.00"
+        ],
+        [
+          "c4-7",
+          "2026-11-27 21:38:08.457453+05:30",
+          "2026-11-27 21:38:05.265732+05:30",
+          "97.00",
+          "65.00"
+        ]
+      ]
+    },
+    {
+      "name": "C5_CONCURRENT_DELAYED",
+      "session_id": "caf81c7e-d9cf-42c1-9fec-7d8ef0cb2f81",
+      "started_at": "2026-11-27T16:08:01.433944500Z",
+      "api_accepted": 120,
+      "api_duplicates": 10,
+      "api_rejected": 0,
+      "db_readings": 120,
+      "db_predictions_count": 2,
+      "w0_db_prediction": {
+        "window_start": "2026-11-27 21:38:01.433945+05:30",
+        "window_end": "2026-11-27 21:39:01.433945+05:30",
+        "predictionStatus": "COMPLETED",
+        "predictedClass": "NORMAL",
+        "confidenceScore": 0.207181,
+        "inputQualityStatus": "VALID",
+        "errorMessage": null
+      },
+      "w0_local_grid_and_model": {
+        "db_rows_in_context": 120,
+        "db_first_measured_at": "2026-11-27 21:38:01.633944+05:30",
+        "db_last_measured_at": "2026-11-27 21:39:01.133944+05:30",
+        "spo2_grid_valid_in_win": 60,
+        "spo2_grid_nan_in_win": 0,
+        "spo2_grid_min": 93.0,
+        "spo2_grid_max": 96.0,
+        "spo2_grid_std": 1.5127,
+        "spo2_grid_sample_first5": [
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0
+        ],
+        "hr_grid_valid_in_win": 60,
+        "hr_grid_nan_in_win": 0,
+        "hr_grid_min": 66.0,
+        "hr_grid_max": 74.0,
+        "hr_grid_std": 4.0338,
+        "hr_grid_sample_first5": [
+          66.0,
+          66.0,
+          66.0,
+          66.0,
+          66.0
+        ],
+        "spo2_quality": "VALID",
+        "spo2_reason": "NONE_ELIGIBLE",
+        "hr_quality": "VALID",
+        "hr_reason": "NONE_ELIGIBLE",
+        "combined_quality": "VALID",
+        "inference_invoked": true,
+        "local_model_output": {
+          "predictionStatus": "COMPLETED",
+          "predictedClass": "NORMAL",
+          "confidenceScore": 0.207181,
+          "inputQualityStatus": "VALID",
+          "errorMessage": null
+        }
+      },
+      "sample_db_rows_first8": [
+        [
+          "c5d-0",
+          "2026-11-27 21:38:01.633944+05:30",
+          "2026-11-27 21:38:59.696898+05:30",
+          "89.00",
+          "82.00"
+        ],
+        [
+          "c5a-0",
+          "2026-11-27 21:38:02.133944+05:30",
+          "2026-11-27 21:38:57.589366+05:30",
+          "96.00",
+          "66.00"
+        ],
+        [
+          "c5d-1",
+          "2026-11-27 21:38:02.633944+05:30",
+          "2026-11-27 21:38:59.696898+05:30",
+          "89.00",
+          "82.00"
+        ],
+        [
+          "c5a-1",
+          "2026-11-27 21:38:03.133944+05:30",
+          "2026-11-27 21:38:57.589366+05:30",
+          "96.00",
+          "66.00"
+        ],
+        [
+          "c5d-2",
+          "2026-11-27 21:38:03.633944+05:30",
+          "2026-11-27 21:38:59.696898+05:30",
+          "89.00",
+          "82.00"
+        ],
+        [
+          "c5a-2",
+          "2026-11-27 21:38:04.133944+05:30",
+          "2026-11-27 21:38:57.589366+05:30",
+          "96.00",
+          "66.00"
+        ],
+        [
+          "c5d-3",
+          "2026-11-27 21:38:04.633944+05:30",
+          "2026-11-27 21:38:59.696898+05:30",
+          "89.00",
+          "82.00"
+        ],
+        [
+          "c5a-3",
+          "2026-11-27 21:38:05.133944+05:30",
+          "2026-11-27 21:38:57.589366+05:30",
+          "96.00",
+          "66.00"
+        ]
+      ],
+      "bucket0_rows": [
+        [
+          "c5d-0",
+          "2026-11-27 21:38:01.633944+05:30",
+          "2026-11-27 21:38:59.696898+05:30",
+          "89.00",
+          "82.00"
+        ],
+        [
+          "c5a-0",
+          "2026-11-27 21:38:02.133944+05:30",
+          "2026-11-27 21:38:57.589366+05:30",
+          "96.00",
+          "66.00"
+        ]
+      ],
+      "bucket30_rows": [
+        [
+          "c5a-30",
+          "2026-11-27 21:38:32.133944+05:30",
+          "2026-11-27 21:38:57.595108+05:30",
+          "96.00",
+          "66.00"
+        ],
+        [
+          "c5s-30",
+          "2026-11-27 21:38:32.133944+05:30",
+          "2026-11-27 21:38:59.706798+05:30",
+          "93.00",
+          "74.00"
+        ]
+      ],
+      "bucket30_grid_spo2": [
+        96.0,
+        96.0,
+        96.0,
+        96.0,
+        96.0
+      ]
+    }
+  ],
+  "issue_d_job_lifecycle": {
+    "step1_healthy_window": {
+      "elapsed_s": 76.41,
+      "predictions_count": 2,
+      "jobs_count": 0
+    },
+    "step2_during_outage": {
+      "elapsed_s": 83.65,
+      "retry_wait_jobs": 1,
+      "first_job": [
+        "bd016dcb-7310-4eec-9e43-c7c4704b713e",
+        "RETRY_WAIT",
+        "1",
+        "2026-11-27 21:38:20.018563+05:30",
+        "2026-11-27 21:39:20.018563+05:30"
+      ],
+      "predictions_count": 2
+    },
+    "step3_after_recovery": {
+      "elapsed_s": 94.73,
+      "jobs_succeeded": 1,
+      "jobs_retry_wait": 0,
+      "predictions_count": 4
+    },
+    "final_predictions": [
+      [
+        "2026-11-27 21:38:00.018563+05:30",
+        "2026-11-27 21:39:00.018563+05:30",
+        "COMPLETED",
+        "NORMAL"
+      ],
+      [
+        "2026-11-27 21:38:10.018563+05:30",
+        "2026-11-27 21:39:10.018563+05:30",
+        "COMPLETED",
+        "NORMAL"
+      ],
+      [
+        "2026-11-27 21:38:20.018563+05:30",
+        "2026-11-27 21:39:20.018563+05:30",
+        "COMPLETED",
+        "NORMAL"
+      ],
+      [
+        "2026-11-27 21:38:30.018563+05:30",
+        "2026-11-27 21:39:30.018563+05:30",
+        "COMPLETED",
+        "NORMAL"
+      ],
+      [
+        "2026-11-27 21:38:40.018563+05:30",
+        "2026-11-27 21:39:40.018563+05:30",
+        "COMPLETED",
+        "NORMAL"
+      ],
+      [
+        "2026-11-27 21:38:50.018563+05:30",
+        "2026-11-27 21:39:50.018563+05:30",
+        "COMPLETED",
+        "NORMAL"
+      ],
+      [
+        "2026-11-27 21:39:00.018563+05:30",
+        "2026-11-27 21:40:00.018563+05:30",
+        "COMPLETED",
+        "NORMAL"
+      ]
+    ],
+    "final_jobs": [
+      [
+        "bd016dcb-7310-4eec-9e43-c7c4704b713e",
+        "2026-11-27 21:38:20.018563+05:30",
+        "2026-11-27 21:39:20.018563+05:30",
+        "SUCCEEDED",
+        "2"
+      ]
+    ]
+  },
+  "issue_e_sim_isolation": {
+    "sim_pid": 5156,
+    "sim_health_response": {
+      "status": "UP",
+      "workerInstanceId": "sim-worker-43e0120d",
+      "activeRuns": 0,
+      "databaseAccess": false
+    },
+    "sim_status_active_runs_key": "activeRuns",
+    "sim_status_initial_active_runs": 0,
+    "requirements_txt": [
+      "fastapi==0.163.1",
+      "uvicorn==0.54.0",
+      "pydantic==2.14.3",
+      "numpy==2.5.3",
+      "httpx==0.28.1",
+      "pytest==9.1.1"
+    ],
+    "tcp_connections_raw": "",
+    "pg_connections_from_non_backend": [
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "PostgreSQL JDBC Driver",
+        "127.0.0.1/32",
+        "idle"
+      ],
+      [
+        "psql",
+        "127.0.0.1/32",
+        "active"
+      ]
+    ]
+  },
+  "issue_f_rollback_trace": {
+    "rollbacks_before_sim": 0,
+    "rollbacks_before_stale_post": 0,
+    "stale_post_http_status": 409,
+    "stale_post_body": {
+      "timestamp": "2026-11-27T16:10:30.264140100Z",
+      "status": 409,
+      "error": "Conflict",
+      "code": "STALE_WORKER_GENERATION",
+      "message": "Stale simulator workerGeneration; stop orphan worker",
+      "path": "/api/v1/ingestion/readings",
+      "correlationId": "9533c800-fb07-42a0-9fd5-0b4b21aae286",
+      "fieldErrors": []
+    },
+    "rollbacks_after_stale_post": 0,
+    "delta_from_stale_post": 0
+  },
+  "errors": [],
+  "retest_finished_utc": "2026-11-27T16:10:30.952543Z"
+}

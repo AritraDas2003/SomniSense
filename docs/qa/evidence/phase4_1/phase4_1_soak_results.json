@@ -1,0 +1,566 @@
+{
+  "phase": "3E-SOAK",
+  "targetFullDurationSeconds": 7200,
+  "actualDurationSeconds": 300,
+  "wallElapsedSeconds": 315.22,
+  "full120MinVerified": false,
+  "concurrentSessions": 10,
+  "seed": 35000,
+  "adapterStats": {
+    "generatedFrames": 3000,
+    "sentFrames": 3000,
+    "acceptedReadings": 3000,
+    "duplicateReadings": 0,
+    "outOfModelRangeReadings": 0,
+    "rejectedReadings": 0,
+    "rejectedRequests": 0,
+    "httpRetries": 0,
+    "requestCount": 560,
+    "latencyMsP50": 21.83,
+    "latencyMsP95": 31.982,
+    "latencyMsP99": 44.087,
+    "lastReceivedAt": "2026-11-29T11:00:48.845178700Z"
+  },
+  "dbTotals": {
+    "total_readings": 3000,
+    "distinct_keys": 3000,
+    "total_predictions": 250,
+    "backfilled_predictions": 6,
+    "pending_retries": 0,
+    "failed_exhausted": 0,
+    "xact_rollbacks": 0,
+    "deadlocks": 0,
+    "blks_hit": 147861,
+    "blks_read": 35
+  },
+  "staleObservedBeforeReconnect": {
+    "PHY-SOAK-03": "STALE",
+    "PHY-SOAK-04": "STALE"
+  },
+  "dashboardApi": {
+    "pollCount": 60,
+    "errorCount": 0,
+    "latencyMsP50": 27.268,
+    "latencyMsP95": 37.369,
+    "latencyMsP99": 68.436
+  },
+  "processTelemetrySummary": {
+    "byProcess": [
+      {
+        "role": "backend_jvm",
+        "pid": 32016,
+        "processName": "java",
+        "sampleCount": 60,
+        "startup": {
+          "tSec": 0.4,
+          "workingSetMB": 138.88,
+          "privateMB": 284.62,
+          "cpuSec": 10.891
+        },
+        "peakWorkingSetMB": 138.88,
+        "peakPrivateMB": 284.62,
+        "maxCpuSec": 10.984375,
+        "end": {
+          "tSec": 310.8,
+          "workingSetMB": 138.87,
+          "privateMB": 284.43,
+          "cpuSec": 10.984
+        }
+      },
+      {
+        "role": "backend_jvm",
+        "pid": 32020,
+        "processName": "java",
+        "sampleCount": 60,
+        "startup": {
+          "tSec": 0.4,
+          "workingSetMB": 371.59,
+          "privateMB": 430.59,
+          "cpuSec": 9.969
+        },
+        "peakWorkingSetMB": 388.55,
+        "peakPrivateMB": 448.39,
+        "maxCpuSec": 16.59375,
+        "end": {
+          "tSec": 310.8,
+          "workingSetMB": 388.46,
+          "privateMB": 448.14,
+          "cpuSec": 16.594
+        }
+      },
+      {
+        "role": "temp_postgres",
+        "pid": 30908,
+        "processName": "postgres",
+        "sampleCount": 60,
+        "startup": {
+          "tSec": 0.4,
+          "workingSetMB": 31.6,
+          "privateMB": 3.66,
+          "cpuSec": 0.078
+        },
+        "peakWorkingSetMB": 31.71,
+        "peakPrivateMB": 3.66,
+        "maxCpuSec": 0.109375,
+        "end": {
+          "tSec": 310.8,
+          "workingSetMB": 31.71,
+          "privateMB": 3.66,
+          "cpuSec": 0.109
+        }
+      },
+      {
+        "role": "sim_worker",
+        "pid": 13336,
+        "processName": "python",
+        "sampleCount": 60,
+        "startup": {
+          "tSec": 0.4,
+          "workingSetMB": 4.05,
+          "privateMB": 0.81,
+          "cpuSec": 0.0
+        },
+        "peakWorkingSetMB": 4.15,
+        "peakPrivateMB": 0.85,
+        "maxCpuSec": 0.0,
+        "end": {
+          "tSec": 310.8,
+          "workingSetMB": 4.15,
+          "privateMB": 0.85,
+          "cpuSec": 0.0
+        }
+      },
+      {
+        "role": "ai_sidecar",
+        "pid": 18276,
+        "processName": "python",
+        "sampleCount": 60,
+        "startup": {
+          "tSec": 0.4,
+          "workingSetMB": 174.52,
+          "privateMB": 1619.33,
+          "cpuSec": 1.234
+        },
+        "peakWorkingSetMB": 179.43,
+        "peakPrivateMB": 1655.17,
+        "maxCpuSec": 2.8125,
+        "end": {
+          "tSec": 310.8,
+          "workingSetMB": 179.43,
+          "privateMB": 1655.15,
+          "cpuSec": 2.812
+        }
+      },
+      {
+        "role": "sim_worker",
+        "pid": 32852,
+        "processName": "python",
+        "sampleCount": 60,
+        "startup": {
+          "tSec": 0.4,
+          "workingSetMB": 67.77,
+          "privateMB": 791.1,
+          "cpuSec": 0.453
+        },
+        "peakWorkingSetMB": 67.83,
+        "peakPrivateMB": 791.1,
+        "maxCpuSec": 0.8125,
+        "end": {
+          "tSec": 310.8,
+          "workingSetMB": 67.83,
+          "privateMB": 791.03,
+          "cpuSec": 0.812
+        }
+      },
+      {
+        "role": "ai_sidecar",
+        "pid": 32972,
+        "processName": "python",
+        "sampleCount": 60,
+        "startup": {
+          "tSec": 0.4,
+          "workingSetMB": 4.05,
+          "privateMB": 0.81,
+          "cpuSec": 0.016
+        },
+        "peakWorkingSetMB": 4.15,
+        "peakPrivateMB": 0.85,
+        "maxCpuSec": 0.015625,
+        "end": {
+          "tSec": 310.8,
+          "workingSetMB": 4.15,
+          "privateMB": 0.85,
+          "cpuSec": 0.016
+        }
+      }
+    ]
+  },
+  "resourceSamples": [
+    {
+      "processes": [
+        {
+          "Id": 32016,
+          "ProcessName": "java",
+          "CPU": 10.890625,
+          "WorkingSetMB": 138.88,
+          "PrivateMB": 284.62,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 32020,
+          "ProcessName": "java",
+          "CPU": 9.96875,
+          "WorkingSetMB": 371.59,
+          "PrivateMB": 430.59,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 30908,
+          "ProcessName": "postgres",
+          "CPU": 0.078125,
+          "WorkingSetMB": 31.6,
+          "PrivateMB": 3.66,
+          "Role": "temp_postgres"
+        },
+        {
+          "Id": 13336,
+          "ProcessName": "python",
+          "CPU": 0,
+          "WorkingSetMB": 4.05,
+          "PrivateMB": 0.81,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 18276,
+          "ProcessName": "python",
+          "CPU": 1.234375,
+          "WorkingSetMB": 174.52,
+          "PrivateMB": 1619.33,
+          "Role": "ai_sidecar"
+        },
+        {
+          "Id": 32852,
+          "ProcessName": "python",
+          "CPU": 0.453125,
+          "WorkingSetMB": 67.77,
+          "PrivateMB": 791.1,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 32972,
+          "ProcessName": "python",
+          "CPU": 0.015625,
+          "WorkingSetMB": 4.05,
+          "PrivateMB": 0.81,
+          "Role": "ai_sidecar"
+        }
+      ],
+      "tSec": 0.4
+    },
+    {
+      "processes": [
+        {
+          "Id": 32016,
+          "ProcessName": "java",
+          "CPU": 10.890625,
+          "WorkingSetMB": 138.78,
+          "PrivateMB": 284.47,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 32020,
+          "ProcessName": "java",
+          "CPU": 10.21875,
+          "WorkingSetMB": 372.46,
+          "PrivateMB": 430.98,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 30908,
+          "ProcessName": "postgres",
+          "CPU": 0.078125,
+          "WorkingSetMB": 31.6,
+          "PrivateMB": 3.66,
+          "Role": "temp_postgres"
+        },
+        {
+          "Id": 13336,
+          "ProcessName": "python",
+          "CPU": 0,
+          "WorkingSetMB": 4.05,
+          "PrivateMB": 0.81,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 18276,
+          "ProcessName": "python",
+          "CPU": 1.234375,
+          "WorkingSetMB": 174.52,
+          "PrivateMB": 1619.33,
+          "Role": "ai_sidecar"
+        },
+        {
+          "Id": 32852,
+          "ProcessName": "python",
+          "CPU": 0.453125,
+          "WorkingSetMB": 67.77,
+          "PrivateMB": 791.1,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 32972,
+          "ProcessName": "python",
+          "CPU": 0.015625,
+          "WorkingSetMB": 4.05,
+          "PrivateMB": 0.81,
+          "Role": "ai_sidecar"
+        }
+      ],
+      "tSec": 5.6
+    },
+    {
+      "processes": [
+        {
+          "Id": 32016,
+          "ProcessName": "java",
+          "CPU": 10.890625,
+          "WorkingSetMB": 138.78,
+          "PrivateMB": 284.47,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 32020,
+          "ProcessName": "java",
+          "CPU": 10.328125,
+          "WorkingSetMB": 373.19,
+          "PrivateMB": 433.37,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 30908,
+          "ProcessName": "postgres",
+          "CPU": 0.078125,
+          "WorkingSetMB": 31.6,
+          "PrivateMB": 3.66,
+          "Role": "temp_postgres"
+        },
+        {
+          "Id": 13336,
+          "ProcessName": "python",
+          "CPU": 0,
+          "WorkingSetMB": 4.05,
+          "PrivateMB": 0.81,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 18276,
+          "ProcessName": "python",
+          "CPU": 1.234375,
+          "WorkingSetMB": 174.52,
+          "PrivateMB": 1619.33,
+          "Role": "ai_sidecar"
+        },
+        {
+          "Id": 32852,
+          "ProcessName": "python",
+          "CPU": 0.453125,
+          "WorkingSetMB": 67.77,
+          "PrivateMB": 791.1,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 32972,
+          "ProcessName": "python",
+          "CPU": 0.015625,
+          "WorkingSetMB": 4.05,
+          "PrivateMB": 0.81,
+          "Role": "ai_sidecar"
+        }
+      ],
+      "tSec": 10.9
+    },
+    {
+      "processes": [
+        {
+          "Id": 32016,
+          "ProcessName": "java",
+          "CPU": 10.953125,
+          "WorkingSetMB": 138.87,
+          "PrivateMB": 284.43,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 32020,
+          "ProcessName": "java",
+          "CPU": 16.546875,
+          "WorkingSetMB": 388.46,
+          "PrivateMB": 448.14,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 30908,
+          "ProcessName": "postgres",
+          "CPU": 0.109375,
+          "WorkingSetMB": 31.71,
+          "PrivateMB": 3.66,
+          "Role": "temp_postgres"
+        },
+        {
+          "Id": 13336,
+          "ProcessName": "python",
+          "CPU": 0,
+          "WorkingSetMB": 4.15,
+          "PrivateMB": 0.85,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 18276,
+          "ProcessName": "python",
+          "CPU": 2.703125,
+          "WorkingSetMB": 179.37,
+          "PrivateMB": 1655.04,
+          "Role": "ai_sidecar"
+        },
+        {
+          "Id": 32852,
+          "ProcessName": "python",
+          "CPU": 0.8125,
+          "WorkingSetMB": 67.83,
+          "PrivateMB": 791.03,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 32972,
+          "ProcessName": "python",
+          "CPU": 0.015625,
+          "WorkingSetMB": 4.15,
+          "PrivateMB": 0.85,
+          "Role": "ai_sidecar"
+        }
+      ],
+      "tSec": 300.3
+    },
+    {
+      "processes": [
+        {
+          "Id": 32016,
+          "ProcessName": "java",
+          "CPU": 10.984375,
+          "WorkingSetMB": 138.87,
+          "PrivateMB": 284.43,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 32020,
+          "ProcessName": "java",
+          "CPU": 16.578125,
+          "WorkingSetMB": 388.46,
+          "PrivateMB": 448.14,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 30908,
+          "ProcessName": "postgres",
+          "CPU": 0.109375,
+          "WorkingSetMB": 31.71,
+          "PrivateMB": 3.66,
+          "Role": "temp_postgres"
+        },
+        {
+          "Id": 13336,
+          "ProcessName": "python",
+          "CPU": 0,
+          "WorkingSetMB": 4.15,
+          "PrivateMB": 0.85,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 18276,
+          "ProcessName": "python",
+          "CPU": 2.78125,
+          "WorkingSetMB": 179.43,
+          "PrivateMB": 1655.15,
+          "Role": "ai_sidecar"
+        },
+        {
+          "Id": 32852,
+          "ProcessName": "python",
+          "CPU": 0.8125,
+          "WorkingSetMB": 67.83,
+          "PrivateMB": 791.03,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 32972,
+          "ProcessName": "python",
+          "CPU": 0.015625,
+          "WorkingSetMB": 4.15,
+          "PrivateMB": 0.85,
+          "Role": "ai_sidecar"
+        }
+      ],
+      "tSec": 305.6
+    },
+    {
+      "processes": [
+        {
+          "Id": 32016,
+          "ProcessName": "java",
+          "CPU": 10.984375,
+          "WorkingSetMB": 138.87,
+          "PrivateMB": 284.43,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 32020,
+          "ProcessName": "java",
+          "CPU": 16.59375,
+          "WorkingSetMB": 388.46,
+          "PrivateMB": 448.14,
+          "Role": "backend_jvm"
+        },
+        {
+          "Id": 30908,
+          "ProcessName": "postgres",
+          "CPU": 0.109375,
+          "WorkingSetMB": 31.71,
+          "PrivateMB": 3.66,
+          "Role": "temp_postgres"
+        },
+        {
+          "Id": 13336,
+          "ProcessName": "python",
+          "CPU": 0,
+          "WorkingSetMB": 4.15,
+          "PrivateMB": 0.85,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 18276,
+          "ProcessName": "python",
+          "CPU": 2.8125,
+          "WorkingSetMB": 179.43,
+          "PrivateMB": 1655.15,
+          "Role": "ai_sidecar"
+        },
+        {
+          "Id": 32852,
+          "ProcessName": "python",
+          "CPU": 0.8125,
+          "WorkingSetMB": 67.83,
+          "PrivateMB": 791.03,
+          "Role": "sim_worker"
+        },
+        {
+          "Id": 32972,
+          "ProcessName": "python",
+          "CPU": 0.015625,
+          "WorkingSetMB": 4.15,
+          "PrivateMB": 0.85,
+          "Role": "ai_sidecar"
+        }
+      ],
+      "tSec": 310.8
+    }
+  ]
+}

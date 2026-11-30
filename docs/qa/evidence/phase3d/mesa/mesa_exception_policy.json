@@ -1,0 +1,46 @@
+{
+  "policy_version": "phase3d_c_mesa_policy:1.0.0",
+  "duration_tolerance_seconds": 60.0,
+  "documented_rules": {
+    "0718": {
+      "subject_id": "0718",
+      "nsrr_issue_category": "EDF checksum / download integrity verification note",
+      "default_action": "VERIFY_INTEGRITY_AND_RETAIN_IF_VALID",
+      "exclude_from_primary": false,
+      "include_in_sensitivity": true,
+      "rationale": "Retain in primary cohort if post-download SHA-256/header checksum, 1 Hz SpO2/HR presence, and EDF-vs-XML duration alignment pass; exclude with audit code MESA_ERR_INTEGRITY only if corrupt."
+    },
+    "1013": {
+      "subject_id": "1013",
+      "nsrr_issue_category": "NSRR EDF/XML tracking & export alignment verification",
+      "default_action": "VERIFY_ALIGNMENT_AND_RETAIN_IF_VALID",
+      "exclude_from_primary": false,
+      "include_in_sensitivity": true,
+      "rationale": "Verify EDF physical duration vs XML sleep-stage span (|EDF_dur - XML_stage_dur| <= 60s) and channel presence; quarantine via MESA_ERR_ALIGNMENT if discrepancy exceeds tolerance."
+    },
+    "2934": {
+      "subject_id": "2934",
+      "nsrr_issue_category": "NSRR EDF/XML tracking & export alignment verification",
+      "default_action": "VERIFY_ALIGNMENT_AND_RETAIN_IF_VALID",
+      "exclude_from_primary": false,
+      "include_in_sensitivity": true,
+      "rationale": "Verify EDF physical duration vs XML sleep-stage span (|EDF_dur - XML_stage_dur| <= 60s) and channel presence; quarantine via MESA_ERR_ALIGNMENT if discrepancy exceeds tolerance."
+    },
+    "1738": {
+      "subject_id": "1738",
+      "nsrr_issue_category": "NSRR documented TST / scoring file discrepancy",
+      "default_action": "EXCLUDE_PRIMARY_SENSITIVITY_ONLY",
+      "exclude_from_primary": true,
+      "include_in_sensitivity": true,
+      "rationale": "Pre-registered exclusion from primary confirmatory denominator due to NSRR-documented total sleep time (TST) / XML scoring discrepancy; evaluated separately in exception sensitivity analysis."
+    },
+    "6476": {
+      "subject_id": "6476",
+      "nsrr_issue_category": "NSRR documented TST / scoring file discrepancy",
+      "default_action": "EXCLUDE_PRIMARY_SENSITIVITY_ONLY",
+      "exclude_from_primary": true,
+      "include_in_sensitivity": true,
+      "rationale": "Pre-registered exclusion from primary confirmatory denominator due to NSRR-documented total sleep time (TST) / XML scoring discrepancy; evaluated separately in exception sensitivity analysis."
+    }
+  }
+}
