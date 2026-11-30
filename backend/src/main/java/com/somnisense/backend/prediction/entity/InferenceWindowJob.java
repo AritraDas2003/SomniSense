@@ -36,6 +36,10 @@ public class InferenceWindowJob extends AssignedIdEntity {
     @Column(name = "status", nullable = false, length = 20)
     private InferenceJobStatus status;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "job_kind", nullable = false, length = 20)
+    private InferenceJobKind jobKind = InferenceJobKind.RETRY;
+
     @Column(name = "attempt_count", nullable = false)
     private int attemptCount;
 
@@ -57,17 +61,34 @@ public class InferenceWindowJob extends AssignedIdEntity {
     public InferenceWindowJob(UUID sessionId, String modelVersion, Instant windowStart, Instant windowEnd,
                               InferenceJobStatus status, int attemptCount, Instant nextRetryAt,
                               String lastError, Instant now) {
+        this(sessionId, modelVersion, windowStart, windowEnd, status, InferenceJobKind.RETRY,
+                attemptCount, nextRetryAt, lastError, now);
+    }
+
+    public InferenceWindowJob(UUID sessionId, String modelVersion, Instant windowStart, Instant windowEnd,
+                              InferenceJobStatus status, InferenceJobKind jobKind, int attemptCount,
+                              Instant nextRetryAt, String lastError, Instant now) {
         super(UUID.randomUUID());
         this.sessionId = Objects.requireNonNull(sessionId, "sessionId");
         this.modelVersion = Objects.requireNonNull(modelVersion, "modelVersion");
         this.windowStart = Objects.requireNonNull(windowStart, "windowStart");
         this.windowEnd = Objects.requireNonNull(windowEnd, "windowEnd");
         this.status = Objects.requireNonNull(status, "status");
+        this.jobKind = Objects.requireNonNull(jobKind, "jobKind");
         this.attemptCount = attemptCount;
         this.nextRetryAt = nextRetryAt;
         this.lastError = lastError;
         this.createdAt = Objects.requireNonNull(now, "now");
         this.updatedAt = now;
+    }
+
+    public void scheduleBackfill(Instant nextRetryAt, Instant now) {
+        this.jobKind = InferenceJobKind.BACKFILL;
+        this.status = InferenceJobStatus.RETRY_WAIT;
+        this.attemptCount = 0;
+        this.nextRetryAt = Objects.requireNonNull(nextRetryAt, "nextRetryAt");
+        this.lastError = null;
+        this.updatedAt = Objects.requireNonNull(now, "now");
     }
 
     public void markSucceeded(int totalAttempts, Instant now) {
@@ -118,6 +139,10 @@ public class InferenceWindowJob extends AssignedIdEntity {
 
     public InferenceJobStatus getStatus() {
         return status;
+    }
+
+    public InferenceJobKind getJobKind() {
+        return jobKind;
     }
 
     public int getAttemptCount() {

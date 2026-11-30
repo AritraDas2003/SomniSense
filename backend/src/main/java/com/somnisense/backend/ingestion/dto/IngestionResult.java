@@ -13,7 +13,7 @@ import java.util.UUID;
  * rejected   = readings that broke a rule, each with its position, key and reason. Nothing was changed for them.
  * The sender may resend the whole batch at any time: accepted ones then come back as duplicates.
  */
-@JsonPropertyOrder({"deviceCode", "sessionId", "sessionCode", "receivedAt", "accepted", "duplicates", "rejected"})
+@JsonPropertyOrder({"deviceCode", "sessionId", "sessionCode", "receivedAt", "accepted", "duplicates", "outOfModelRange", "rejected"})
 public class IngestionResult {
 
     /** One rejected reading: index = position in the request's readings array (0-based). */
@@ -66,16 +66,23 @@ public class IngestionResult {
     private final Instant receivedAt;
     private final int accepted;
     private final int duplicates;
+    private final int outOfModelRange;
     private final List<Rejected> rejected;
 
     public IngestionResult(String deviceCode, UUID sessionId, String sessionCode, Instant receivedAt, int accepted,
                            int duplicates, List<Rejected> rejected) {
+        this(deviceCode, sessionId, sessionCode, receivedAt, accepted, duplicates, 0, rejected);
+    }
+
+    public IngestionResult(String deviceCode, UUID sessionId, String sessionCode, Instant receivedAt, int accepted,
+                           int duplicates, int outOfModelRange, List<Rejected> rejected) {
         this.deviceCode = deviceCode;
         this.sessionId = sessionId;
         this.sessionCode = sessionCode;
         this.receivedAt = receivedAt;
         this.accepted = accepted;
         this.duplicates = duplicates;
+        this.outOfModelRange = outOfModelRange;
         this.rejected = List.copyOf(rejected);
     }
 
@@ -101,6 +108,10 @@ public class IngestionResult {
 
     public int getDuplicates() {
         return duplicates;
+    }
+
+    public int getOutOfModelRange() {
+        return outOfModelRange;
     }
 
     public List<Rejected> getRejected() {

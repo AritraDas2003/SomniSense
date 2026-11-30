@@ -14,6 +14,9 @@ public class AiSchedulerProperties {
     private boolean enabled = true;
     private long fixedDelayMs = 2000L;
     private Duration graceLag = Duration.ofSeconds(3);
+    private Duration physicalGraceLag = Duration.ofSeconds(10);
+    private Duration backfillMaxAge = Duration.ofSeconds(180);
+    private int maxBackfillReevaluations = 1;
     private Duration windowDuration = Duration.ofSeconds(60);
     private Duration windowStride = Duration.ofSeconds(10);
     private Duration causalContextDuration = Duration.ofSeconds(360);
@@ -47,6 +50,36 @@ public class AiSchedulerProperties {
     public void setGraceLag(Duration graceLag) {
         if (graceLag != null && !graceLag.isNegative()) {
             this.graceLag = graceLag;
+        }
+    }
+
+    public Duration getPhysicalGraceLag() {
+        return physicalGraceLag;
+    }
+
+    public void setPhysicalGraceLag(Duration physicalGraceLag) {
+        if (physicalGraceLag != null && !physicalGraceLag.isNegative()) {
+            this.physicalGraceLag = physicalGraceLag;
+        }
+    }
+
+    public Duration getBackfillMaxAge() {
+        return backfillMaxAge;
+    }
+
+    public void setBackfillMaxAge(Duration backfillMaxAge) {
+        if (backfillMaxAge != null && !backfillMaxAge.isNegative() && !backfillMaxAge.isZero()) {
+            this.backfillMaxAge = backfillMaxAge;
+        }
+    }
+
+    public int getMaxBackfillReevaluations() {
+        return maxBackfillReevaluations;
+    }
+
+    public void setMaxBackfillReevaluations(int maxBackfillReevaluations) {
+        if (maxBackfillReevaluations >= 0) {
+            this.maxBackfillReevaluations = maxBackfillReevaluations;
         }
     }
 

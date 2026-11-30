@@ -16,7 +16,7 @@ import java.util.UUID;
 @JsonPropertyOrder({
         "id", "sessionId", "modelVersion", "windowStart", "windowEnd",
         "predictedClass", "confidenceScore", "predictionStatus", "inputQualityStatus",
-        "processedAt", "processingTimeMs", "errorMessage"
+        "processedAt", "processingTimeMs", "errorMessage", "sensorQuality"
 })
 public class PredictionResponse {
 
@@ -32,6 +32,7 @@ public class PredictionResponse {
     private final Instant processedAt;
     private final Integer processingTimeMs;
     private final String errorMessage;
+    private final SensorQualityInfo sensorQuality;
 
     public PredictionResponse(Prediction p) {
         this.id = p.getId();
@@ -46,6 +47,7 @@ public class PredictionResponse {
         this.processedAt = p.getProcessedAt();
         this.processingTimeMs = p.getProcessingTimeMs();
         this.errorMessage = p.getErrorMessage();
+        this.sensorQuality = SensorQualityInfo.fromEntity(p);
     }
 
     public UUID getId() {
@@ -94,5 +96,9 @@ public class PredictionResponse {
 
     public String getErrorMessage() {
         return errorMessage;
+    }
+
+    public SensorQualityInfo getSensorQuality() {
+        return sensorQuality;
     }
 }

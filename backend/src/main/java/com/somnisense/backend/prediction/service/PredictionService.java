@@ -8,7 +8,9 @@ import com.somnisense.backend.prediction.dto.LatestPredictionResponse;
 import com.somnisense.backend.prediction.dto.PredictionResponse;
 import com.somnisense.backend.prediction.dto.RecordPredictionCommand;
 import com.somnisense.backend.prediction.dto.RecordPredictionResult;
+import com.somnisense.backend.prediction.dto.SensorQualityInfo;
 import com.somnisense.backend.prediction.entity.InputQualityStatus;
+import com.somnisense.backend.prediction.entity.PredictedClass;
 import com.somnisense.backend.prediction.entity.Prediction;
 import com.somnisense.backend.prediction.entity.PredictionStatus;
 import com.somnisense.backend.prediction.repository.PredictionRepository;
@@ -121,6 +123,7 @@ public class PredictionService {
             return new RecordPredictionResult(new PredictionResponse(existing.get()), false);
         }
 
+        SensorQualityInfo sq = command.getSensorQuality();
         Prediction candidate = new Prediction(
                 sessionId,
                 modelVersion,
@@ -132,7 +135,13 @@ public class PredictionService {
                 qualityStatus,
                 processedAt,
                 processingTimeMs,
-                errorMessage
+                errorMessage,
+                sq != null ? clean(sq.qualityEngineVersion()) : null,
+                sq != null ? clean(sq.overallStatus()) : null,
+                sq != null ? clean(sq.spo2Status()) : null,
+                sq != null ? clean(sq.hrStatus()) : null,
+                sq != null ? SensorQualityInfo.joinReasonCodes(sq.reasonCodes()) : null,
+                sq != null ? clean(sq.summary()) : null
         );
 
         try {
@@ -181,8 +190,8 @@ public class PredictionService {
         return new LatestPredictionResponse(session.getId(), session.getStatus().name(), latest != null, latest);
     }
 
-    private static BigDecimal validateStatusPayload(RecordPredictionCommand command, PredictionStatus status,
-                                                    InputQualityStatus qualityStatus, String errorMessage) {
+    public static BigDecimal validateStatusPayload(RecordPredictionCommand command, PredictionStatus status,
+                                                   InputQualityStatus qualityStatus, String errorMessage) {
         if (status == PredictionStatus.COMPLETED || status == PredictionStatus.NEEDS_REVIEW) {
             if (command.getPredictedClass() == null) {
                 throw new InvalidRequestException("predictedClass is required when predictionStatus is " + status);
@@ -196,7 +205,26 @@ public class PredictionService {
             if (qualityStatus == InputQualityStatus.REJECTED) {
                 throw new InvalidRequestException("predictionStatus " + status + " cannot have REJECTED inputQualityStatus");
             }
-            return confidence.setScale(6, RoundingMode.HALF_UP);
+            BigDecimal threshold = new BigDecimal("0.50");
+            BigDecimal maxNormal = new BigDecimal("0.499999");
+            BigDecimal minApnea = new BigDecimal("0.500000");
+            BigDecimal scaled = confidence.setScale(6, RoundingMode.HALF_UP);
+            if (command.getPredictedClass() == PredictedClass.NORMAL) {
+                if (confidence.compareTo(threshold) >= 0) {
+                    throw new InvalidRequestException("NORMAL prediction cannot have raw confidenceScore >= 0.50");
+                }
+                if (scaled.compareTo(minApnea) >= 0) {
+                    return maxNormal;
+                }
+            } else if (command.getPredictedClass() == PredictedClass.APNEA_EVENT) {
+                if (confidence.compareTo(threshold) < 0) {
+                    throw new InvalidRequestException("APNEA_EVENT prediction cannot have raw confidenceScore < 0.50");
+                }
+                if (scaled.compareTo(minApnea) < 0) {
+                    return minApnea;
+                }
+            }
+            return scaled;
         }
 
         if (command.getPredictedClass() != null || command.getConfidenceScore() != null) {

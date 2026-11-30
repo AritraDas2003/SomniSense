@@ -22,6 +22,23 @@ public record AiEvaluateWindowResponse(
         InputQualityStatus inputQualityStatus,
         BigDecimal decisionThreshold,
         Integer processingTimeMs,
-        String errorMessage
+        String errorMessage,
+        AiSensorQualitySummary sensorQuality
 ) {
+    public AiEvaluateWindowResponse(
+            UUID sessionId,
+            String modelVersion,
+            Instant windowStart,
+            Instant windowEnd,
+            PredictionStatus predictionStatus,
+            PredictedClass predictedClass,
+            BigDecimal confidenceScore,
+            InputQualityStatus inputQualityStatus,
+            BigDecimal decisionThreshold,
+            Integer processingTimeMs,
+            String errorMessage
+    ) {
+        this(sessionId, modelVersion, windowStart, windowEnd, predictionStatus, predictedClass,
+                confidenceScore, inputQualityStatus, decisionThreshold, processingTimeMs, errorMessage, null);
+    }
 }

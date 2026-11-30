@@ -570,7 +570,7 @@ class SlidingWindowSchedulerIntegrationTest {
                 {
                   "modelVersion": "phase7_model_c:1.0.0",
                   "predictedClass": "NORMAL",
-                  "confidenceScore": 0.910000,
+                  "confidenceScore": 0.090000,
                   "predictionStatus": "COMPLETED",
                   "inputQualityStatus": "VALID",
                   "processingTimeMs": 14,

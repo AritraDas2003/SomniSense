@@ -30,40 +30,82 @@ APPROVED_16_PREDICTORS = [
     "hr_mean_absolute_diff",
 ]
 
+SPO2_STORAGE_MIN = 40.0
+SPO2_STORAGE_MAX = 100.0
 SPO2_MIN_VALID = 50.0
 SPO2_MAX_VALID = 100.0
+
+HR_STORAGE_MIN = 20.0
+HR_STORAGE_MAX = 250.0
 HR_MIN_VALID = 30.0
 HR_MAX_VALID = 220.0
+
+CHANNEL_STATUS_MISSING = "MISSING"
+CHANNEL_STATUS_MALFORMED = "MALFORMED"
+CHANNEL_STATUS_OUT_OF_PHYSICAL_STORAGE_RANGE = "OUT_OF_PHYSICAL_STORAGE_RANGE"
+CHANNEL_STATUS_OUT_OF_MODEL_RANGE = "OUT_OF_MODEL_RANGE"
+CHANNEL_STATUS_VALID_MODEL_INPUT = "VALID_MODEL_INPUT"
 
 CAUSAL_CONTEXT_SECONDS = 360
 WINDOW_DURATION_SECONDS = 60
 BASELINE_BUFFER_SECONDS = 300
 
 
-def validate_spo2_reading(val: Any) -> Optional[float]:
-    """Returns float in [50.0, 100.0] or None if missing/out-of-range/non-numeric."""
-    if val is None or val == "" or val == "-" or isinstance(val, bool):
-        return None
+def _classify_channel_reading(
+    val: Any,
+    model_min: float,
+    model_max: float,
+    storage_min: float,
+    storage_max: float,
+) -> Tuple[Optional[float], str]:
+    """Classifies a raw channel reading against storage and Model C bounds."""
+    if val is None or val == "" or val == "-":
+        return None, CHANNEL_STATUS_MISSING
+    if isinstance(val, bool):
+        return None, CHANNEL_STATUS_MALFORMED
     try:
         f = float(val)
     except (ValueError, TypeError):
-        return None
+        return None, CHANNEL_STATUS_MALFORMED
     if not math.isfinite(f):
-        return None
-    return f if SPO2_MIN_VALID <= f <= SPO2_MAX_VALID else None
+        return None, CHANNEL_STATUS_MALFORMED
+    if model_min <= f <= model_max:
+        return f, CHANNEL_STATUS_VALID_MODEL_INPUT
+    if storage_min <= f <= storage_max:
+        return None, CHANNEL_STATUS_OUT_OF_MODEL_RANGE
+    return None, CHANNEL_STATUS_OUT_OF_PHYSICAL_STORAGE_RANGE
+
+
+def classify_spo2_reading(val: Any) -> Tuple[Optional[float], str]:
+    """Classifies an SpO2 reading into valid Model C input or explicit domain status."""
+    return _classify_channel_reading(
+        val,
+        model_min=SPO2_MIN_VALID,
+        model_max=SPO2_MAX_VALID,
+        storage_min=SPO2_STORAGE_MIN,
+        storage_max=SPO2_STORAGE_MAX,
+    )
+
+
+def classify_hr_reading(val: Any) -> Tuple[Optional[float], str]:
+    """Classifies a heart-rate reading into valid Model C input or explicit domain status."""
+    return _classify_channel_reading(
+        val,
+        model_min=HR_MIN_VALID,
+        model_max=HR_MAX_VALID,
+        storage_min=HR_STORAGE_MIN,
+        storage_max=HR_STORAGE_MAX,
+    )
+
+
+def validate_spo2_reading(val: Any) -> Optional[float]:
+    """Returns float in [50.0, 100.0] or None if missing/out-of-range/non-numeric."""
+    return classify_spo2_reading(val)[0]
 
 
 def validate_hr_reading(val: Any) -> Optional[float]:
     """Returns float in [30.0, 220.0] or None if missing/out-of-range/non-numeric."""
-    if val is None or val == "" or val == "-" or isinstance(val, bool):
-        return None
-    try:
-        f = float(val)
-    except (ValueError, TypeError):
-        return None
-    if not math.isfinite(f):
-        return None
-    return f if HR_MIN_VALID <= f <= HR_MAX_VALID else None
+    return classify_hr_reading(val)[0]
 
 
 def _to_utc_seconds(dt: datetime) -> float:
@@ -72,19 +114,38 @@ def _to_utc_seconds(dt: datetime) -> float:
     return dt.astimezone(timezone.utc).timestamp()
 
 
-def build_1hz_causal_grid(
+def _apply_channel_sample(
+    values: np.ndarray,
+    statuses: list[str],
+    provenance: list[Optional[Dict[str, Any]]],
+    bucket: int,
+    numeric_val: Optional[float],
+    status: str,
+    meta: Dict[str, Any],
+) -> None:
+    """Applies a single channel reading to a 1s bucket without clobbering across NULL channels."""
+    if status == CHANNEL_STATUS_MISSING:
+        return
+    values[bucket] = float(numeric_val) if numeric_val is not None else np.nan
+    statuses[bucket] = status
+    provenance[bucket] = meta
+
+
+def build_1hz_causal_grid_with_metadata(
     context_start: datetime,
     window_end: datetime,
     readings: Iterable[Any],
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+) -> Dict[str, Any]:
     """
-    Maps arbitrary-order readings onto a deterministic 360-second 1 Hz grid [context_start, window_end).
+    Maps arbitrary-order readings onto a deterministic 360-second 1 Hz grid [context_start, window_end)
+    using independent channel-wise aggregation within each 1-second bucket.
 
     - Sorts deterministically by (measured_at ASC, received_at ASC, id ASC, input_index ASC).
-    - Maps each reading with context_start <= measured_at < window_end via floor((measured_at - context_start)).
-    - Sanitizes spo2 [50, 100] and heart_rate [30, 220] to float or np.nan.
-    - Duplicate readings in the same 1s bucket use deterministic last-write-wins.
-    - Missing seconds remain np.nan (never 0 or interpolated).
+    - Missing/NULL on one channel never clears an existing value on that channel from another
+      reading in the same 1s bucket, nor does it affect the sibling channel.
+    - Non-missing readings on a channel update that channel's bucket value and domain status
+      deterministically (last-write-wins per channel within the same 1s bucket).
+    - Missing seconds remain np.nan (never 0 or forward-filled across buckets).
     """
     ctx_ts = _to_utc_seconds(context_start)
     end_ts = _to_utc_seconds(window_end)
@@ -94,6 +155,10 @@ def build_1hz_causal_grid(
     spo2_arr = np.full(CAUSAL_CONTEXT_SECONDS, np.nan, dtype=np.float64)
     hr_arr = np.full(CAUSAL_CONTEXT_SECONDS, np.nan, dtype=np.float64)
     timestamps = ctx_ts + np.arange(CAUSAL_CONTEXT_SECONDS, dtype=np.float64)
+    spo2_statuses = [CHANNEL_STATUS_MISSING] * CAUSAL_CONTEXT_SECONDS
+    hr_statuses = [CHANNEL_STATUS_MISSING] * CAUSAL_CONTEXT_SECONDS
+    spo2_provenance: list[Optional[Dict[str, Any]]] = [None] * CAUSAL_CONTEXT_SECONDS
+    hr_provenance: list[Optional[Dict[str, Any]]] = [None] * CAUSAL_CONTEXT_SECONDS
 
     indexed_rows = []
     for idx, r in enumerate(readings):
@@ -104,18 +169,55 @@ def build_1hz_causal_grid(
 
     indexed_rows.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
 
-    for m_ts, _, _, _, r in indexed_rows:
+    for m_ts, r_ts, r_id, idx, r in indexed_rows:
         offset = m_ts - ctx_ts
         if offset < 0.0 or offset >= float(CAUSAL_CONTEXT_SECONDS):
             continue
         bucket = int(math.floor(offset))
         if 0 <= bucket < CAUSAL_CONTEXT_SECONDS:
-            s_val = validate_spo2_reading(r.spo2)
-            h_val = validate_hr_reading(r.heart_rate)
-            spo2_arr[bucket] = float(s_val) if s_val is not None else np.nan
-            hr_arr[bucket] = float(h_val) if h_val is not None else np.nan
+            s_val, s_status = classify_spo2_reading(r.spo2)
+            h_val, h_status = classify_hr_reading(r.heart_rate)
+            _apply_channel_sample(
+                spo2_arr,
+                spo2_statuses,
+                spo2_provenance,
+                bucket,
+                s_val,
+                s_status,
+                {"measured_at": m_ts, "received_at": r_ts, "id": r_id, "input_index": idx},
+            )
+            _apply_channel_sample(
+                hr_arr,
+                hr_statuses,
+                hr_provenance,
+                bucket,
+                h_val,
+                h_status,
+                {"measured_at": m_ts, "received_at": r_ts, "id": r_id, "input_index": idx},
+            )
 
-    return spo2_arr, hr_arr, timestamps
+    return {
+        "spo2": spo2_arr,
+        "heart_rate": hr_arr,
+        "timestamps": timestamps,
+        "spo2_statuses": spo2_statuses,
+        "hr_statuses": hr_statuses,
+        "spo2_provenance": spo2_provenance,
+        "hr_provenance": hr_provenance,
+    }
+
+
+def build_1hz_causal_grid(
+    context_start: datetime,
+    window_end: datetime,
+    readings: Iterable[Any],
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Maps arbitrary-order readings onto a deterministic 360-second 1 Hz grid [context_start, window_end)
+    using independent channel-wise aggregation within each 1s bucket.
+    """
+    grid = build_1hz_causal_grid_with_metadata(context_start, window_end, readings)
+    return grid["spo2"], grid["heart_rate"], grid["timestamps"]
 
 
 def compute_gap_statistics(is_missing: np.ndarray) -> Tuple[int, int]:
@@ -140,17 +242,46 @@ def compute_gap_statistics(is_missing: np.ndarray) -> Tuple[int, int]:
     return longest_gap, gap_count
 
 
-def evaluate_channel_quality(values: np.ndarray, expected_samples: int = 60) -> Dict[str, Any]:
-    """Evaluates signal quality for one channel across a 60s window (5-level precedence ladder)."""
+def evaluate_channel_quality(
+    values: np.ndarray,
+    expected_samples: int = 60,
+    bucket_statuses: Optional[Iterable[str]] = None,
+) -> Dict[str, Any]:
+    """Evaluates signal quality for one channel across a 60s window with explicit domain gating."""
     total_samples = len(values)
     is_nan = np.isnan(values)
     valid_samples = int(np.sum(~is_nan))
     valid_fraction = float(valid_samples / total_samples) if total_samples > 0 else 0.0
     longest_gap, gap_count = compute_gap_statistics(is_nan)
 
-    if valid_samples == 0:
-        state = "EMPTY"
-        rejection_reason = "REJECT_EMPTY"
+    status_list = list(bucket_statuses) if bucket_statuses is not None else None
+    out_of_model_samples = (
+        sum(1 for s in status_list if s == CHANNEL_STATUS_OUT_OF_MODEL_RANGE) if status_list is not None else 0
+    )
+    out_of_physical_samples = (
+        sum(1 for s in status_list if s == CHANNEL_STATUS_OUT_OF_PHYSICAL_STORAGE_RANGE)
+        if status_list is not None
+        else 0
+    )
+    malformed_samples = (
+        sum(1 for s in status_list if s == CHANNEL_STATUS_MALFORMED) if status_list is not None else 0
+    )
+    missing_samples = (
+        sum(1 for s in status_list if s == CHANNEL_STATUS_MISSING)
+        if status_list is not None
+        else int(np.sum(is_nan))
+    )
+
+    if out_of_model_samples > 0:
+        state = "OUT_OF_MODEL_RANGE"
+        rejection_reason = "OUT_OF_MODEL_RANGE"
+    elif valid_samples == 0:
+        if (out_of_physical_samples + malformed_samples) > 0:
+            state = "INVALID_INPUT"
+            rejection_reason = "REJECT_INVALID_VALUES"
+        else:
+            state = "EMPTY"
+            rejection_reason = "REJECT_EMPTY"
     elif longest_gap > 15:
         state = "GAP_DOMINATED"
         rejection_reason = f"REJECT_GAP_DOMINATED_{longest_gap}S"
@@ -175,6 +306,10 @@ def evaluate_channel_quality(values: np.ndarray, expected_samples: int = 60) -> 
         "valid_fraction": valid_fraction,
         "longest_gap_seconds": longest_gap,
         "gap_count": gap_count,
+        "out_of_model_samples": out_of_model_samples,
+        "out_of_physical_samples": out_of_physical_samples,
+        "malformed_samples": malformed_samples,
+        "missing_samples": missing_samples,
         "quality_state": state,
         "rejection_reason": rejection_reason,
         "eligible_primary": bool(state == "VALID"),
@@ -189,7 +324,13 @@ def evaluate_combined_channel_quality(
     """Combines SpO2 and HR channel quality into VALID, DEGRADED, or REJECTED."""
     spo2_state = spo2_metrics["quality_state"]
     hr_state = hr_metrics["quality_state"]
-    unusable_states = {"EMPTY", "GAP_DOMINATED", "INSUFFICIENT"}
+    unusable_states = {
+        "EMPTY",
+        "INVALID_INPUT",
+        "OUT_OF_MODEL_RANGE",
+        "GAP_DOMINATED",
+        "INSUFFICIENT",
+    }
 
     if spo2_state in unusable_states or hr_state in unusable_states:
         combined_state = "REJECTED"

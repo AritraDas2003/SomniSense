@@ -1,7 +1,9 @@
 package com.somnisense.backend.ingestion.service;
 
+import com.somnisense.backend.ai.config.AiProperties;
 import com.somnisense.backend.assignment.entity.DeviceAssignment;
 import com.somnisense.backend.assignment.repository.DeviceAssignmentRepository;
+import com.somnisense.backend.common.domain.SensorDataContract;
 import com.somnisense.backend.common.domain.SourceType;
 import com.somnisense.backend.common.exception.ApiException;
 import com.somnisense.backend.common.exception.ErrorCode;
@@ -12,6 +14,7 @@ import com.somnisense.backend.ingestion.dto.IngestReadingItem;
 import com.somnisense.backend.ingestion.dto.IngestReadingsRequest;
 import com.somnisense.backend.ingestion.dto.IngestionResult;
 import com.somnisense.backend.ingestion.dto.IngestionResult.RejectReason;
+import com.somnisense.backend.prediction.service.InferenceJobService;
 import com.somnisense.backend.session.entity.MonitoringSession;
 import com.somnisense.backend.session.entity.SessionStatus;
 import com.somnisense.backend.session.repository.MonitoringSessionRepository;
@@ -26,6 +29,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -67,10 +72,10 @@ public class IngestionService {
     private static final Logger log = LoggerFactory.getLogger(IngestionService.class);
     private static final Pattern READING_KEY = Pattern.compile("^[A-Za-z0-9._:-]{1,100}$");
 
-    static final BigDecimal SPO2_MIN = new BigDecimal("40");
-    static final BigDecimal SPO2_MAX = new BigDecimal("100");
-    static final BigDecimal HR_MIN = new BigDecimal("20");
-    static final BigDecimal HR_MAX = new BigDecimal("250");
+    static final BigDecimal SPO2_MIN = SensorDataContract.SPO2_STORAGE_MIN;
+    static final BigDecimal SPO2_MAX = SensorDataContract.SPO2_STORAGE_MAX;
+    static final BigDecimal HR_MIN = SensorDataContract.HR_STORAGE_MIN;
+    static final BigDecimal HR_MAX = SensorDataContract.HR_STORAGE_MAX;
 
     private static final String INSERT_SQL = "insert into sensor_readings "
             + "(id, session_id, device_id, reading_key, spo2, heart_rate, signal_quality, measured_at, received_at) "
@@ -87,13 +92,26 @@ public class IngestionService {
     private final JdbcTemplate jdbcTemplate;
     private final Duration clockSkew;
     private final Duration leaseDuration;
+    private final InferenceJobService inferenceJobService;
+    private final String modelVersion;
+
+    public IngestionService(DeviceRepository deviceRepository, DeviceAssignmentRepository assignmentRepository,
+                            MonitoringSessionRepository sessionRepository, SimulationRunRepository simulationRunRepository,
+                            JdbcTemplate jdbcTemplate,
+                            @Value("${somnisense.ingestion.clock-skew:10s}") Duration clockSkew,
+                            SimulationProperties simulationProperties) {
+        this(deviceRepository, assignmentRepository, sessionRepository, simulationRunRepository,
+                jdbcTemplate, clockSkew, simulationProperties, null, null);
+    }
 
     @Autowired
     public IngestionService(DeviceRepository deviceRepository, DeviceAssignmentRepository assignmentRepository,
                             MonitoringSessionRepository sessionRepository, SimulationRunRepository simulationRunRepository,
                             JdbcTemplate jdbcTemplate,
                             @Value("${somnisense.ingestion.clock-skew:10s}") Duration clockSkew,
-                            SimulationProperties simulationProperties) {
+                            SimulationProperties simulationProperties,
+                            InferenceJobService inferenceJobService,
+                            AiProperties aiProperties) {
         this.deviceRepository = deviceRepository;
         this.assignmentRepository = assignmentRepository;
         this.sessionRepository = sessionRepository;
@@ -101,6 +119,8 @@ public class IngestionService {
         this.jdbcTemplate = jdbcTemplate;
         this.clockSkew = clockSkew;
         this.leaseDuration = simulationProperties.getLeaseDuration();
+        this.inferenceJobService = inferenceJobService;
+        this.modelVersion = aiProperties != null ? aiProperties.getModelVersion() : null;
     }
 
     @Transactional
@@ -159,6 +179,8 @@ public class IngestionService {
         List<IngestionResult.Rejected> rejected = new ArrayList<>();
         List<Object[]> rows = new ArrayList<>();
         List<Long> rowSteps = new ArrayList<>();
+        List<Instant> rowMeasuredAts = new ArrayList<>();
+        List<Boolean> rowOutOfModelFlags = new ArrayList<>();
         Set<String> keysInBatch = new HashSet<>();
         int duplicates = 0;
         Instant latestAllowed = receivedAt.plus(clockSkew);
@@ -182,20 +204,37 @@ public class IngestionService {
                 duplicates++;   // same key twice in one batch: keep the first
                 continue;
             }
+            BigDecimal roundedSpo2 = round(r.getSpo2());
+            BigDecimal roundedHr = round(r.getHeartRate());
             rows.add(new Object[]{UUID.randomUUID(), session.getId(), device.getId(), key,
-                    round(r.getSpo2()), round(r.getHeartRate()), null,
+                    roundedSpo2, roundedHr, null,
                     OffsetDateTime.ofInstant(r.getMeasuredAt(), ZoneOffset.UTC), receivedAtUtc});
             rowSteps.add(activeSimulationRun != null ? parseSimulationStep(key, deviceCode, session.getSessionCode()) : null);
+            rowMeasuredAts.add(r.getMeasuredAt());
+            rowOutOfModelFlags.add(SensorDataContract.isAnyChannelOutOfModelRange(roundedSpo2, roundedHr));
         }
 
         // 3. Insert; rows whose key already exists for this device are skipped by the database (count = 0)
         int accepted = 0;
+        int outOfModelRange = 0;
+        Instant minAcceptedMeasuredAt = null;
+        Instant maxAcceptedMeasuredAt = null;
         Set<Long> newlyInsertedSteps = new HashSet<>();
         if (!rows.isEmpty()) {
             int[] counts = jdbcTemplate.batchUpdate(INSERT_SQL, rows);
             for (int idx = 0; idx < counts.length; idx++) {
                 if (counts[idx] > 0) {
                     accepted++;
+                    if (Boolean.TRUE.equals(rowOutOfModelFlags.get(idx))) {
+                        outOfModelRange++;
+                    }
+                    Instant mAt = rowMeasuredAts.get(idx);
+                    if (minAcceptedMeasuredAt == null || mAt.isBefore(minAcceptedMeasuredAt)) {
+                        minAcceptedMeasuredAt = mAt;
+                    }
+                    if (maxAcceptedMeasuredAt == null || mAt.isAfter(maxAcceptedMeasuredAt)) {
+                        maxAcceptedMeasuredAt = mAt;
+                    }
                     Long step = rowSteps.get(idx);
                     if (step != null) {
                         newlyInsertedSteps.add(step);
@@ -248,10 +287,47 @@ public class IngestionService {
         if (accepted + duplicates > 0) {
             deviceRepository.markSeen(device.getId(), receivedAt);
         }
-        log.debug("Ingested batch for device {} session {}: accepted={}, duplicates={}, rejected={}",
-                deviceCode, session.getSessionCode(), accepted, duplicates, rejected.size());
+        // 4b. Schedule bounded one-shot backfill AFTER commit for PHYSICAL devices so concurrent
+        //     commits are visible in commit order and backfill scheduling never rolls back valid readings.
+        if (accepted > 0 && device.getDeviceType() == SourceType.PHYSICAL
+                && inferenceJobService != null && modelVersion != null) {
+            scheduleBackfillAfterCommit(
+                    session.getId(),
+                    modelVersion,
+                    minAcceptedMeasuredAt,
+                    maxAcceptedMeasuredAt,
+                    receivedAt
+            );
+        }
+        log.debug("Ingested batch for device {} session {}: accepted={}, duplicates={}, outOfModelRange={}, rejected={}",
+                deviceCode, session.getSessionCode(), accepted, duplicates, outOfModelRange, rejected.size());
         return new IngestionResult(deviceCode, session.getId(), session.getSessionCode(), receivedAt,
-                accepted, duplicates, rejected);
+                accepted, duplicates, outOfModelRange, rejected);
+    }
+
+    private void scheduleBackfillAfterCommit(UUID sessionId, String modelVersion,
+                                             Instant minMeasuredAt, Instant maxMeasuredAt, Instant receivedAt) {
+        Runnable trigger = () -> {
+            try {
+                inferenceJobService.scheduleBackfillIfEligible(
+                        sessionId, modelVersion, minMeasuredAt, maxMeasuredAt, receivedAt);
+            } catch (RuntimeException ex) {
+                log.warn("Post-commit backfill readiness check failed for session {} [{}, {}): {}",
+                        sessionId, minMeasuredAt, maxMeasuredAt, ex.getMessage());
+            }
+        };
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCompletion(int status) {
+                    if (status == TransactionSynchronization.STATUS_COMMITTED) {
+                        trigger.run();
+                    }
+                }
+            });
+        } else {
+            trigger.run();
+        }
     }
 
     private static Long parseSimulationStep(String key, String deviceCode, String sessionCode) {

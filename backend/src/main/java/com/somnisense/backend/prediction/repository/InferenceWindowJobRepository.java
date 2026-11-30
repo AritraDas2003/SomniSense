@@ -36,4 +36,29 @@ public interface InferenceWindowJobRepository extends JpaRepository<InferenceWin
             + "where j.sessionId = :sessionId "
             + "and j.status = com.somnisense.backend.prediction.entity.InferenceJobStatus.RETRY_WAIT")
     int cancelOpenRetriesForSession(@Param("sessionId") UUID sessionId, @Param("now") Instant now);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query(value = "insert into inference_window_jobs "
+            + "(id, session_id, model_version, window_start, window_end, status, job_kind, "
+            + "attempt_count, next_retry_at, last_error, created_at, updated_at) "
+            + "values (:id, :sessionId, :modelVersion, :windowStart, :windowEnd, 'RETRY_WAIT', 'BACKFILL', "
+            + "0, :nextRetryAt, null, :now, :now) "
+            + "on conflict (session_id, model_version, window_start, window_end) do update set "
+            + "job_kind = 'BACKFILL', "
+            + "status = 'RETRY_WAIT', "
+            + "attempt_count = 0, "
+            + "next_retry_at = excluded.next_retry_at, "
+            + "last_error = null, "
+            + "updated_at = greatest(inference_window_jobs.updated_at, excluded.updated_at) "
+            + "where inference_window_jobs.job_kind <> 'BACKFILL' "
+            + "and inference_window_jobs.status not in ('RETRY_WAIT', 'CANCELLED')",
+            nativeQuery = true)
+    int scheduleBackfillAtomic(
+            @Param("id") UUID id,
+            @Param("sessionId") UUID sessionId,
+            @Param("modelVersion") String modelVersion,
+            @Param("windowStart") Instant windowStart,
+            @Param("windowEnd") Instant windowEnd,
+            @Param("nextRetryAt") Instant nextRetryAt,
+            @Param("now") Instant now);
 }

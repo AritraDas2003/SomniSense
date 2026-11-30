@@ -61,6 +61,40 @@ public class Prediction extends AssignedIdEntity {
     @Column(name = "error_message", updatable = false)
     private String errorMessage;
 
+    @Column(name = "revision", nullable = false, updatable = false)
+    private int revision = 1;
+
+    @Column(name = "backfill_count", nullable = false, updatable = false)
+    private int backfillCount = 0;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "initial_input_quality_status", length = 30, updatable = false)
+    private InputQualityStatus initialInputQualityStatus;
+
+    @Column(name = "initial_error_message", updatable = false)
+    private String initialErrorMessage;
+
+    @Column(name = "last_backfilled_at", updatable = false)
+    private Instant lastBackfilledAt;
+
+    @Column(name = "quality_engine_version", length = 40, updatable = false)
+    private String qualityEngineVersion;
+
+    @Column(name = "quality_overall_status", length = 40, updatable = false)
+    private String qualityOverallStatus;
+
+    @Column(name = "spo2_channel_quality", length = 30, updatable = false)
+    private String spo2ChannelQuality;
+
+    @Column(name = "hr_channel_quality", length = 30, updatable = false)
+    private String hrChannelQuality;
+
+    @Column(name = "quality_reason_codes", updatable = false)
+    private String qualityReasonCodes;
+
+    @Column(name = "quality_summary", updatable = false)
+    private String qualitySummary;
+
     protected Prediction() {
     }
 
@@ -68,6 +102,17 @@ public class Prediction extends AssignedIdEntity {
                       PredictedClass predictedClass, BigDecimal confidenceScore, PredictionStatus predictionStatus,
                       InputQualityStatus inputQualityStatus, Instant processedAt, Integer processingTimeMs,
                       String errorMessage) {
+        this(sessionId, modelVersion, windowStart, windowEnd, predictedClass, confidenceScore, predictionStatus,
+                inputQualityStatus, processedAt, processingTimeMs, errorMessage,
+                null, null, null, null, null, null);
+    }
+
+    public Prediction(UUID sessionId, String modelVersion, Instant windowStart, Instant windowEnd,
+                      PredictedClass predictedClass, BigDecimal confidenceScore, PredictionStatus predictionStatus,
+                      InputQualityStatus inputQualityStatus, Instant processedAt, Integer processingTimeMs,
+                      String errorMessage, String qualityEngineVersion, String qualityOverallStatus,
+                      String spo2ChannelQuality, String hrChannelQuality, String qualityReasonCodes,
+                      String qualitySummary) {
         super(UUID.randomUUID());
         this.sessionId = Objects.requireNonNull(sessionId, "sessionId");
         this.modelVersion = Objects.requireNonNull(modelVersion, "modelVersion");
@@ -80,6 +125,12 @@ public class Prediction extends AssignedIdEntity {
         this.processedAt = Objects.requireNonNull(processedAt, "processedAt");
         this.processingTimeMs = processingTimeMs;
         this.errorMessage = errorMessage;
+        this.qualityEngineVersion = qualityEngineVersion;
+        this.qualityOverallStatus = qualityOverallStatus;
+        this.spo2ChannelQuality = spo2ChannelQuality;
+        this.hrChannelQuality = hrChannelQuality;
+        this.qualityReasonCodes = qualityReasonCodes;
+        this.qualitySummary = qualitySummary;
     }
 
     public UUID getSessionId() {
@@ -124,5 +175,49 @@ public class Prediction extends AssignedIdEntity {
 
     public String getErrorMessage() {
         return errorMessage;
+    }
+
+    public int getRevision() {
+        return revision;
+    }
+
+    public int getBackfillCount() {
+        return backfillCount;
+    }
+
+    public InputQualityStatus getInitialInputQualityStatus() {
+        return initialInputQualityStatus;
+    }
+
+    public String getInitialErrorMessage() {
+        return initialErrorMessage;
+    }
+
+    public Instant getLastBackfilledAt() {
+        return lastBackfilledAt;
+    }
+
+    public String getQualityEngineVersion() {
+        return qualityEngineVersion;
+    }
+
+    public String getQualityOverallStatus() {
+        return qualityOverallStatus;
+    }
+
+    public String getSpo2ChannelQuality() {
+        return spo2ChannelQuality;
+    }
+
+    public String getHrChannelQuality() {
+        return hrChannelQuality;
+    }
+
+    public String getQualityReasonCodes() {
+        return qualityReasonCodes;
+    }
+
+    public String getQualitySummary() {
+        return qualitySummary;
     }
 }

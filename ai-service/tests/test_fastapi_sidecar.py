@@ -191,3 +191,135 @@ def test_invalid_window_boundaries_return_400():
         )
         assert bad.status_code == 400
         assert bad.json()["code"] == "INVALID_REQUEST"
+
+
+def test_partial_null_interleaved_stream_evaluates_valid_c1_c2():
+    ctx = datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc)
+    win_start = ctx + timedelta(seconds=300)
+    win_end = ctx + timedelta(seconds=360)
+
+    readings = []
+    for i in range(360):
+        t0 = (ctx + timedelta(seconds=i, milliseconds=100)).isoformat().replace("+00:00", "Z")
+        t1 = (ctx + timedelta(seconds=i, milliseconds=500)).isoformat().replace("+00:00", "Z")
+        s_val = round(96.0 + 0.2 * ((i // 10) % 2), 2)
+        h_val = 68.0 + (i % 3)
+        if i % 2 == 0:
+            # C1: SpO2-only followed by HR-only in same 1s bucket
+            readings.append({"id": f"s-{i}", "measuredAt": t0, "receivedAt": t0, "spo2": s_val, "heartRate": None})
+            readings.append({"id": f"h-{i}", "measuredAt": t1, "receivedAt": t1, "spo2": None, "heartRate": h_val})
+        else:
+            # C2: HR-only followed by SpO2-only in same 1s bucket
+            readings.append({"id": f"h-{i}", "measuredAt": t0, "receivedAt": t0, "spo2": None, "heartRate": h_val})
+            readings.append({"id": f"s-{i}", "measuredAt": t1, "receivedAt": t1, "spo2": s_val, "heartRate": None})
+
+    with _make_client() as client:
+        resp = client.post(
+            "/internal/ai/evaluate-window",
+            headers={"X-Internal-AI-Key": API_KEY},
+            json={
+                "sessionId": "ses-c1-c2",
+                "contextStart": ctx.isoformat().replace("+00:00", "Z"),
+                "windowStart": win_start.isoformat().replace("+00:00", "Z"),
+                "windowEnd": win_end.isoformat().replace("+00:00", "Z"),
+                "readings": readings,
+            },
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["predictionStatus"] == "COMPLETED"
+        assert body["predictedClass"] == "NORMAL"
+        assert body["inputQualityStatus"] == "VALID"
+        assert body["errorMessage"] is None
+
+
+def test_out_of_model_range_b9_blocks_inference_and_emits_explicit_reason():
+    ctx = datetime(2026, 11, 26, 0, 0, 0, tzinfo=timezone.utc)
+    win_start = ctx + timedelta(seconds=300)
+    win_end = ctx + timedelta(seconds=360)
+
+    with _make_client() as client:
+        engine = client.app.state.engine
+        with patch.object(engine.inference, "predict_observation", wraps=engine.inference.predict_observation) as spy:
+            # B9 case 1: all evaluation window SpO2 = 45.0 (accepted for storage, out-of-model) -> never REJECT_EMPTY
+            all_45 = _readings_payload(ctx, lambda i: 45.0 if i >= 300 else 96.0, lambda i: 70.0)
+            resp_all_45 = client.post(
+                "/internal/ai/evaluate-window",
+                headers={"X-Internal-AI-Key": API_KEY},
+                json={
+                    "sessionId": "ses-b9-all",
+                    "contextStart": ctx.isoformat().replace("+00:00", "Z"),
+                    "windowStart": win_start.isoformat().replace("+00:00", "Z"),
+                    "windowEnd": win_end.isoformat().replace("+00:00", "Z"),
+                    "readings": all_45,
+                },
+            )
+            assert resp_all_45.status_code == 200
+            j1 = resp_all_45.json()
+            assert j1["predictionStatus"] == "REJECTED"
+            assert j1["inputQualityStatus"] == "REJECTED"
+            assert j1["predictedClass"] is None
+            assert j1["confidenceScore"] is None
+            assert j1["errorMessage"] == "SPO2:OUT_OF_MODEL_RANGE"
+
+            # B9 case 2: single SpO2 = 45.0 among 59 valid readings must still block inference (never NORMAL)
+            single_45 = _readings_payload(ctx, lambda i: 45.0 if i == 330 else 96.0, lambda i: 70.0)
+            resp_single_45 = client.post(
+                "/internal/ai/evaluate-window",
+                headers={"X-Internal-AI-Key": API_KEY},
+                json={
+                    "sessionId": "ses-b9-single",
+                    "contextStart": ctx.isoformat().replace("+00:00", "Z"),
+                    "windowStart": win_start.isoformat().replace("+00:00", "Z"),
+                    "windowEnd": win_end.isoformat().replace("+00:00", "Z"),
+                    "readings": single_45,
+                },
+            )
+            assert resp_single_45.status_code == 200
+            j2 = resp_single_45.json()
+            assert j2["predictionStatus"] == "REJECTED"
+            assert j2["predictedClass"] is None
+            assert j2["errorMessage"] == "SPO2:OUT_OF_MODEL_RANGE"
+
+            # B9 case 3: both channels out of model range (SpO2=45, HR=240)
+            both_oor = _readings_payload(
+                ctx,
+                lambda i: 45.0 if i == 310 else 96.0,
+                lambda i: 240.0 if i == 315 else 70.0,
+            )
+            resp_both = client.post(
+                "/internal/ai/evaluate-window",
+                headers={"X-Internal-AI-Key": API_KEY},
+                json={
+                    "sessionId": "ses-b9-both",
+                    "contextStart": ctx.isoformat().replace("+00:00", "Z"),
+                    "windowStart": win_start.isoformat().replace("+00:00", "Z"),
+                    "windowEnd": win_end.isoformat().replace("+00:00", "Z"),
+                    "readings": both_oor,
+                },
+            )
+            assert resp_both.status_code == 200
+            j3 = resp_both.json()
+            assert j3["predictionStatus"] == "REJECTED"
+            assert j3["errorMessage"] == "SPO2:OUT_OF_MODEL_RANGE;HR:OUT_OF_MODEL_RANGE"
+
+            # Malformed boolean value is rejected cleanly with 400
+            bad_bool = client.post(
+                "/internal/ai/evaluate-window",
+                headers={"X-Internal-AI-Key": API_KEY},
+                json={
+                    "sessionId": "ses-bad-bool",
+                    "contextStart": ctx.isoformat().replace("+00:00", "Z"),
+                    "windowStart": win_start.isoformat().replace("+00:00", "Z"),
+                    "windowEnd": win_end.isoformat().replace("+00:00", "Z"),
+                    "readings": [
+                        {
+                            "measuredAt": win_start.isoformat().replace("+00:00", "Z"),
+                            "spo2": True,
+                            "heartRate": 70.0,
+                        }
+                    ],
+                },
+            )
+            assert bad_bool.status_code == 400
+            assert spy.call_count == 0

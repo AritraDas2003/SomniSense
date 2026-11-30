@@ -128,7 +128,7 @@ class InferenceJobServiceTest {
         jobService.recordRetryableFailure(session.getId(), MODEL_VERSION, winStart, winEnd, "HTTP 503", 10);
         var result = jobService.recordSuccess(new RecordPredictionCommand(
                 session.getId(), MODEL_VERSION, winStart, winEnd,
-                PredictedClass.NORMAL, new BigDecimal("0.88"),
+                PredictedClass.NORMAL, new BigDecimal("0.12"),
                 PredictionStatus.COMPLETED, InputQualityStatus.VALID,
                 Instant.now(), 25, null
         ));

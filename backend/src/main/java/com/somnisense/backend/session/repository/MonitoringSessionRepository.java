@@ -63,4 +63,10 @@ public interface MonitoringSessionRepository extends JpaRepository<MonitoringSes
             + "where s.status = com.somnisense.backend.session.entity.SessionStatus.ACTIVE "
             + "order by s.startedAt desc, s.id asc")
     List<MonitoringSession> findActiveOrdered(Pageable pageable);
+
+    @Query("select s.id, d.deviceType from MonitoringSession s "
+            + "join DeviceAssignment da on da.id = s.deviceAssignmentId "
+            + "join Device d on d.id = da.deviceId "
+            + "where s.id in :sessionIds")
+    List<Object[]> findSourceTypesBySessionIds(@Param("sessionIds") Collection<UUID> sessionIds);
 }

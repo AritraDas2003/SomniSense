@@ -2,10 +2,15 @@ package com.somnisense.backend.ai.service;
 
 import com.somnisense.backend.ai.config.AiProperties;
 import com.somnisense.backend.ai.config.AiSchedulerProperties;
+import com.somnisense.backend.common.domain.SourceType;
+import com.somnisense.backend.prediction.entity.InferenceJobKind;
 import com.somnisense.backend.prediction.entity.InferenceJobStatus;
 import com.somnisense.backend.prediction.entity.InferenceWindowJob;
+import com.somnisense.backend.prediction.entity.Prediction;
+import com.somnisense.backend.prediction.entity.PredictionStatus;
 import com.somnisense.backend.prediction.repository.InferenceWindowJobRepository;
 import com.somnisense.backend.prediction.repository.PredictionRepository;
+import com.somnisense.backend.prediction.service.BackfillObservability.BackfillEvent;
 import com.somnisense.backend.prediction.service.InferenceJobService;
 import com.somnisense.backend.session.entity.MonitoringSession;
 import com.somnisense.backend.session.entity.SessionStatus;
@@ -228,12 +233,18 @@ public class SlidingWindowScheduler {
     private List<List<WindowTask>> buildForwardRounds(List<MonitoringSession> sessions, Instant now, String modelVersion) {
         Duration windowDuration = schedulerProperties.getWindowDuration();
         Duration stride = schedulerProperties.getWindowStride();
-        Duration graceLag = schedulerProperties.getGraceLag();
+        Duration simulatedGraceLag = schedulerProperties.getGraceLag();
+        Duration physicalGraceLag = schedulerProperties.getPhysicalGraceLag();
         int cap = schedulerProperties.getMaxWindowsPerSession();
+        Map<UUID, SourceType> sourceTypes = resolveSourceTypes(
+                sessions.stream().map(MonitoringSession::getId).toList());
 
         List<List<WindowTask>> perSessionWindows = new ArrayList<>();
         for (MonitoringSession session : sessions) {
-            Instant effectiveCutoff = computeEffectiveCutoff(session, now, graceLag);
+            Duration sessionGraceLag = sourceTypes.get(session.getId()) == SourceType.PHYSICAL
+                    ? physicalGraceLag
+                    : simulatedGraceLag;
+            Instant effectiveCutoff = computeEffectiveCutoff(session, now, sessionGraceLag);
             Instant maxPred = predictionRepository.findMaxWindowEnd(session.getId(), modelVersion).orElse(null);
             Instant maxJob = jobRepository.findMaxWindowEnd(session.getId(), modelVersion).orElse(null);
             Instant maxOutcome = maxOf(maxPred, maxJob);
@@ -326,23 +337,12 @@ public class SlidingWindowScheduler {
                 return;
             }
 
-            if (predictionRepository.findBySessionIdAndModelVersionAndWindowStartAndWindowEnd(
-                    task.sessionId(), modelVersion, task.windowStart(), task.windowEnd()).isPresent()) {
-                if (task.retry()) {
-                    jobRepository.findBySessionIdAndModelVersionAndWindowStartAndWindowEnd(
-                            task.sessionId(), modelVersion, task.windowStart(), task.windowEnd()
-                    ).ifPresent(job -> {
-                        if (job.getStatus() == InferenceJobStatus.RETRY_WAIT) {
-                            Instant safeNow = now.isBefore(job.getCreatedAt()) ? job.getCreatedAt() : now;
-                            job.markSucceeded(job.getAttemptCount(), safeNow);
-                            jobRepository.save(job);
-                        }
-                    });
-                }
-                return;
-            }
-
+            boolean isBackfill = false;
             if (!task.retry()) {
+                if (predictionRepository.findBySessionIdAndModelVersionAndWindowStartAndWindowEnd(
+                        task.sessionId(), modelVersion, task.windowStart(), task.windowEnd()).isPresent()) {
+                    return;
+                }
                 if (jobRepository.findBySessionIdAndModelVersionAndWindowStartAndWindowEnd(
                         task.sessionId(), modelVersion, task.windowStart(), task.windowEnd()).isPresent()) {
                     return;
@@ -359,12 +359,45 @@ public class SlidingWindowScheduler {
                     }
                     return;
                 }
-            }
-            if (task.retry()) {
+            } else {
                 InferenceWindowJob job = jobRepository.findBySessionIdAndModelVersionAndWindowStartAndWindowEnd(
                         task.sessionId(), modelVersion, task.windowStart(), task.windowEnd()).orElse(null);
                 if (job == null || job.getStatus() != InferenceJobStatus.RETRY_WAIT
                         || (job.getNextRetryAt() != null && now.isBefore(job.getNextRetryAt()))) {
+                    return;
+                }
+                isBackfill = job.getJobKind() == InferenceJobKind.BACKFILL;
+                var existingPredOpt = predictionRepository.findBySessionIdAndModelVersionAndWindowStartAndWindowEnd(
+                        task.sessionId(), modelVersion, task.windowStart(), task.windowEnd());
+                if (isBackfill) {
+                    boolean physicalSession = resolveSourceTypes(List.of(task.sessionId())).get(task.sessionId()) == SourceType.PHYSICAL;
+                    Prediction existing = existingPredOpt.orElse(null);
+                    boolean eligible = physicalSession
+                            && existing != null
+                            && existing.getPredictionStatus() == PredictionStatus.REJECTED
+                            && existing.getBackfillCount() < schedulerProperties.getMaxBackfillReevaluations();
+                    if (!eligible) {
+                        if (existing != null) {
+                            BackfillEvent skipEvent = existing.getPredictionStatus() != PredictionStatus.REJECTED
+                                    ? BackfillEvent.SKIPPED_IMMUTABLE
+                                    : BackfillEvent.ALREADY_CONSUMED;
+                            inferenceJobService.getBackfillObservability().record(
+                                    skipEvent, task.sessionId(), task.windowStart(), task.windowEnd(),
+                                    "status=" + existing.getPredictionStatus()
+                                            + ",backfillCount=" + existing.getBackfillCount());
+                        }
+                        Instant safeNow = now.isBefore(job.getCreatedAt()) ? job.getCreatedAt() : now;
+                        job.markSucceeded(job.getAttemptCount(), safeNow);
+                        jobRepository.save(job);
+                        return;
+                    }
+                    inferenceJobService.getBackfillObservability().record(
+                            BackfillEvent.STARTED, task.sessionId(), task.windowStart(), task.windowEnd(),
+                            "attempt=" + (job.getAttemptCount() + 1));
+                } else if (existingPredOpt.isPresent()) {
+                    Instant safeNow = now.isBefore(job.getCreatedAt()) ? job.getCreatedAt() : now;
+                    job.markSucceeded(job.getAttemptCount(), safeNow);
+                    jobRepository.save(job);
                     return;
                 }
                 retriesAttempted.incrementAndGet();
@@ -378,7 +411,11 @@ public class SlidingWindowScheduler {
             }
 
             if (outcome.succeeded()) {
-                inferenceJobService.recordSuccess(outcome.predictionCommand(), now);
+                if (isBackfill) {
+                    inferenceJobService.recordBackfillSuccess(outcome.predictionCommand(), now);
+                } else {
+                    inferenceJobService.recordSuccess(outcome.predictionCommand(), now);
+                }
                 windowsEvaluated.incrementAndGet();
             } else if (outcome.retryable()) {
                 inferenceJobService.recordRetryableFailure(
@@ -416,6 +453,22 @@ public class SlidingWindowScheduler {
         } finally {
             lock.unlock();
         }
+    }
+
+    private Map<UUID, SourceType> resolveSourceTypes(List<UUID> sessionIds) {
+        if (sessionIds == null || sessionIds.isEmpty()) {
+            return Map.of();
+        }
+        Map<UUID, SourceType> result = new LinkedHashMap<>();
+        List<Object[]> rows = sessionRepository.findSourceTypesBySessionIds(sessionIds);
+        if (rows != null) {
+            for (Object[] row : rows) {
+                if (row != null && row.length >= 2 && row[0] instanceof UUID sid && row[1] instanceof SourceType st) {
+                    result.put(sid, st);
+                }
+            }
+        }
+        return result;
     }
 
     private static Instant computeEffectiveCutoff(MonitoringSession session, Instant now, Duration graceLag) {

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import List, Literal, Optional
+from typing import Any, List, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -15,6 +15,13 @@ class ReadingInput(BaseModel):
     received_at: Optional[datetime] = Field(default=None, alias="receivedAt")
     spo2: Optional[float] = None
     heart_rate: Optional[float] = Field(default=None, alias="heartRate")
+
+    @field_validator("spo2", "heart_rate", mode="before")
+    @classmethod
+    def reject_boolean_readings(cls, v: Any) -> Any:
+        if isinstance(v, bool):
+            raise ValueError("Boolean value is not valid for numeric sensor reading")
+        return v
 
     @field_validator("measured_at", "received_at")
     @classmethod
@@ -41,6 +48,22 @@ class EvaluateWindowRequest(BaseModel):
         return v
 
 
+class SensorQualitySummary(BaseModel):
+    qualityEngineVersion: str
+    overallStatus: Literal[
+        "TRUSTWORTHY",
+        "DEGRADED_UNCERTAIN",
+        "SENSOR_INTEGRITY_FAILURE",
+        "INSUFFICIENT_EVIDENCE",
+    ]
+    modelGateStatus: Literal["VALID", "DEGRADED", "REJECTED"]
+    modelEligible: bool
+    spo2Status: str
+    hrStatus: str
+    reasonCodes: List[str] = Field(default_factory=list)
+    summary: str
+
+
 class EvaluateWindowResponse(BaseModel):
     sessionId: str
     modelVersion: str
@@ -53,6 +76,7 @@ class EvaluateWindowResponse(BaseModel):
     decisionThreshold: float
     processingTimeMs: int
     errorMessage: Optional[str] = None
+    sensorQuality: Optional[SensorQualitySummary] = None
 
 
 class HealthResponse(BaseModel):

@@ -12,6 +12,7 @@ import com.somnisense.backend.common.exception.InvalidRequestException;
 import com.somnisense.backend.common.exception.ResourceNotFoundException;
 import com.somnisense.backend.prediction.dto.RecordPredictionCommand;
 import com.somnisense.backend.prediction.dto.RecordPredictionResult;
+import com.somnisense.backend.prediction.dto.SensorQualityInfo;
 import com.somnisense.backend.prediction.entity.PredictionStatus;
 import com.somnisense.backend.prediction.service.PredictionService;
 import com.somnisense.backend.reading.entity.SensorReading;
@@ -213,7 +214,8 @@ public class WindowEvaluationService {
                 aiResponse.inputQualityStatus(),
                 processedAt,
                 processingMs,
-                aiResponse.errorMessage()
+                aiResponse.errorMessage(),
+                SensorQualityInfo.fromSidecar(aiResponse.sensorQuality())
         );
     }
 

@@ -25,11 +25,21 @@ public final class RecordPredictionCommand {
     private final Instant processedAt;
     private final Integer processingTimeMs;
     private final String errorMessage;
+    private final SensorQualityInfo sensorQuality;
 
     public RecordPredictionCommand(UUID sessionId, String modelVersion, Instant windowStart, Instant windowEnd,
                                    PredictedClass predictedClass, BigDecimal confidenceScore,
                                    PredictionStatus predictionStatus, InputQualityStatus inputQualityStatus,
                                    Instant processedAt, Integer processingTimeMs, String errorMessage) {
+        this(sessionId, modelVersion, windowStart, windowEnd, predictedClass, confidenceScore,
+                predictionStatus, inputQualityStatus, processedAt, processingTimeMs, errorMessage, null);
+    }
+
+    public RecordPredictionCommand(UUID sessionId, String modelVersion, Instant windowStart, Instant windowEnd,
+                                   PredictedClass predictedClass, BigDecimal confidenceScore,
+                                   PredictionStatus predictionStatus, InputQualityStatus inputQualityStatus,
+                                   Instant processedAt, Integer processingTimeMs, String errorMessage,
+                                   SensorQualityInfo sensorQuality) {
         this.sessionId = sessionId;
         this.modelVersion = modelVersion;
         this.windowStart = windowStart;
@@ -41,6 +51,7 @@ public final class RecordPredictionCommand {
         this.processedAt = processedAt;
         this.processingTimeMs = processingTimeMs;
         this.errorMessage = errorMessage;
+        this.sensorQuality = sensorQuality;
     }
 
     public UUID getSessionId() {
@@ -85,5 +96,9 @@ public final class RecordPredictionCommand {
 
     public String getErrorMessage() {
         return errorMessage;
+    }
+
+    public SensorQualityInfo getSensorQuality() {
+        return sensorQuality;
     }
 }
