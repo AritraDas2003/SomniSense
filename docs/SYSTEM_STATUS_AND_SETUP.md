@@ -1,11 +1,13 @@
 # SomniSense: project status, local setup and test evidence
 
-**Last tested:** 29 November 2026
-**Code tested:** `stage4/continuous-monitoring-simulator` (commit `63c0b30`) plus the new patient monitoring UI on `feature/live-monitoring-ui`
+**Last updated:** 2 December 2026
+**Code:** `stage4/continuous-monitoring-simulator` plus the frontend and the review and report features on `feature/live-monitoring-ui`
 
 SomniSense is an **educational, simulator-first** sleep-monitoring prototype. It is **not a medical device**, and model output is **not a diagnosis**.
 
 > **Before you start:** the new UI is on `feature/live-monitoring-ui`. If that branch is not on GitHub yet, ask its author to push it. `main` does not yet contain the AI service or the simulator.
+
+> **Current status:** all screens in the frontend plan are built and tested against the real backend, AI service and simulator. The detailed, dated test results are in [docs/integration/runtime-validation-report.md](integration/runtime-validation-report.md). Where this page and that report differ, the report is newer.
 
 ---
 
@@ -49,10 +51,10 @@ React frontend (:5173)  --- asks the backend every 2 s (polling) --->  :8080
 
 | Part | Technology | What works |
 | --- | --- | --- |
-| Backend | Java 21, Spring Boot 4.2, PostgreSQL, Flyway | Sign-in, roles (Admin, Operator), staff, patients, devices, assignments, sessions, ingestion, reading history, predictions, simulator control, dashboard summary |
+| Backend | Java 21, Spring Boot 4.2, PostgreSQL, Flyway | Sign-in, roles (Admin, Operator), staff, patients, devices, assignments, sessions, ingestion, reading history, predictions, simulator control, dashboard summary, prediction review, session reports |
 | AI service | Python, FastAPI | Runs Model C (`phase7_model_c:1.0.0`); classes `NORMAL` and `APNEA_EVENT`; rejects poor-quality windows |
 | Simulator | Python, FastAPI | Four scenarios, signal-quality presets, start, pause, resume, stop |
-| Frontend | React 19, Vite 8 | Sign-in, dashboard, patient list, add patient, device assignment, live patient monitoring |
+| Frontend | React 19, Vite 8 | Sign-in, account and password change, dashboard, patients (list, registration, profile), devices (inventory, registration, details, assignment), monitoring sessions (history, details, report), Event Review, Manage Staff (Admin), live patient monitoring |
 
 ### The patient monitoring screen
 
@@ -70,33 +72,24 @@ It loads about the last 6 hours of a session.
 
 `users`, `patients`, `patient_contacts`, `patient_medical_details`, `devices`, `device_assignments`, `monitoring_sessions`, `sensor_readings`, `predictions`, `audit_logs`, `simulation_runs`, `inference_window_jobs`
 
-The last two are created by migrations `V5` and `V6`.
+The last two are created by migrations `V5` and `V6`. Migration `V7` adds the review columns `reviewed_by`, `reviewed_at` and `review_note` to `predictions`.
 
 ---
 
 ## 4. What is not done
 
-| Feature | Backend | Frontend screen |
+| Feature | Backend | Frontend |
 | --- | --- | --- |
-| Register a device | Done | Missing |
-| Assign a device | Done | Done (the patient is not preselected) |
-| Release a device | Done | Missing |
-| Edit, enroll, deactivate or reactivate a device | Done | Missing |
-| Staff management (Admin) | Done | Missing |
-| Change own password | Done | Missing |
-| Edit patient, contact and medical details | Done | Missing (add form has name, alias and source only) |
-| Activate or deactivate a patient (Admin) | Done | Missing |
-| Session history | Done (list sessions) | Missing |
-| Save "reviewed" on a model result | Not built | Hidden |
-| Reports and alerts | Not built | Missing |
+| Standalone Simulator page | n/a | Not built: the simulator controls live in each patient's monitoring workspace |
+| Event "alerts" with thresholds | Not built (no alert table or threshold settings) | Not built; model flags are shown as "Needs review" and reviewed in Event Review |
+| Reports as a server-made PDF file | Not built (the report is JSON) | Report page with JSON download and the browser's Print / Save as PDF |
+| Live push updates | Not built | The screens poll every 2 to 10 seconds |
 
-Other known issues:
+Other known limits:
 
-- The dashboard "Needs review" icon shows as a solid blue square.
-- There is no single script that starts all services.
-- `npm run lint` reports one existing error in `src/components/ui/button.jsx`.
+- There is no single script that starts all services without Docker.
 - `backend/README.md` is out of date in places (it says the AI and simulator are not built, lists migrations up to `V4` and 165 tests). Follow this document where they differ.
-- Saving reviews needs a database change, so the team must agree on it first.
+- A fresh `docker compose build --no-cache` has not been verified.
 
 ---
 
@@ -204,10 +197,11 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-**Terminal 4: frontend**
+**Terminal 4: frontend** (the frontend defaults to port 8081, the Docker address, so point it at the native backend)
 
 ```powershell
 cd frontend
+$env:VITE_API_BASE_URL = 'http://localhost:8080/api/v1'
 npm run dev
 ```
 
@@ -226,25 +220,12 @@ Use `localhost` for the frontend, not `127.0.0.1`, or the sign-in cookie will no
 
 1. Open `http://localhost:5173` and sign in with your admin account.
 2. **Add patient**, with source **Simulated**.
-3. **Register a simulated device.** There is no screen for this yet. While signed in, open the browser's developer console (F12) on the app and run:
-
-   ```js
-   await fetch('http://localhost:8080/api/v1/auth/csrf', { credentials: 'include' })
-   const token = decodeURIComponent(document.cookie.match(/XSRF-TOKEN=([^;]+)/)[1])
-   await fetch('http://localhost:8080/api/v1/devices', {
-     method: 'POST',
-     credentials: 'include',
-     headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': token },
-     body: JSON.stringify({ deviceType: 'SIMULATED' }),
-   }).then((response) => response.json())
-   ```
-
-   This uses the same sign-in and CSRF method as the live check, but this exact snippet was not run. The Postman files in `backend/postman/` are another way.
-4. Open **Devices** and assign the device to the patient.
+3. Open **Devices** and use **Register device** to add a **Simulated** device.
+4. On **Devices**, assign the device to the patient.
 5. Open the patient, then **Start monitoring session**.
 6. Choose a scenario and **Start simulator**.
 
-Readings appear within a few seconds. The first model result takes about a minute.
+Readings appear within a few seconds. The first model result takes about a minute. Open **Event Review** to review windows the model flagged, and a session's **Report** for the complete record.
 
 ### 5.9 Common problems
 
@@ -291,7 +272,9 @@ Mock code still exists in `frontend/src/services/mocks/` for screen-only work. I
 
 ---
 
-## 7. Test evidence (29 November 2026)
+## 7. Test evidence
+
+The tables below are the first test round (29 November 2026). The latest results are in [docs/integration/runtime-validation-report.md](integration/runtime-validation-report.md).
 
 ### Automated tests
 
@@ -302,7 +285,7 @@ Mock code still exists in `frontend/src/services/mocks/` for screen-only work. I
 | Simulator (`pytest`) | 10 of 10 passed |
 | Frontend (`npm test`) | 12 of 12 passed |
 | Frontend build | Succeeded |
-| Frontend lint | 1 existing error |
+| Frontend lint | Clean |
 
 Automated tests use test data, and some replace other parts with stand-ins (the frontend tests replace the backend calls and charts). They are **not** the proof of live data. The live check below is.
 

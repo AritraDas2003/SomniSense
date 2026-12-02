@@ -21,6 +21,15 @@ def wait_for_text(page, text: str, timeout_s: float = 110.0) -> None:
     page.get_by_text(text).first.wait_for(state="visible", timeout=int(timeout_s * 1000))
 
 
+def end_monitoring_session(page) -> None:
+    """Ending is a two-step action: the header button opens a confirmation dialog."""
+    page.get_by_role("button", name="End monitoring").click()
+    dialog = page.get_by_role("alertdialog")
+    dialog.get_by_text("End this monitoring session?").wait_for(state="visible", timeout=5_000)
+    dialog.get_by_role("button", name="End session").click()
+    wait_for_text(page, "ENDED", timeout_s=15.0)
+
+
 def check_unauth_and_csrf_api(backend_url: str) -> None:
     try:
         urllib.request.urlopen(f"{backend_url}/api/v1/dashboard/summary", timeout=3.0)
@@ -101,6 +110,7 @@ def main() -> int:
     console_errors: list[str] = []
     page_errors: list[str] = []
     unexpected_http_errors: list[str] = []
+    forbidden_service_requests: list[str] = []
     summary_poll_count = 0
 
     check_unauth_and_csrf_api(backend_url)
@@ -111,6 +121,12 @@ def main() -> int:
         page = context.new_page()
 
         page.on("pageerror", lambda err: page_errors.append(str(err)))
+        page.on(
+            "request",
+            lambda request: forbidden_service_requests.append(request.url)
+            if ":8090/" in request.url or ":8095/" in request.url
+            else None,
+        )
         page.on(
             "console",
             lambda msg: console_errors.append(msg.text)
@@ -150,6 +166,11 @@ def main() -> int:
             page.click("button.login-submit")
             page.wait_for_url(lambda u: "/dashboard" in u or u.rstrip("/") == frontend_url, timeout=15000)
             wait_for_text(page, "No active monitoring sessions", timeout_s=12.0)
+            storage_keys = page.evaluate(
+                """() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)]
+                  .filter(key => /token|password|credential/i.test(key))"""
+            )
+            assert not storage_keys, f"Credentials or tokens were stored in browser storage: {storage_keys}"
 
             assert page.get_by_text("Partial overview metrics").count() == 0
             page.screenshot(path=str(evidence_dir / "stage4d_01_dashboard_empty.png"), full_page=True)
@@ -163,16 +184,15 @@ def main() -> int:
 
             # 4. Patient 1: start session + normal_sleep simulator via UI
             print("[E2E] 4. Starting monitoring session + normal_sleep simulator on Patient 1...")
-            page.goto(f"{frontend_url}/patients/{pt1_id}", wait_until="networkidle")
+            page.goto(f"{frontend_url}/patients/{pt1_id}/monitoring", wait_until="networkidle")
             page.get_by_role("button", name="Start monitoring session").click()
             page.get_by_label("Simulation scenario").select_option("normal_sleep")
             page.get_by_role("button", name="Start simulator").click()
             wait_for_text(page, "Streaming", timeout_s=15.0)
-            wait_for_text(page, "Evaluating initial 60s baseline window...", timeout_s=10.0)
 
             # 5. Patient 2: start session + severe_osa simulator via UI
             print("[E2E] 5. Starting monitoring session + severe_osa simulator on Patient 2...")
-            page.goto(f"{frontend_url}/patients/{pt2_id}", wait_until="networkidle")
+            page.goto(f"{frontend_url}/patients/{pt2_id}/monitoring", wait_until="networkidle")
             page.get_by_role("button", name="Start monitoring session").click()
             page.get_by_label("Simulation scenario").select_option("severe_osa")
             page.get_by_role("button", name="Start simulator").click()
@@ -180,7 +200,14 @@ def main() -> int:
 
             # 6. Wait for live 60s window prediction + chart + disclaimer via 10s polling!
             print("[E2E] 6. Waiting up to 110s for real 60s Model C evaluation & 10s UI poll...")
-            wait_for_text(page, "Window prediction history", timeout_s=110.0)
+            page.get_by_role("tab", name="AI Analysis").click()
+            wait_for_text(page, "Prediction history", timeout_s=15.0)
+            # The heading and the class legend render before any prediction exists, so they prove nothing.
+            # Wait for an actual persisted window row, which only appears after the first 60 s evaluation.
+            apnea_row = page.locator(".monitor-history-list button").filter(has_text="Possible event — review").first
+            apnea_row.wait_for(state="visible", timeout=110_000)
+            assert int(page.locator(".monitor-history-count").inner_text()) >= 1, "History count must match the rendered rows."
+            apnea_row.click()
             wait_for_text(page, "Model output only. This is not a diagnosis.", timeout_s=5.0)
             assert page.get_by_text("Model service unavailable").count() == 0
             page.screenshot(path=str(evidence_dir / "stage4d_03_patient2_apnea_live.png"), full_page=True)
@@ -196,8 +223,13 @@ def main() -> int:
 
             # Check Patient 1 live evaluated prediction + Stop simulator + End session
             print("[E2E] 8. Checking Patient 1 live COMPLETED / NORMAL prediction and Stop simulator...")
-            page.goto(f"{frontend_url}/patients/{pt1_id}", wait_until="networkidle")
-            wait_for_text(page, "Window prediction history", timeout_s=35.0)
+            page.goto(f"{frontend_url}/patients/{pt1_id}/monitoring", wait_until="networkidle")
+            page.get_by_role("tab", name="AI Analysis").click()
+            wait_for_text(page, "Prediction history", timeout_s=15.0)
+            # "Normal" also appears in the always-visible legend, so require a history row that says it.
+            normal_row = page.locator(".monitor-history-list button").filter(has_text="Normal").first
+            normal_row.wait_for(state="visible", timeout=60_000)
+            normal_row.click()
             wait_for_text(page, "Model output only. This is not a diagnosis.", timeout_s=5.0)
             page.screenshot(path=str(evidence_dir / "stage4d_02_patient1_normal_live.png"), full_page=True)
 
@@ -247,31 +279,33 @@ def main() -> int:
 
             # 10. Stop simulator + End session (Patient 1 & 2) + Cancel confirmation (Patient 3)
             print("[E2E] 10. Verifying Stop simulator, End session, and Cancel confirmation...")
-            page.goto(f"{frontend_url}/patients/{pt1_id}", wait_until="networkidle")
+            page.goto(f"{frontend_url}/patients/{pt1_id}/monitoring", wait_until="networkidle")
             page.get_by_role("button", name="Stop simulator").click()
             wait_for_text(page, "Stopped", timeout_s=15.0)
-            page.get_by_role("button", name="End session").click()
-            wait_for_text(page, "ENDED", timeout_s=15.0)
+            end_monitoring_session(page)
 
-            page.goto(f"{frontend_url}/patients/{pt2_id}", wait_until="networkidle")
-            page.get_by_role("button", name="End session").click()
-            wait_for_text(page, "ENDED", timeout_s=15.0)
+            page.goto(f"{frontend_url}/patients/{pt2_id}/monitoring", wait_until="networkidle")
+            end_monitoring_session(page)
 
-            page.goto(f"{frontend_url}/patients/{pt3_id}", wait_until="networkidle")
+            page.goto(f"{frontend_url}/patients/{pt3_id}/monitoring", wait_until="networkidle")
             page.get_by_role("button", name="Start monitoring session").click()
             wait_for_text(page, "ACTIVE", timeout_s=15.0)
             page.get_by_label("Simulation scenario").select_option("moderate_hypopnea")
             page.get_by_role("button", name="Start simulator").click()
             wait_for_text(page, "Streaming", timeout_s=15.0)
             page.get_by_role("button", name="Cancel session").click()
-            wait_for_text(page, "Confirm cancel session?", timeout_s=5.0)
-            page.get_by_role("button", name="Confirm cancel").click()
+            cancel_dialog = page.get_by_role("alertdialog")
+            cancel_dialog.get_by_text("Cancel this monitoring session?").wait_for(state="visible", timeout=5_000)
+            cancel_dialog.get_by_role("button", name="Confirm cancel").click()
             wait_for_text(page, "CANCELLED", timeout_s=15.0)
 
             # Assert clean runtime telemetry
             assert not page_errors, f"Browser pageerror occurred: {page_errors}"
             assert not console_errors, f"Browser console.error occurred: {console_errors}"
             assert not unexpected_http_errors, f"Unexpected HTTP errors occurred: {unexpected_http_errors}"
+            assert not forbidden_service_requests, (
+                f"The browser called an internal AI or simulator service: {forbidden_service_requests}"
+            )
 
             print("\n[E2E] ALL STAGE 4D FULL-STACK PLAYWRIGHT CHECKS PASSED!")
             return 0
