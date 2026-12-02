@@ -22,12 +22,42 @@ function buildQueryParams(options = {}) {
 
 export async function getDevices(options = {}) {
   if (useMockApi) return mockDeviceService.listDevices(options)
-  return httpClient.get('/devices', { params: buildQueryParams(options) })
+  const { signal, ...filters } = options
+  return httpClient.get('/devices', {
+    params: buildQueryParams(filters),
+    ...(signal ? { signal } : {}),
+  })
 }
 
-export async function getDevice(deviceId) {
-  if (useMockApi) return null
-  return httpClient.get(`/devices/${encodeURIComponent(deviceId)}`)
+export async function getDevice(deviceId, { signal } = {}) {
+  if (useMockApi) return mockDeviceService.getDevice(deviceId, { signal })
+  return httpClient.get(`/devices/${encodeURIComponent(deviceId)}`, signal ? { signal } : undefined)
+}
+
+export async function registerDevice(payload) {
+  if (useMockApi) return mockDeviceService.registerDevice(payload)
+  return httpClient.post('/devices', payload)
+}
+
+export async function updateDevice(deviceId, payload) {
+  if (useMockApi) return mockDeviceService.updateDevice(deviceId, payload)
+  return httpClient.put(`/devices/${encodeURIComponent(deviceId)}`, payload)
+}
+
+export async function changeDeviceEnrollment(deviceId, enrollmentStatus) {
+  const payload = { enrollmentStatus }
+  if (useMockApi) return mockDeviceService.changeDeviceEnrollment(deviceId, payload)
+  return httpClient.patch(`/devices/${encodeURIComponent(deviceId)}/enrollment`, payload)
+}
+
+export async function deactivateDevice(deviceId) {
+  if (useMockApi) return mockDeviceService.deactivateDevice(deviceId)
+  return httpClient.post(`/devices/${encodeURIComponent(deviceId)}/deactivate`)
+}
+
+export async function reactivateDevice(deviceId) {
+  if (useMockApi) return mockDeviceService.reactivateDevice(deviceId)
+  return httpClient.post(`/devices/${encodeURIComponent(deviceId)}/reactivate`)
 }
 
 export async function assignDevice({ deviceId, patientId, replaceExisting = false }) {
@@ -38,4 +68,10 @@ export async function assignDevice({ deviceId, patientId, replaceExisting = fals
   }
   if (useMockApi) return mockDeviceService.assignDevice(payload)
   return httpClient.post('/device-assignments', payload)
+}
+
+export async function releaseDeviceAssignment(assignmentId) {
+  const encodedId = encodeURIComponent(assignmentId)
+  if (useMockApi) return mockDeviceService.releaseAssignment(encodedId)
+  return httpClient.post(`/device-assignments/${encodedId}/release`)
 }

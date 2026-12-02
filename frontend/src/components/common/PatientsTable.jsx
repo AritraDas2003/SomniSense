@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowUpRight, Search } from 'lucide-react'
+import { ArrowUpRight, BedDouble, Search, SearchX } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SourceBadge, StatusBadge } from './StatusBadge'
 
@@ -25,6 +25,10 @@ export default function PatientsTable({
   onPageChange = null,
   filters = null,
   onFiltersChange = null,
+  sort = 'createdAt',
+  direction = 'desc',
+  onSortChange = null,
+  totalCount = null,
   workspaceLabel = 'in workspace',
 }) {
   const [localQuery, setLocalQuery] = useState('')
@@ -52,6 +56,9 @@ export default function PatientsTable({
   const pageSize = isServerDriven ? pageInfo.size : Math.max(1, visiblePatients.length)
   const totalPages = isServerDriven ? Math.max(1, pageInfo.totalPages || 1) : 1
   const displayedRows = compact ? visiblePatients.slice(0, 4) : visiblePatients
+  const hasActiveFilters = Boolean(query.trim() || sourceFilter !== 'ALL' || statusFilter !== 'ALL')
+  const allPatientCount = totalCount ?? pageInfo?.totalElements ?? patients.length
+  const isEmptyDatabase = allPatientCount === 0 && !hasActiveFilters
 
   function handleQueryChange(nextQuery) {
     if (isServerDriven) {
@@ -77,16 +84,32 @@ export default function PatientsTable({
     }
   }
 
+  function clearFilters() {
+    if (isServerDriven) {
+      onFiltersChange({ q: '', sourceType: 'ALL', status: 'ALL' })
+      return
+    }
+
+    setLocalQuery('')
+    setLocalSource('ALL')
+    setLocalStatus('ALL')
+  }
+
+  function handleSortChange(event) {
+    const [nextSort, nextDirection] = event.target.value.split(':')
+    onSortChange(nextSort, nextDirection)
+  }
+
   return (
     <section className="panel patient-table-panel">
-      <div className="table-toolbar">
+      <div className="table-toolbar max-[1120px]:!flex-col max-[1120px]:!items-start">
         <div className="table-toolbar-title">
           <div>
             <h2>{compact ? 'Patients at a glance' : 'Patient directory'}</h2>
             <p>{totalElements} records {workspaceLabel}</p>
           </div>
         </div>
-        <div className="table-filters">
+        <div className="table-filters max-[1120px]:!w-full max-[1120px]:!flex-wrap max-[1120px]:!justify-start">
           <label className="search-field">
             <Search size={16} />
             <input
@@ -116,9 +139,60 @@ export default function PatientsTable({
             <option value="ACTIVE">Active</option>
             <option value="INACTIVE">Inactive</option>
           </select>
+          {onSortChange && (
+            <select
+              aria-label="Sort patients"
+              className="select-control filter-select"
+              value={`${sort}:${direction}`}
+              onChange={handleSortChange}
+            >
+              <option value="createdAt:desc">Newest first</option>
+              <option value="createdAt:asc">Oldest first</option>
+              <option value="patientCode:asc">Patient code A–Z</option>
+              <option value="fullName:asc">Name A–Z</option>
+            </select>
+          )}
         </div>
       </div>
 
+      {displayedRows.length === 0 ? (
+        <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
+          {isEmptyDatabase ? (
+            <>
+              <BedDouble className="size-6 text-muted-foreground" aria-hidden="true" />
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-foreground">No patients yet</h3>
+                <p className="max-w-xl text-sm text-muted-foreground">
+                  Add a patient to start monitoring, or review the device inventory for available equipment.
+                </p>
+              </div>
+              <div className="flex flex-wrap justify-center gap-2">
+                <Link className="button button-primary button-small" to="/patients/new">Add patient</Link>
+                <Link className="button button-outline button-small" to="/devices">View devices</Link>
+              </div>
+            </>
+          ) : hasActiveFilters ? (
+            <>
+              <SearchX className="size-6 text-muted-foreground" aria-hidden="true" />
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-foreground">No patients match these filters</h3>
+                <p className="text-sm text-muted-foreground">Try a different search or clear the current filters.</p>
+              </div>
+              <button type="button" className="button button-outline button-small" onClick={clearFilters}>
+                Clear filters
+              </button>
+            </>
+          ) : (
+            <>
+              <SearchX className="size-6 text-muted-foreground" aria-hidden="true" />
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-foreground">No patients on this page</h3>
+                <p className="text-sm text-muted-foreground">Use pagination to choose another page.</p>
+              </div>
+            </>
+          )}
+        </div>
+      ) : (
       <div className="table-scroll">
         <table className="data-table">
           <thead>
@@ -129,7 +203,7 @@ export default function PatientsTable({
               <th>SpO₂</th>
               <th>Heart rate</th>
               <th>Latest reading / link</th>
-              <th>Review</th>
+              <th>Model status</th>
               <th><span className="sr-only">Open patient</span></th>
             </tr>
           </thead>
@@ -189,18 +263,10 @@ export default function PatientsTable({
                 </td>
               </tr>
             ))}
-            {displayedRows.length === 0 && (
-              <tr>
-                <td className="table-empty" colSpan="8">
-                  {query || sourceFilter !== 'ALL' || statusFilter !== 'ALL'
-                    ? 'No patients match these filters.'
-                    : 'No patients have been added yet.'}
-                </td>
-              </tr>
-            )}
           </tbody>
         </table>
       </div>
+      )}
 
       {!compact && isServerDriven && (
         <div className="table-footer">

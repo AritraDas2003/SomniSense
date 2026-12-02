@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Clock3, Eye, Sparkles } from 'lucide-react'
+import { Check, CircleAlert, Clock3, Eye, Sparkles } from 'lucide-react'
 import { Button } from '../../../components/ui/button'
 import { CLASS_CONFIG } from '../monitoringConfig'
 
@@ -11,24 +11,76 @@ const formatTime = (timestamp) => (timestamp
 
 const formatDuration = (start, end) => `${Math.round((end - start) / 1_000)} sec`
 
-const STATUS_TEXT = {
-  NEEDS_REVIEW: 'Needs review',
-  COMPLETED: 'No flag',
-  REJECTED: 'Skipped',
-  ERROR: 'Error',
+const PREDICTION_STATUS = {
+  NEEDS_REVIEW: { label: 'Needs review', Icon: Clock3, className: 'needs-review' },
+  REVIEWED: { label: 'Reviewed', Icon: Check, className: 'is-completed' },
+  COMPLETED: { label: 'Prediction complete', Icon: Check, className: 'is-completed' },
+  REJECTED: { label: 'Data quality issue', Icon: CircleAlert, className: 'is-data-quality' },
+  ERROR: { label: 'Evaluation error', Icon: CircleAlert, className: 'is-error' },
 }
 
-function ReviewBadge({ status }) {
-  const flagged = status === 'NEEDS_REVIEW' || status === 'ERROR'
+function getStatusDetails(status) {
+  return PREDICTION_STATUS[status] || {
+    label: status || 'Unknown status',
+    Icon: CircleAlert,
+    className: 'is-unknown',
+  }
+}
+
+function PredictionStatusBadge({ status }) {
+  const { label, Icon, className } = getStatusDetails(status)
   return (
-    <span className={`monitor-review-badge ${flagged ? 'needs-review' : 'is-reviewed'}`}>
-      {flagged ? <Clock3 size={12} /> : <Check size={12} />}
-      {STATUS_TEXT[status] || status}
+    <span className={`monitor-prediction-status-badge ${className}`}>
+      <Icon size={12} />
+      {label}
     </span>
   )
 }
 
-export default function PredictionDetails({ prediction, predictions, onSelect }) {
+/** The status shown for a window: reviewed windows say so instead of "Needs review". */
+const displayStatus = (item) => (item.reviewStatus === 'REVIEWED' ? 'REVIEWED' : item.status)
+
+/** Staff review of a model-flagged window. The server records who and when; the model output is unchanged. */
+function ReviewBlock({ prediction, canReview, reviewing, onReview }) {
+  const [note, setNote] = useState('')
+  if (prediction.status !== 'NEEDS_REVIEW') return null
+
+  if (prediction.reviewStatus === 'REVIEWED') {
+    return (
+      <div className="monitor-review-record">
+        <Check size={15} />
+        <span>
+          Reviewed by <strong>{prediction.reviewedBy || 'unknown'}</strong> · {formatTime(prediction.reviewedAt)}
+          {prediction.reviewNote && <em className="block whitespace-pre-wrap break-words"> Note: {prediction.reviewNote}</em>}
+        </span>
+      </div>
+    )
+  }
+
+  if (!canReview) {
+    return <p className="monitor-disclaimer">Marking a window as reviewed is available with the live API.</p>
+  }
+
+  return (
+    <div className="mt-3 space-y-2">
+      <label className="form-field">
+        <span>Review note (optional)</span>
+        <textarea
+          className="form-input min-h-20"
+          maxLength={1000}
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
+        />
+      </label>
+      <Button type="button" className="monitor-review-action" disabled={reviewing} onClick={() => onReview(prediction, note)}>
+        <Check size={15} /> {reviewing ? 'Saving review...' : 'Mark as reviewed'}
+      </Button>
+      <p className="monitor-disclaimer">Your name and the time are recorded. The model output is not changed.</p>
+    </div>
+  )
+}
+
+export default function PredictionDetails({ prediction, predictions, onSelect, canReview = false, reviewing = false, onReview }) {
   const [visibleCount, setVisibleCount] = useState(HISTORY_PAGE_SIZE)
   const classConfig = prediction ? CLASS_CONFIG[prediction.classKey] : null
   const history = [...predictions].reverse()
@@ -38,8 +90,8 @@ export default function PredictionDetails({ prediction, predictions, onSelect })
     <div className="monitor-prediction-layout">
       <section className="monitor-card monitor-prediction-detail">
         <div className="monitor-section-heading monitor-section-heading-compact">
-          <div><span className="monitor-eyebrow">MODEL PREDICTION — REVIEW</span><h2>Selected window</h2></div>
-          {prediction && <ReviewBadge status={prediction.status} />}
+          <div><span className="monitor-eyebrow">MODEL PREDICTION · READ ONLY</span><h2>Selected window</h2></div>
+          {prediction && <PredictionStatusBadge status={displayStatus(prediction)} />}
         </div>
         {prediction ? (
           <>
@@ -70,6 +122,7 @@ export default function PredictionDetails({ prediction, predictions, onSelect })
               )}
             </div>
             <p className="monitor-disclaimer">Model output only. This is not a diagnosis.</p>
+            <ReviewBlock key={prediction.id} prediction={prediction} canReview={canReview} reviewing={reviewing} onReview={onReview} />
           </>
         ) : (
           <div className="monitor-empty-selection"><Eye size={18} /><span>Select a prediction window to review its details.</span></div>
@@ -84,6 +137,7 @@ export default function PredictionDetails({ prediction, predictions, onSelect })
         <div className="monitor-history-list" aria-label="Prediction history">
           {visibleHistory.map((item) => {
             const config = CLASS_CONFIG[item.classKey]
+            const statusDetails = getStatusDetails(displayStatus(item))
             const active = item.id === prediction?.id
             return (
               <button
@@ -98,8 +152,13 @@ export default function PredictionDetails({ prediction, predictions, onSelect })
                   <strong>{config.label}</strong>
                   <small>{item.shortId} · {new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(item.start)}</small>
                 </span>
-                <span className={`monitor-history-review ${item.status === 'NEEDS_REVIEW' ? '' : 'is-reviewed'}`} title={STATUS_TEXT[item.status] || item.status}>
-                  {item.status === 'NEEDS_REVIEW' ? <Clock3 size={12} /> : <Check size={12} />}
+                <span
+                  className={`monitor-history-status ${statusDetails.className}`}
+                  role="img"
+                  aria-label={statusDetails.label}
+                  title={statusDetails.label}
+                >
+                  <statusDetails.Icon size={12} />
                 </span>
               </button>
             )

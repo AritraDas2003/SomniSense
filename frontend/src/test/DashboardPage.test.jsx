@@ -136,7 +136,7 @@ describe('DashboardPage', () => {
 
     expect(screen.getAllByText('Sim Alpha').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText('Showing newest 50 of 55 active sessions')).toBeInTheDocument()
-    expect(screen.getByText('Apnea event')).toBeInTheDocument()
+    expect(screen.getByText('Possible event — review')).toBeInTheDocument()
     expect(screen.getByText('91.2%')).toBeInTheDocument()
     expect(mockGetDashboard).toHaveBeenCalledTimes(1)
 

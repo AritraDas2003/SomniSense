@@ -6,7 +6,7 @@ Staff-facing screens for SomniSense, an educational sleep-monitoring prototype. 
 
 ## Run with the real system (default)
 
-Without any settings the app uses the real backend at `http://localhost:8080/api/v1`: real sign-in, database, simulator and model.
+Without any settings the app uses the real backend at `http://localhost:8081/api/v1` (the address Docker Compose publishes): real sign-in, database, simulator and model. If you start the backend natively on Spring's default port, create `frontend/.env.local` with `VITE_API_BASE_URL=http://localhost:8080/api/v1`.
 
 Start these first, each in its own terminal:
 
@@ -60,10 +60,10 @@ npm run build
 npm run lint
 ```
 
-Tests and build are expected to succeed. Lint currently reports one existing issue in `src/components/ui/button.jsx`.
+Tests, build and lint are expected to succeed.
 
 ## Current scope
 
-Implemented: sign-in and session-expiry handling, dashboard, patient search/filter/list, patient registration, device inventory/assignment, and the patient monitoring workspace (live vitals, trends, model windows, session and simulator controls).
+Implemented: sign-in and session-expiry handling, dashboard, patient list/registration/profile, device inventory, registration, details and assignment, session history and details, Manage Staff (Admin only), and the patient monitoring workspace (live vitals, trends, model windows, session and simulator controls).
 
-Not implemented yet: staff management, password change, alert/event review (including saving "reviewed"), dedicated session history, and reports. The frontend never connects directly to PostgreSQL or to the Python services.
+Not implemented yet: password change screen, alert/event review (including saving "reviewed"), and reports. Saving reviews and reports need backend support first. The frontend never connects directly to PostgreSQL or to the Python services.

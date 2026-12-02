@@ -131,26 +131,56 @@ export const predictionsByPatientId = {
   'patient-001': [
     {
       id: 'prediction-001',
-      predictedClass: 'POSSIBLE_EVENT',
+      predictedClass: 'APNEA_EVENT',
       predictionStatus: 'NEEDS_REVIEW',
+      confidenceScore: 0.912,
+      windowStart: minutesAgo(9),
+      windowEnd: minutesAgo(8),
       processedAt: minutesAgo(8),
-      modelVersion: 'demo-model-0.1',
+      modelVersion: 'mock-model-c',
     },
   ],
 }
 
 let nextPatientNumber = 2404
 
+function createMockPatientCode() {
+  const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+  let value = nextPatientNumber++
+  let suffix = ''
+  for (let index = 0; index < 8; index += 1) {
+    suffix = alphabet[value % alphabet.length] + suffix
+    value = Math.floor(value / alphabet.length)
+  }
+  return `PT-${suffix}`
+}
+
 export function createPatientRecord(input) {
+  const createdAt = new Date().toISOString()
   const patient = {
     id: `patient-${Date.now()}`,
-    patientCode: `SS-${nextPatientNumber++}`,
+    patientCode: createMockPatientCode(),
     fullName: input.fullName.trim(),
-    alias: input.alias?.trim() || input.fullName.trim(),
+    alias: input.alias?.trim() || null,
+    dateOfBirth: input.dateOfBirth || null,
+    gender: input.gender || null,
     sourceType: input.sourceType,
     status: 'ACTIVE',
-    createdAt: new Date().toISOString(),
+    createdBy: 'mock-staff',
+    createdAt,
+    updatedAt: createdAt,
+    contact: input.contact || null,
+    medicalDetails: input.medicalDetails
+      ? { ...input.medicalDetails, updatedBy: 'mock-staff', updatedAt: createdAt }
+      : null,
   }
   patients.unshift(patient)
+  return patient
+}
+
+export function updatePatientRecord(patientId, changes) {
+  const patient = patients.find((candidate) => candidate.id === patientId)
+  if (!patient) return null
+  Object.assign(patient, changes, { updatedAt: new Date().toISOString() })
   return patient
 }

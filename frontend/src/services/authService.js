@@ -57,6 +57,13 @@ export async function getCurrentUser() {
   return mapBackendUser(user)
 }
 
+/** Changes the signed-in user's own password. The server keeps this session and ends the user's other ones. */
+export async function changePassword({ currentPassword, newPassword }) {
+  if (useMockApi) throw new Error('Passwords cannot be changed in mock mode.')
+  await ensureCsrfToken()
+  return httpClient.post('/auth/password', { currentPassword, newPassword })
+}
+
 export async function logout() {
   if (useMockApi) {
     sessionStorage.removeItem(MOCK_SESSION_STORAGE_KEY)

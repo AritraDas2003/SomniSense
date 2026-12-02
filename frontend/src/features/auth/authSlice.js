@@ -52,11 +52,7 @@ export const signIn = createAsyncThunk(
 export const signOutUser = createAsyncThunk(
   'auth/signOutUser',
   async () => {
-    try {
-      await logout()
-    } catch (error) {
-      console.error('Logout request failed; clearing client session.', error)
-    }
+    await logout()
   },
 )
 

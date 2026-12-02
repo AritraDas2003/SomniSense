@@ -123,6 +123,11 @@ export function toPrediction(prediction) {
     modelVersion: prediction.modelVersion || null,
     createdAt: toTime(prediction.processedAt),
     errorMessage: prediction.errorMessage || null,
+    // Staff review (separate from the model output): NOT_REQUIRED, PENDING or REVIEWED.
+    reviewStatus: prediction.reviewStatus || (status === 'NEEDS_REVIEW' ? 'PENDING' : 'NOT_REQUIRED'),
+    reviewedBy: prediction.reviewedBy?.username || null,
+    reviewedAt: toTime(prediction.reviewedAt),
+    reviewNote: prediction.reviewNote || null,
   }
 }
 

@@ -30,33 +30,44 @@ function normalizeMockDashboard(mockData) {
   }
 }
 
-export async function getDashboard() {
+export async function getDashboard({ signal } = {}) {
   if (useMockApi) {
     return normalizeMockDashboard(await mockMonitoringService.getDashboard())
   }
 
-  const payload = await httpClient.get('/dashboard/summary')
+  const payload = signal
+    ? await httpClient.get('/dashboard/summary', { signal })
+    : await httpClient.get('/dashboard/summary')
+  const summary = payload?.summary
+  const summaryCounts = [
+    summary?.patientCount,
+    summary?.activeSessions,
+    summary?.activeSessionsReturned,
+    summary?.itemsNeedingReview,
+    summary?.dataIssues,
+    summary?.activeSessionStatuses?.completed,
+    summary?.activeSessionStatuses?.needsReview,
+    summary?.activeSessionStatuses?.rejected,
+    summary?.activeSessionStatuses?.error,
+    summary?.activeSessionStatuses?.degradedWindows,
+    summary?.activeSessionStatuses?.pendingRetryJobs,
+  ]
+
+  if (
+    summaryCounts.some((value) => typeof value !== 'number' || !Number.isFinite(value))
+    || typeof summary?.activeSessionsTruncated !== 'boolean'
+    || !Array.isArray(payload?.activeSessionsList)
+    || !Array.isArray(payload?.recentPatients)
+  ) {
+    throw new Error('The dashboard response was incomplete. Please try again.')
+  }
+
   return {
     generatedAt: payload?.generatedAt || null,
     modelVersion: payload?.modelVersion || null,
-    summary: payload?.summary || {
-      patientCount: 0,
-      activeSessions: 0,
-      activeSessionsReturned: 0,
-      activeSessionsTruncated: false,
-      itemsNeedingReview: 0,
-      dataIssues: 0,
-      activeSessionStatuses: {
-        completed: 0,
-        needsReview: 0,
-        rejected: 0,
-        error: 0,
-        degradedWindows: 0,
-        pendingRetryJobs: 0,
-      },
-    },
-    activeSessionsList: payload?.activeSessionsList || [],
-    patients: payload?.recentPatients || [],
+    summary,
+    activeSessionsList: payload.activeSessionsList,
+    patients: payload.recentPatients,
     dataMode: 'LIVE',
   }
 }

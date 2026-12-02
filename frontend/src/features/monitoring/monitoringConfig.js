@@ -8,8 +8,8 @@ export const WINDOW_SETTINGS = {
 // Model C is binary. REJECTED and ERROR are not classes: they mark windows the model did not classify.
 export const CLASS_CONFIG = {
   NORMAL: { label: 'Normal', color: 'var(--success)' },
-  APNEA_EVENT: { label: 'Apnea event', color: 'var(--danger)' },
-  REJECTED: { label: 'Skipped (signal quality)', color: 'var(--muted-foreground)' },
+  APNEA_EVENT: { label: 'Possible event — review', color: 'var(--danger)' },
+  REJECTED: { label: 'Data quality issue', color: 'var(--muted-foreground)' },
   ERROR: { label: 'Evaluation error', color: 'var(--warning)' },
 }
 
@@ -18,6 +18,19 @@ export const SCENARIOS = [
   { id: 'severe_osa', label: 'Severe OSA (severe_osa)' },
   { id: 'cheyne_stokes_csa', label: 'Cheyne-Stokes CSA (cheyne_stokes_csa)' },
   { id: 'moderate_hypopnea', label: 'Moderate hypopnea (moderate_hypopnea)' },
+]
+
+export const SIMULATION_LIMITS = {
+  cadenceHz: { min: 0.1, max: 10.0 },
+  playbackSpeed: { min: 0.5, max: 60.0 },
+}
+
+export const QUALITY_PRESETS = [
+  { id: 'CLEAN', label: 'Clean (no degradation)' },
+  { id: 'NOISY', label: 'Noisy' },
+  { id: 'TRANSIENT_DROPOUT', label: 'Transient dropout' },
+  { id: 'DEGRADED', label: 'Degraded' },
+  { id: 'PROLONGED_DISCONNECT', label: 'Prolonged disconnect' },
 ]
 
 export const TIME_RANGES = [

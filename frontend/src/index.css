@@ -5,6 +5,29 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Printing a session report: hide the application shell and the controls. */
+@media print {
+  .sidebar,
+  .topbar,
+  .report-no-print,
+  .sidebar-backdrop {
+    display: none !important;
+  }
+
+  .app-shell,
+  .main-column,
+  .page-content {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
+
 /*
 Theme source
 1. Create or choose a theme at https://tweakcn.com/themes

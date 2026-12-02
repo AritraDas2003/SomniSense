@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -51,8 +51,16 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [sessionExpired, setSessionExpired] = useState(false)
+  const requestId = useRef(0)
+  const requestController = useRef(null)
 
   const fetchDashboard = useCallback(async ({ silent = false } = {}) => {
+    const nextRequestId = requestId.current + 1
+    requestId.current = nextRequestId
+    requestController.current?.abort()
+    const controller = new AbortController()
+    requestController.current = controller
+
     if (!silent) {
       setLoading(true)
       setError('')
@@ -60,11 +68,13 @@ export default function DashboardPage() {
       setRefreshing(true)
     }
     try {
-      const next = await getDashboard()
+      const next = await getDashboard({ signal: controller.signal })
+      if (nextRequestId !== requestId.current) return
       setDashboard(next)
       setError('')
       setStaleWarning('')
     } catch (loadError) {
+      if (controller.signal.aborted || nextRequestId !== requestId.current) return
       const msg = loadError?.message || 'Dashboard data could not be loaded.'
       if (silent) {
         setStaleWarning(msg)
@@ -72,33 +82,27 @@ export default function DashboardPage() {
         setError(msg)
       }
     } finally {
-      if (!silent) {
-        setLoading(false)
+      if (nextRequestId === requestId.current) {
+        if (!silent) {
+          setLoading(false)
+        }
+        setRefreshing(false)
+        requestController.current = null
       }
-      setRefreshing(false)
     }
   }, [])
 
   useEffect(() => {
     let active = true
-    getDashboard()
-      .then((next) => {
-        if (!active) return
-        setDashboard(next)
-        setError('')
-        setStaleWarning('')
-      })
-      .catch((loadError) => {
-        if (!active) return
-        setError(loadError?.message || 'Dashboard data could not be loaded.')
-      })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
+    Promise.resolve().then(() => {
+      if (active) fetchDashboard()
+    })
     return () => {
       active = false
+      requestId.current += 1
+      requestController.current?.abort()
     }
-  }, [])
+  }, [fetchDashboard])
 
   useEffect(() => {
     function handleSessionExpired() {
@@ -327,7 +331,7 @@ export default function DashboardPage() {
                         </>
                       ) : (
                         <>
-                          <span className="waiting-prediction-text">Evaluating initial 60s baseline window...</span>
+                          <span className="waiting-prediction-text">No model prediction is available yet.</span>
                           <small>Started {formatTime(item.startedAt)}</small>
                         </>
                       )}
@@ -348,6 +352,7 @@ export default function DashboardPage() {
         <PatientsTable
           patients={dashboard.patients}
           compact
+          totalCount={dashboard.summary.patientCount}
           workspaceLabel={dashboard.dataMode === 'MOCK' ? 'in this demo workspace' : 'from SomniSense API (showing latest 4)'}
         />
       )}
@@ -364,7 +369,7 @@ export default function DashboardPage() {
           <p>
             Model flags are shown as <strong>Needs review</strong> when available. Model output only. This is not a diagnosis and should be interpreted with full monitoring context.
           </p>
-          <Link className="text-link" to="/patients">Review patient data <ArrowRight size={15} /></Link>
+          <Link className="text-link" to="/alerts">Open Event Review <ArrowRight size={15} /></Link>
         </section>
         <section className="panel quick-action-panel">
           <span className="section-kicker">QUICK ACTION</span>

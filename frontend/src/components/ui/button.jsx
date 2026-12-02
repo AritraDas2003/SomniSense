@@ -53,4 +53,6 @@ function Button({
   );
 }
 
+// buttonVariants is the standard shadcn export used by other components; it is a style helper, not a component.
+// eslint-disable-next-line react-refresh/only-export-components
 export { Button, buttonVariants }

@@ -16,6 +16,7 @@ import {
 import { toast } from 'sonner'
 import { Button } from '../../components/ui/button'
 import { cancelSession, endSession, startSession } from '../../services/patientService'
+import { reviewPrediction } from '../../services/reviewService'
 import MonitoringInfoSheet from './components/MonitoringInfoSheet'
 import {
   ClassDistribution,
@@ -68,7 +69,7 @@ function StatusPill({ children, tone = 'neutral', dot = false }) {
   return <span className={`monitor-status-pill tone-${tone}`}>{dot && <i />}{children}</span>
 }
 
-function MonitorHeader({ patient, device, session, elapsed, lastReading, freshness, dataMode, canControl, busyAction, onOpen, onStart, onEnd, onCancel }) {
+function MonitorHeader({ patient, device, session, elapsed, lastReading, freshness, dataMode, canControl, busyAction, refreshing, onRefresh, onOpen, onStart, onEnd, onCancel }) {
   const initials = patient.name.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()
   const active = session.status === 'ACTIVE'
   const sourceNote = dataMode === 'MOCK'
@@ -105,6 +106,9 @@ function MonitorHeader({ patient, device, session, elapsed, lastReading, freshne
       <div className="monitor-context-row">
         <div><Radio size={14} /><span>Device</span><strong>{device.code || 'Not assigned'}</strong><i className="monitor-context-divider" /><span>Last received</span><strong>{timeLabel(lastReading?.receivedAt)}</strong></div>
         <div className="monitor-header-actions">
+          <Button type="button" variant="outline" size="sm" aria-label="Refresh monitoring data" disabled={refreshing} onClick={onRefresh}>
+            <RefreshCw className={refreshing ? 'animate-spin' : ''} /> {refreshing ? 'Refreshing...' : 'Refresh'}
+          </Button>
           <Button type="button" variant="outline" size="sm" onClick={() => onOpen('patient')}><UserRound /> Patient info</Button>
           <Button type="button" variant="outline" size="sm" onClick={() => onOpen('medical')}><HeartPulse /> Medical</Button>
           <Button type="button" variant="outline" size="sm" onClick={() => onOpen('device')}><Radio /> Device</Button>
@@ -182,7 +186,8 @@ function describeWindow(prediction, session) {
   if (prediction) {
     const label = CLASS_CONFIG[prediction.classKey].label
     const score = prediction.score == null ? '' : ` · model score ${(prediction.score * 100).toFixed(1)}%`
-    const review = prediction.status === 'NEEDS_REVIEW' ? ' · needs review' : ''
+    const review = prediction.status !== 'NEEDS_REVIEW' ? ''
+      : prediction.reviewStatus === 'REVIEWED' ? ' · reviewed' : ' · needs review'
     return `${label}${score}${review}`
   }
   return session.status === 'ACTIVE'
@@ -328,7 +333,7 @@ function SessionDialog({ dialog, busy, onClose, onConfirm }) {
 }
 
 function MonitoringView({ data }) {
-  const { overview, patient, device, session, readings, predictions, staleWarning, sessionExpired, refresh } = data
+  const { overview, patient, device, session, readings, predictions, staleWarning, aiError, refreshing, reload, sessionExpired, refresh, applyPrediction } = data
   const [now, setNow] = useState(() => Date.now())
   // null = follow the newest window / reading as data arrives.
   const [pinnedPredictionId, setPinnedPredictionId] = useState(null)
@@ -358,7 +363,8 @@ function MonitoringView({ data }) {
   }, [dialogType])
 
   const { latestReadings, simulation, dataMode } = overview
-  const canControl = dataMode === 'LIVE' && !sessionExpired
+  const canControlSessions = !sessionExpired
+  const canControlSimulator = dataMode === 'LIVE' && !sessionExpired
   const active = session.status === 'ACTIVE'
   const startedAt = session.startedAt ? new Date(session.startedAt).getTime() : null
   const endedAt = session.endedAt ? new Date(session.endedAt).getTime() : null
@@ -404,10 +410,25 @@ function MonitoringView({ data }) {
   ), [predictions, range])
   const selectedPrediction = predictions.find((prediction) => prediction.id === pinnedPredictionId)
     || predictions[predictions.length - 1] || null
-  const needsReview = predictions.filter((prediction) => prediction.status === 'NEEDS_REVIEW').length
+  const needsReview = predictions.filter((prediction) => prediction.status === 'NEEDS_REVIEW' && prediction.reviewStatus !== 'REVIEWED').length
 
   const openSheet = useCallback((type) => setSheetType(type), [])
   const closeSheet = useCallback(() => setSheetType(null), [])
+
+  const [reviewing, setReviewing] = useState(false)
+
+  async function markReviewed(prediction, note) {
+    setReviewing(true)
+    try {
+      const saved = await reviewPrediction(session.id, prediction.id, note)
+      applyPrediction(saved)
+      toast.success('Window marked as reviewed')
+    } catch (error) {
+      toast.error(error?.message || 'The review could not be saved.')
+    } finally {
+      setReviewing(false)
+    }
+  }
 
   async function runAction(label, action, successMessage) {
     setBusyAction(label)
@@ -487,8 +508,10 @@ function MonitoringView({ data }) {
         lastReading={lastReading}
         freshness={freshness}
         dataMode={dataMode}
-        canControl={canControl}
+        canControl={canControlSessions}
         busyAction={busyAction}
+        refreshing={refreshing}
+        onRefresh={reload}
         onOpen={openSheet}
         onStart={startMonitoring}
         onEnd={() => setDialogType('end')}
@@ -499,11 +522,23 @@ function MonitoringView({ data }) {
       {staleWarning && (
         <div className="monitor-alert" role="status"><Clock3 size={15} /><span><strong>Live update delayed — showing the last data received.</strong> {staleWarning}</span></div>
       )}
+      {aiError && (
+        <div className="monitor-alert" role="status">
+          <Activity size={15} />
+          <span>
+            <strong>AI analysis update unavailable.</strong>{' '}
+            {predictions.length
+              ? 'Showing the last model windows received. '
+              : 'No model output is available; sensor readings remain visible. '}
+            {aiError}
+          </span>
+        </div>
+      )}
       {active && (device.connectivity === 'STALE' || device.connectivity === 'DISCONNECTED') && (
         <div className="monitor-alert" role="status"><Radio size={15} /><span><strong>Device connectivity: {device.connectivity}.</strong> Last activity {dateTimeLabel(device.lastSeenAt)}. This reflects data arrival only, not clinical status.</span></div>
       )}
 
-      {canControl && active && session.sourceType === 'SIMULATED' && (
+      {canControlSimulator && active && session.sourceType === 'SIMULATED' && (
         <SimulatorControls key={session.id} sessionId={session.id} simulation={simulation} busyAction={busyAction} onRun={runAction} />
       )}
 
@@ -576,7 +611,7 @@ function MonitoringView({ data }) {
         {activeTab === 'ai' && (
           <>
             <div className="monitor-view-intro">
-              <div><span className="monitor-eyebrow">MODEL OUTPUT — REVIEW</span><h2>Prediction analysis</h2><p>Explore individual overlapping windows and their corresponding oxygen and pulse readings.</p></div>
+              <div><span className="monitor-eyebrow">MODEL OUTPUT · READ ONLY</span><h2>Prediction analysis</h2><p>Explore individual overlapping windows and their corresponding oxygen and pulse readings.</p></div>
               <StatusPill tone="info">{selectedPrediction?.modelVersion || 'No model output yet'}</StatusPill>
             </div>
             <ClassificationTimeline predictions={rangedPredictions} selectedPredictionId={selectedPrediction?.id} onSelect={selectPrediction} range={range} />
@@ -594,6 +629,9 @@ function MonitoringView({ data }) {
               prediction={selectedPrediction}
               predictions={predictions}
               onSelect={selectPrediction}
+              canReview={canControlSimulator}
+              reviewing={reviewing}
+              onReview={markReviewed}
             />
           </>
         )}

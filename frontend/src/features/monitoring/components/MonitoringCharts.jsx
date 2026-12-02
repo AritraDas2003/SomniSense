@@ -93,6 +93,7 @@ function VitalChart({ type, data, range, selectedTimestamp, selectedPrediction, 
                 fillOpacity={0.14}
                 stroke="var(--primary)"
                 strokeOpacity={0.65}
+                label={selectedPrediction.status === 'NEEDS_REVIEW' ? 'Possible event — review' : undefined}
               />
             )}
             {selectedTimestamp != null && (

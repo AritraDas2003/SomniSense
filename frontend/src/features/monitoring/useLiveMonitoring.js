@@ -51,8 +51,10 @@ export function useLiveMonitoring(patientId) {
   const [readings, setReadings] = useState([])
   const [predictions, setPredictions] = useState([])
   const [loading, setLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState('')
   const [staleWarning, setStaleWarning] = useState('')
+  const [aiError, setAiError] = useState('')
   const [sessionExpired, setSessionExpired] = useState(false)
 
   const lastMeasuredRef = useRef(null)
@@ -73,6 +75,9 @@ export function useLiveMonitoring(patientId) {
     setPredictions((current) => mergeById(current, rows.map(toPrediction), 'start'))
   }, [])
 
+  /** Puts one prediction returned by the server (for example after a review) into the list. */
+  const applyPrediction = useCallback((raw) => addPredictions([raw]), [addPredictions])
+
   /** Reads the patient, session and device again. A different session resets the charts. */
   const refresh = useCallback(async () => {
     requestRef.current += 1
@@ -84,9 +89,22 @@ export function useLiveMonitoring(patientId) {
 
     if (sessionId !== sessionIdRef.current) {
       const live = next.dataMode === 'LIVE' && sessionId
-      const [history, predictionHistory] = live
-        ? await Promise.all([loadReadingHistory(sessionId), loadPredictionHistory(sessionId)])
-        : [next.readings || [], next.predictions || []]
+      let history = next.readings || []
+      let predictionHistory = next.predictions || []
+      let predictionLoadError = ''
+      if (live) {
+        const [historyResult, predictionResult] = await Promise.allSettled([
+          loadReadingHistory(sessionId),
+          loadPredictionHistory(sessionId),
+        ])
+        if (historyResult.status === 'rejected') throw historyResult.reason
+        history = historyResult.value
+        if (predictionResult.status === 'fulfilled') {
+          predictionHistory = predictionResult.value
+        } else {
+          predictionLoadError = predictionResult.reason?.message || 'AI prediction history could not be loaded.'
+        }
+      }
       if (request !== requestRef.current) return
       sessionIdRef.current = sessionId
       lastMeasuredRef.current = null
@@ -94,9 +112,11 @@ export function useLiveMonitoring(patientId) {
       setPredictions([])
       addReadings(history, sourceType)
       addPredictions(predictionHistory)
+      setAiError([next.predictionError, predictionLoadError].filter(Boolean).join(' '))
     } else {
       addReadings(next.readings || [], sourceType)
       addPredictions(next.predictions || [])
+      setAiError(next.predictionError || '')
     }
 
     setOverview(next)
@@ -114,15 +134,19 @@ export function useLiveMonitoring(patientId) {
 
   const reload = useCallback(async () => {
     setLoading(true)
+    setRefreshing(true)
     setError('')
     try {
       await refresh()
     } catch (loadError) {
-      setError(loadError?.message || 'Patient details could not be loaded.')
+      const message = loadError?.message || 'Patient details could not be loaded.'
+      if (overview) setStaleWarning(message)
+      else setError(message)
     } finally {
       setLoading(false)
+      setRefreshing(false)
     }
-  }, [refresh])
+  }, [refresh, overview])
 
   useEffect(() => {
     let active = true
@@ -169,21 +193,47 @@ export function useLiveMonitoring(patientId) {
           const from = lastMeasuredRef.current == null
             ? undefined
             : new Date(lastMeasuredRef.current - READING_OVERLAP_MS).toISOString()
-          const [latestReadings, readingPage, predictionPage, simulation] = await Promise.all([
+          const [latestResult, readingResult, predictionResult, simulationResult] = await Promise.allSettled([
             getLatestReadings(sessionId),
             getSessionReadings(sessionId, { from, page: 0, size: READING_PAGE_SIZE }),
             getSessionPredictions(sessionId, { page: 0, size: 20 }),
             sourceType === 'SIMULATED' ? getSimulation(sessionId) : Promise.resolve(null),
           ])
           if (stopped) return
-          addReadings(readingPage?.content || [], sourceType)
-          addPredictions(predictionPage?.content || [])
-          setOverview((current) => (current?.session?.id === sessionId
-            ? { ...current, latestReadings, simulation, generatedAt: new Date().toISOString() }
-            : current))
-          setStaleWarning('')
+          const updateErrors = []
+          if (readingResult.status === 'fulfilled') {
+            addReadings(readingResult.value?.content || [], sourceType)
+          } else {
+            updateErrors.push(readingResult.reason?.message || 'New sensor readings could not be fetched.')
+          }
+          if (predictionResult.status === 'fulfilled') {
+            addPredictions(predictionResult.value?.content || [])
+            setAiError('')
+          } else {
+            setAiError(predictionResult.reason?.message || 'AI predictions could not be refreshed.')
+          }
+          if (latestResult.status === 'rejected') {
+            updateErrors.push(latestResult.reason?.message || 'Latest sensor readings could not be fetched.')
+          }
+          if (simulationResult.status === 'rejected') {
+            updateErrors.push(simulationResult.reason?.message || 'Simulator status could not be fetched.')
+          }
+          setOverview((current) => {
+            if (current?.session?.id !== sessionId) return current
+            return {
+              ...current,
+              latestReadings: latestResult.status === 'fulfilled' ? latestResult.value : current.latestReadings,
+              simulation: simulationResult.status === 'fulfilled' ? simulationResult.value : current.simulation,
+              generatedAt: latestResult.status === 'fulfilled' ? new Date().toISOString() : current.generatedAt,
+            }
+          })
+          setStaleWarning(updateErrors.join(' '))
           // The session was ended somewhere else: reload everything once.
-          if (latestReadings?.sessionStatus && latestReadings.sessionStatus !== 'ACTIVE') await refresh()
+          if (
+            latestResult.status === 'fulfilled'
+            && latestResult.value?.sessionStatus
+            && latestResult.value.sessionStatus !== 'ACTIVE'
+          ) await refresh()
         }
       } catch (pollError) {
         if (!stopped) setStaleWarning(pollError?.message || 'The latest data could not be fetched.')
@@ -222,10 +272,13 @@ export function useLiveMonitoring(patientId) {
     readings,
     predictions,
     loading,
+    refreshing,
     error,
     staleWarning,
+    aiError,
     sessionExpired,
     refresh,
     reload,
+    applyPrediction,
   }
 }

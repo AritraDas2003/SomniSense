@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Activity, BedDouble, ChevronDown, CircleUserRound, LayoutDashboard, LogOut, Menu, Moon, Sun, X } from 'lucide-react'
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Activity, BedDouble, ChevronDown, CircleUserRound, ClipboardCheck, Clock3, KeyRound, LayoutDashboard, LogOut, Menu, Moon, Sun, UserPlus, X } from 'lucide-react'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 import { useAuth } from '../../hooks/useAuth'
 import { useMockApi } from '../../services/api/apiConfig'
 
 const navigation = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { to: '/patients', label: 'Patients', icon: BedDouble },
+  { to: '/patients/new', label: 'Add Patient', icon: UserPlus },
   { to: '/devices', label: 'Devices', icon: Activity },
+  { to: '/sessions', label: 'Monitoring Sessions', icon: Clock3 },
+  { to: '/alerts', label: 'Event Review', icon: ClipboardCheck },
 ]
 
 const routeTitles = {
@@ -15,6 +19,11 @@ const routeTitles = {
   '/patients': 'Patients',
   '/patients/new': 'Add patient',
   '/devices': 'Devices',
+  '/devices/new': 'Register device',
+  '/sessions': 'Monitoring Sessions',
+  '/alerts': 'Event Review',
+  '/account': 'Account',
+  '/staff': 'Manage Staff',
 }
 
 function getInitials(user) {
@@ -34,13 +43,22 @@ export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [theme, setTheme] = useState(() => localStorage.getItem('somnisense-theme') || 'system')
+  const isAdmin = user?.role === 'ADMIN'
   const title = location.pathname.startsWith('/patients/') && location.pathname !== '/patients/new'
-    ? 'Patient overview'
-    : routeTitles[location.pathname] || 'SomniSense'
+    ? location.pathname.endsWith('/monitoring') ? 'Patient monitoring' : 'Patient overview'
+    : location.pathname.startsWith('/devices/') && location.pathname !== '/devices/new'
+      ? 'Device overview'
+      : location.pathname.startsWith('/sessions/')
+        ? location.pathname.endsWith('/report') ? 'Session report' : 'Session details'
+        : routeTitles[location.pathname] || 'SomniSense'
 
   async function logout() {
-    await signOut()
-    navigate('/login', { replace: true })
+    try {
+      await signOut()
+      navigate('/login', { replace: true })
+    } catch {
+      toast.error('Could not confirm sign out with the server. Please try again.')
+    }
   }
 
   const displayName = user?.name || user?.username || 'Staff user'
@@ -59,6 +77,20 @@ export default function AppLayout() {
     return () => media.removeEventListener('change', applyTheme)
   }, [theme])
 
+  useEffect(() => {
+    if (!sidebarOpen && !profileOpen) return undefined
+
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
+        setSidebarOpen(false)
+        setProfileOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleEscape)
+    return () => window.removeEventListener('keydown', handleEscape)
+  }, [sidebarOpen, profileOpen])
+
   function toggleTheme() {
     const isDark = document.documentElement.classList.contains('dark')
     setTheme(isDark ? 'light' : 'dark')
@@ -66,33 +98,68 @@ export default function AppLayout() {
 
   return (
     <div className="app-shell">
-      {sidebarOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} />}
-      <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="sidebar-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+      <aside id="app-sidebar" className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`} aria-label="Primary navigation">
         <div className="brand-lockup">
           <div className="brand-mark"><Activity size={20} strokeWidth={2.5} /></div>
           <span>somni<span className="brand-accent">sense</span></span>
-          <button className="icon-button sidebar-close" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}><X size={18} /></button>
+          <button
+            type="button"
+            className="icon-button sidebar-close"
+            aria-label="Close navigation"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <X size={18} />
+          </button>
         </div>
         <div className="workspace-label">WORKSPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
-          {navigation.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}
+          {navigation.map(({ to, label, icon: Icon }) => {
+            const isActive = to === '/patients'
+              ? location.pathname === '/patients'
+                || (location.pathname.startsWith('/patients/') && location.pathname !== '/patients/new')
+              : to === '/devices'
+                ? location.pathname === '/devices' || location.pathname.startsWith('/devices/')
+                : location.pathname === to
+
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={`nav-link ${isActive ? 'nav-link-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <Icon size={18} strokeWidth={1.8} />
+                <span>{label}</span>
+              </Link>
+            )
+          })}
+          {isAdmin && (
+            <Link
+              to="/staff"
+              className={`nav-link ${location.pathname === '/staff' ? 'nav-link-active' : ''}`}
+              aria-current={location.pathname === '/staff' ? 'page' : undefined}
               onClick={() => setSidebarOpen(false)}
             >
-              <Icon size={18} strokeWidth={1.8} />
-              <span>{label}</span>
-            </NavLink>
-          ))}
+              <CircleUserRound size={18} strokeWidth={1.8} />
+              <span>Manage Staff</span>
+            </Link>
+          )}
         </nav>
         <div className="sidebar-bottom">
           <div className="environment-card">
             <span className="environment-dot" />
             <div><strong>{mockMode ? 'Demo workspace' : 'Workspace'}</strong><small>{mockMode ? 'Mock API connected' : 'Spring Boot API'}</small></div>
           </div>
-          <button className="nav-link logout-link" onClick={logout}>
+          <button type="button" className="nav-link logout-link" onClick={logout}>
             <LogOut size={18} strokeWidth={1.8} /><span>Sign out</span>
           </button>
         </div>
@@ -100,7 +167,16 @@ export default function AppLayout() {
 
       <div className="main-column">
         <header className="topbar">
-          <button className="icon-button mobile-menu" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={20} /></button>
+          <button
+            type="button"
+            className="icon-button mobile-menu"
+            aria-label="Open navigation"
+            aria-expanded={sidebarOpen}
+            aria-controls="app-sidebar"
+            onClick={() => setSidebarOpen(true)}
+          >
+            <Menu size={20} />
+          </button>
           <div className="topbar-context">
             <span className="topbar-overline">SOMNISENSE <span>/</span> MONITORING CONSOLE</span>
             <strong>{title}</strong>
@@ -112,8 +188,11 @@ export default function AppLayout() {
             </button>
             <div className="profile-wrap">
               <button
+                type="button"
                 className="profile-button"
                 aria-expanded={profileOpen}
+                aria-haspopup="menu"
+                aria-controls={profileOpen ? 'profile-menu' : undefined}
                 onClick={() => setProfileOpen((open) => !open)}
               >
                 <span className="avatar">{getInitials(user)}</span>
@@ -121,12 +200,13 @@ export default function AppLayout() {
                 <ChevronDown size={15} />
               </button>
               {profileOpen && (
-                <div className="profile-menu">
-                  <div className="profile-menu-user">
+                <div id="profile-menu" className="profile-menu" role="menu" aria-label="Account options">
+                  <div className="profile-menu-user" role="none">
                     <CircleUserRound size={17} />
                     <span>{user?.isMock ? 'Signed in with mock auth' : (user?.email || 'Signed in as staff')}</span>
                   </div>
-                  <button onClick={logout}><LogOut size={16} /> Sign out</button>
+                  <Link to="/account" role="menuitem" className="profile-menu-link" onClick={() => setProfileOpen(false)}><KeyRound size={16} /> Account &amp; password</Link>
+                  <button type="button" role="menuitem" onClick={logout}><LogOut size={16} /> Sign out</button>
                 </div>
               )}
             </div>

@@ -1146,7 +1146,7 @@
   border-radius: inherit;
 }
 
-.monitor-review-badge {
+.monitor-prediction-status-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1158,14 +1158,21 @@
   white-space: nowrap;
 }
 
-.monitor-review-badge.needs-review {
+.monitor-prediction-status-badge.needs-review,
+.monitor-prediction-status-badge.is-data-quality {
   color: var(--warning);
   background: color-mix(in oklch, var(--warning) 10%, var(--card));
 }
 
-.monitor-review-badge.is-reviewed {
+.monitor-prediction-status-badge.is-completed {
   color: var(--success);
   background: color-mix(in oklch, var(--success) 10%, var(--card));
+}
+
+.monitor-prediction-status-badge.is-error,
+.monitor-prediction-status-badge.is-unknown {
+  color: var(--danger);
+  background: color-mix(in oklch, var(--danger) 10%, var(--card));
 }
 
 .monitor-review-action {
@@ -1265,7 +1272,7 @@
   font-size: 8px;
 }
 
-.monitor-history-review {
+.monitor-history-status {
   display: grid;
   flex: 0 0 21px;
   width: 21px;
@@ -1276,9 +1283,20 @@
   border-radius: 50%;
 }
 
-.monitor-history-review.is-reviewed {
+.monitor-history-status.is-completed {
   color: var(--success);
   background: color-mix(in oklch, var(--success) 9%, var(--card));
+}
+
+.monitor-history-status.is-data-quality {
+  color: var(--warning);
+  background: color-mix(in oklch, var(--warning) 9%, var(--card));
+}
+
+.monitor-history-status.is-error,
+.monitor-history-status.is-unknown {
+  color: var(--danger);
+  background: color-mix(in oklch, var(--danger) 9%, var(--card));
 }
 
 .monitor-history-footer {
@@ -1942,14 +1960,56 @@
   font-size: 12px;
 }
 
+.monitor-simulator-row select {
+  min-width: 150px;
+  max-width: 100%;
+}
+
+.monitor-simulator-row label:first-child select {
+  min-width: 240px;
+}
+
 .monitor-simulator-row input {
   width: 90px;
 }
 
 .monitor-simulator-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
+}
+
+.monitor-simulator-state {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 16px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.monitor-simulator-state > div {
+  display: grid;
+  gap: 3px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+
+.monitor-simulator-state strong {
+  color: var(--foreground);
+  font-size: 11px;
+  font-weight: 590;
+}
+
+.monitor-simulator-feedback {
+  margin: 10px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.monitor-simulator-feedback[role="alert"] {
+  color: var(--danger);
 }
 
 .monitor-connection-light.tone-warning {
