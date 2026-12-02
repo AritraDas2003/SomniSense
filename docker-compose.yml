@@ -1,0 +1,157 @@
+name: somnisense
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-somnisense_db}
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-somnisense-local-db-password}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - somnisense
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai-service/Dockerfile
+    restart: unless-stopped
+    environment:
+      AI_SERVICE_HOST: 0.0.0.0
+      AI_SERVICE_PORT: 8090
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:-local-dev-ai-key-change-before-sharing-2026}
+      MODEL_C_ARTIFACT_DIR: /app/artifacts/model_c
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./ai-service/app:/app/app:ro
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8090/internal/ai/ready', timeout=2).read()"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - somnisense
+
+  simulator-worker:
+    build:
+      context: .
+      dockerfile: simulator-worker/Dockerfile
+    restart: unless-stopped
+    environment:
+      SIM_WORKER_HOST: 0.0.0.0
+      SIM_WORKER_PORT: 8095
+      SIM_WORKER_INTERNAL_KEY: ${SIM_WORKER_INTERNAL_KEY:-local-dev-simulator-key-change-before-sharing}
+      INGESTION_API_KEY: ${INGESTION_API_KEY:-local-dev-ingestion-key-change-before-sharing}
+      BACKEND_BASE_URL: http://backend:8080
+    ports:
+      - "127.0.0.1:8095:8095"
+    volumes:
+      - ./simulator-worker/app:/app/app:ro
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8095/internal/sim/ready', timeout=2).read()"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - somnisense
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_URL: ${DB_URL:-jdbc:postgresql://db:5432/somnisense_db}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-somnisense-local-db-password}
+      SOMNISENSE_ADMIN_USERNAME: ${SOMNISENSE_ADMIN_USERNAME:-admin}
+      SOMNISENSE_ADMIN_EMAIL: ${SOMNISENSE_ADMIN_EMAIL:-admin@example.local}
+      SOMNISENSE_ADMIN_PASSWORD: ${SOMNISENSE_ADMIN_PASSWORD:-SomniSenseLocalAdmin123!}
+      SESSION_TIMEOUT: ${SESSION_TIMEOUT:-60m}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      INGESTION_API_KEY: ${INGESTION_API_KEY:-local-dev-ingestion-key-change-before-sharing}
+      AI_SERVICE_BASE_URL: http://ai-service:8090
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:-local-dev-ai-key-change-before-sharing-2026}
+      SIM_WORKER_BASE_URL: http://simulator-worker:8095
+      SIM_WORKER_INTERNAL_KEY: ${SIM_WORKER_INTERNAL_KEY:-local-dev-simulator-key-change-before-sharing}
+      SIM_INGESTION_BASE_URL: http://backend:8080
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+      simulator-worker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/actuator/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+    develop:
+      watch:
+        - action: rebuild
+          path: ./backend/src
+        - action: rebuild
+          path: ./backend/pom.xml
+    networks:
+      - somnisense
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8081/api/v1}
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8081/api/v1}
+      VITE_USE_MOCK_API: ${VITE_USE_MOCK_API:-false}
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend/src:/app/src:ro
+      - ./frontend/public:/app/public:ro
+      - ./frontend/index.html:/app/index.html:ro
+      - ./frontend/vite.config.js:/app/vite.config.js:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - somnisense
+
+volumes:
+  postgres_data:
+
+networks:
+  somnisense:
+    name: somnisense-network
+    driver: bridge
