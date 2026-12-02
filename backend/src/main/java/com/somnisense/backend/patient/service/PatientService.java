@@ -159,7 +159,7 @@ public class PatientService {
             MonitoringSession s = sessions.get(p.getId());
             SensorReading latest = s == null ? null : latestBySession.get(s.getId());
             Prediction latestPred = s == null ? null : latestPredictionsBySession.get(s.getId());
-            String reviewStatus = latestPred == null ? "NONE" : latestPred.getPredictionStatus().name();
+            String reviewStatus = latestPred == null ? "NONE" : latestPred.getSummaryStatus();
             return new PatientSummaryResponse(p,
                     a == null ? null : deviceInfo(a, devices.get(a.getDeviceId()), now),
                     sessionInfo(s),

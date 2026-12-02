@@ -15,9 +15,11 @@ import com.somnisense.backend.prediction.repository.PredictionRepository;
 import com.somnisense.backend.session.entity.MonitoringSession;
 import com.somnisense.backend.session.entity.SessionStatus;
 import com.somnisense.backend.session.repository.MonitoringSessionRepository;
+import com.somnisense.backend.user.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -28,6 +30,10 @@ import org.springframework.transaction.support.TransactionTemplate;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -55,12 +61,15 @@ public class PredictionService {
     private final PredictionRepository predictionRepository;
     private final MonitoringSessionRepository sessionRepository;
     private final TransactionTemplate transactionTemplate;
+    private final UserRepository userRepository;
 
     public PredictionService(PredictionRepository predictionRepository,
                              MonitoringSessionRepository sessionRepository,
-                             PlatformTransactionManager transactionManager) {
+                             PlatformTransactionManager transactionManager,
+                             UserRepository userRepository) {
         this.predictionRepository = predictionRepository;
         this.sessionRepository = sessionRepository;
+        this.userRepository = userRepository;
         this.transactionTemplate = new TransactionTemplate(transactionManager);
     }
 
@@ -165,7 +174,9 @@ public class PredictionService {
             throw new InvalidRequestException("from must be before to");
         }
         PageRequest pageable = PageRequest.of(page, size, NEWEST_FIRST);
-        return PageResponse.from(predictionRepository.findWindow(sessionId, start, end, pageable), PredictionResponse::new);
+        Page<Prediction> found = predictionRepository.findWindow(sessionId, start, end, pageable);
+        Map<UUID, String> names = reviewerNames(found.getContent());
+        return PageResponse.from(found, p -> new PredictionResponse(p, names));
     }
 
     /**
@@ -176,7 +187,7 @@ public class PredictionService {
         MonitoringSession session = findSession(sessionId);
         PredictionResponse latest = predictionRepository
                 .findFirstBySessionIdOrderByWindowEndDescProcessedAtDescIdDesc(sessionId)
-                .map(PredictionResponse::new)
+                .map(p -> new PredictionResponse(p, reviewerNames(List.of(p))))
                 .orElse(null);
         return new LatestPredictionResponse(session.getId(), session.getStatus().name(), latest != null, latest);
     }
@@ -209,6 +220,16 @@ public class PredictionService {
             throw new InvalidRequestException("errorMessage is required when predictionStatus is ERROR");
         }
         return null;
+    }
+
+    /** Usernames of the reviewers of the given predictions, found with one query. */
+    private Map<UUID, String> reviewerNames(List<Prediction> predictions) {
+        List<UUID> ids = predictions.stream().map(Prediction::getReviewedBy).filter(Objects::nonNull).distinct().toList();
+        Map<UUID, String> names = new HashMap<>();
+        if (!ids.isEmpty()) {
+            userRepository.findAllById(ids).forEach(user -> names.put(user.getId(), user.getUsername()));
+        }
+        return names;
     }
 
     private MonitoringSession findSession(UUID sessionId) {

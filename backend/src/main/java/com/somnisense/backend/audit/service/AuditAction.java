@@ -45,6 +45,10 @@ public final class AuditAction {
     public static final String SESSION_CANCELLED = "SESSION_CANCELLED";
 
     // Simulator runs (Stage 4) - entity_type SIMULATION_RUN
+    // Prediction review and session reports (Stage 5)
+    public static final String PREDICTION_REVIEWED = "PREDICTION_REVIEWED";
+    public static final String SESSION_REPORT_GENERATED = "SESSION_REPORT_GENERATED";
+
     public static final String SIMULATION_STARTED = "SIMULATION_STARTED";
     public static final String SIMULATION_PAUSED = "SIMULATION_PAUSED";
     public static final String SIMULATION_RESUMED = "SIMULATION_RESUMED";

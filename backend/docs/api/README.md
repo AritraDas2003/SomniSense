@@ -1,6 +1,6 @@
 # SomniSense Backend API — Index for the Frontend Team
 
-**Contract state:** Backend Stages 1–9, Stage 2 Prediction Persistence & Retrieval APIs, and Stage 3 Internal Model C Sidecar Integration **implemented and verified (181/181 automated Maven tests + 7/7 Python AI sidecar tests passing, updated 2026-11-26)**; core Stages 1–9 were also **verified end to end** with the Postman collection (32 requests, 69 checks, 2026-11-21). Automated window scheduling (Stage 4) and React prediction UI wiring remain deferred.
+**Contract state:** Backend Stages 1–9, Stage 2 Prediction Persistence & Retrieval APIs, and Stage 3 Internal Model C Sidecar Integration **implemented and verified (181/181 automated Maven tests + 7/7 Python AI sidecar tests passing, updated 2026-11-26)**; core Stages 1–9 were also **verified end to end** with the Postman collection (32 requests, 69 checks, 2026-11-21). Automated window scheduling (Stage 4) remains deferred; the React prediction view uses the read-only retrieval APIs, while alerts/event review remains deferred.
 
 The React app talks **only** to this Spring Boot API. It never calls PostgreSQL or the Python AI/simulator
 service directly.
@@ -19,7 +19,8 @@ service directly.
 | Reading history and latest values | [READINGS.md](READINGS.md) | ✅ Implemented and tested | Yes |
 | Reading ingestion (machine only) | [INGESTION.md](INGESTION.md) | ✅ Implemented and tested | — not for the browser |
 | Predictions / AI results | [PREDICTIONS.md](PREDICTIONS.md) | ✅ Persistence, retrieval APIs & internal Model C sidecar integration tested (181/181 Java, 7/7 Python); Stage 4 scheduler pending | History/latest contracts ready; live scheduler pending Stage 4 |
-| Alerts / event review | — | ⏳ Planned (needs a storage decision; no table in the schema) | Keep mocks |
+| Event review (mark a flagged window as reviewed, review queue) | [PREDICTIONS.md](PREDICTIONS.md#staff-review-migration-v7) | ✅ Implemented and tested (migration V7) | Yes: reviewing is persisted, no browser-only state |
+| Session report (complete record of one session) | [REPORTS.md](REPORTS.md) | ✅ Implemented and tested | Yes |
 | Simulator controls | — | ⏳ Planned (needs the Python contract) | Keep mocks |
 | Live push updates (SSE/WebSocket) | — | ⏳ Planned. For now, poll `/sessions/{id}/readings/latest` | Poll |
 

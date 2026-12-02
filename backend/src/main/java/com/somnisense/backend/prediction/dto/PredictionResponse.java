@@ -5,9 +5,11 @@ import com.somnisense.backend.prediction.entity.InputQualityStatus;
 import com.somnisense.backend.prediction.entity.PredictedClass;
 import com.somnisense.backend.prediction.entity.Prediction;
 import com.somnisense.backend.prediction.entity.PredictionStatus;
+import com.somnisense.backend.prediction.entity.ReviewStatus;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -16,7 +18,8 @@ import java.util.UUID;
 @JsonPropertyOrder({
         "id", "sessionId", "modelVersion", "windowStart", "windowEnd",
         "predictedClass", "confidenceScore", "predictionStatus", "inputQualityStatus",
-        "processedAt", "processingTimeMs", "errorMessage"
+        "processedAt", "processingTimeMs", "errorMessage",
+        "reviewStatus", "reviewedBy", "reviewedAt", "reviewNote"
 })
 public class PredictionResponse {
 
@@ -32,8 +35,17 @@ public class PredictionResponse {
     private final Instant processedAt;
     private final Integer processingTimeMs;
     private final String errorMessage;
+    private final ReviewStatus reviewStatus;
+    private final ReviewerInfo reviewedBy;
+    private final Instant reviewedAt;
+    private final String reviewNote;
 
     public PredictionResponse(Prediction p) {
+        this(p, Map.of());
+    }
+
+    /** usernames maps reviewer user IDs to usernames (empty when no reviewer names are known). */
+    public PredictionResponse(Prediction p, Map<UUID, String> usernames) {
         this.id = p.getId();
         this.sessionId = p.getSessionId();
         this.modelVersion = p.getModelVersion();
@@ -46,6 +58,11 @@ public class PredictionResponse {
         this.processedAt = p.getProcessedAt();
         this.processingTimeMs = p.getProcessingTimeMs();
         this.errorMessage = p.getErrorMessage();
+        this.reviewStatus = p.getReviewStatus();
+        this.reviewedBy = p.getReviewedBy() == null ? null
+                : new ReviewerInfo(p.getReviewedBy(), usernames.get(p.getReviewedBy()));
+        this.reviewedAt = p.getReviewedAt();
+        this.reviewNote = p.getReviewNote();
     }
 
     public UUID getId() {
@@ -94,5 +111,21 @@ public class PredictionResponse {
 
     public String getErrorMessage() {
         return errorMessage;
+    }
+
+    public ReviewStatus getReviewStatus() {
+        return reviewStatus;
+    }
+
+    public ReviewerInfo getReviewedBy() {
+        return reviewedBy;
+    }
+
+    public Instant getReviewedAt() {
+        return reviewedAt;
+    }
+
+    public String getReviewNote() {
+        return reviewNote;
     }
 }

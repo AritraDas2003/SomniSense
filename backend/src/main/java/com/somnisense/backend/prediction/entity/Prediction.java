@@ -61,6 +61,17 @@ public class Prediction extends AssignedIdEntity {
     @Column(name = "error_message", updatable = false)
     private String errorMessage;
 
+    // Staff review (V7). Read-only here: the review endpoint fills these once with a dedicated statement,
+    // so the model output above stays append-only.
+    @Column(name = "reviewed_by", insertable = false, updatable = false)
+    private UUID reviewedBy;
+
+    @Column(name = "reviewed_at", insertable = false, updatable = false)
+    private Instant reviewedAt;
+
+    @Column(name = "review_note", length = 1000, insertable = false, updatable = false)
+    private String reviewNote;
+
     protected Prediction() {
     }
 
@@ -124,5 +135,30 @@ public class Prediction extends AssignedIdEntity {
 
     public String getErrorMessage() {
         return errorMessage;
+    }
+
+    public UUID getReviewedBy() {
+        return reviewedBy;
+    }
+
+    public Instant getReviewedAt() {
+        return reviewedAt;
+    }
+
+    public String getReviewNote() {
+        return reviewNote;
+    }
+
+    /** NOT_REQUIRED unless the model flagged the window; then PENDING until a staff member reviews it. */
+    public ReviewStatus getReviewStatus() {
+        if (predictionStatus != PredictionStatus.NEEDS_REVIEW) {
+            return ReviewStatus.NOT_REQUIRED;
+        }
+        return reviewedAt == null ? ReviewStatus.PENDING : ReviewStatus.REVIEWED;
+    }
+
+    /** The model status, or REVIEWED once staff reviewed a flagged window (used for list badges). */
+    public String getSummaryStatus() {
+        return getReviewStatus() == ReviewStatus.REVIEWED ? "REVIEWED" : predictionStatus.name();
     }
 }

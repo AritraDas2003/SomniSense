@@ -14,6 +14,8 @@
 |---|---|---|---|
 | GET | `/api/v1/sessions/{sessionId}/predictions?from=&to=&page=0&size=20` | `200` Page of `PredictionResponse`, **newest first** | `400` (`from` not before `to`, invalid `page`/`size`, malformed UUID/timestamp), `401`, `403`, `404` (unknown session) |
 | GET | `/api/v1/sessions/{sessionId}/predictions/latest` | `200` `LatestPredictionResponse` | `400` (malformed UUID), `401`, `403`, `404` (unknown session) |
+| POST | `/api/v1/sessions/{sessionId}/predictions/{predictionId}/review` | `200` `PredictionResponse` with the review | `400` (note over 1000 characters), `401`, `403`, `404` (unknown session, or the prediction is not in that session), `409 PREDICTION_NOT_REVIEWABLE` |
+| GET | `/api/v1/prediction-reviews?status=PENDING&patientId=&from=&to=&page=0&size=20` | `200` Page of `ReviewQueueItemResponse`, newest window first | `400` (bad `status`, `from` not before `to`, invalid `page`/`size`), `401` |
 
 ### History parameters
 
@@ -62,6 +64,23 @@
 | `processedAt` | ISO-8601 UTC | No | Server/inference completion timestamp |
 | `processingTimeMs` | integer | Yes | Non-negative inference latency in milliseconds |
 | `errorMessage` | string | Yes | Safe rejection or error description (no stack traces) |
+| `reviewStatus` | enum string | No | Staff review state, separate from the model output: `NOT_REQUIRED` (not flagged), `PENDING` (flagged `NEEDS_REVIEW`, nobody has reviewed it), `REVIEWED` |
+| `reviewedBy` | object | Yes | `{ "id": "…", "username": "…" }` of the first reviewer; `null` until reviewed |
+| `reviewedAt` | ISO-8601 UTC | Yes | When it was reviewed (set by the server) |
+| `reviewNote` | string | Yes | Optional note from the reviewer, at most 1000 characters |
+
+### Staff review (migration V7)
+
+- Only windows with `predictionStatus: "NEEDS_REVIEW"` can be reviewed; any other window returns `409 PREDICTION_NOT_REVIEWABLE`.
+- The request body is optional: `{ "note": "…" }`. A blank note is stored as no note. The reviewer and the time always come from the server.
+- **The model output never changes.** A review only fills `reviewedBy`, `reviewedAt` and `reviewNote`; class, score, status and quality are untouched.
+- **Repeating a review is safe:** an already reviewed window is returned unchanged and the first reviewer is kept. Only a new review writes a `PREDICTION_REVIEWED` audit row (the audit details never contain the note).
+- Reviewing works for windows of ACTIVE, ENDED and CANCELLED sessions.
+- A reviewed window no longer counts in the dashboard's `itemsNeedingReview`, and the patient list `reviewStatus` shows `REVIEWED` when the latest flagged window was reviewed.
+
+### Review queue (`GET /api/v1/prediction-reviews`)
+
+Flagged (`NEEDS_REVIEW`) windows across all sessions. `status` is `PENDING` (default), `REVIEWED` or `ALL`; `patientId`, `from` and `to` (on `windowEnd`, from inclusive, to exclusive) are optional. Each item holds `predictionId`, `sessionId`, `sessionCode`, `sessionStatus`, `patientId`, `patientCode`, `patientName`, `patientAlias`, `sourceType`, the window and model fields above, `reviewStatus` (`PENDING` or `REVIEWED`), `reviewedBy`, `reviewedAt` and `reviewNote`. No contact or medical details are included.
 
 ### Paginated History (`GET /api/v1/sessions/{sessionId}/predictions`)
 

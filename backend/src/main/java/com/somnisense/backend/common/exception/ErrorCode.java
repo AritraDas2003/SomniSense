@@ -57,6 +57,9 @@ public enum ErrorCode {
     DATA_INTEGRITY_VIOLATION(HttpStatus.CONFLICT, "Request conflicts with existing data"),
     UNSUPPORTED_MEDIA_TYPE(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Content type not supported; use application/json"),
 
+    // Prediction review (Stage 5)
+    PREDICTION_NOT_REVIEWABLE(HttpStatus.CONFLICT, "Only predictions flagged NEEDS_REVIEW can be reviewed"),
+
     // Simulator control & fencing (Stage 4)
     SIMULATION_FENCING_REQUIRED(HttpStatus.CONFLICT, "Simulation ingestion requires simulationRunId and workerGeneration"),
     SIMULATION_MISMATCH(HttpStatus.CONFLICT, "simulationRunId does not match the session's active simulation run"),

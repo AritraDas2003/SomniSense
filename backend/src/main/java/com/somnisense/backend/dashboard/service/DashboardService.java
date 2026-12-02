@@ -62,7 +62,8 @@ public class DashboardService {
             latest_pred_per_active AS (
                 SELECT DISTINCT ON (p.session_id)
                     p.session_id,
-                    p.prediction_status
+                    p.prediction_status,
+                    p.reviewed_at
                 FROM predictions p
                 JOIN active_sess s ON s.id = p.session_id
                 WHERE p.model_version = :modelVersion
@@ -71,7 +72,7 @@ public class DashboardService {
             active_pred_stats AS (
                 SELECT
                     count(*) FILTER (WHERE p.prediction_status = 'COMPLETED') AS completed_count,
-                    count(*) FILTER (WHERE p.prediction_status = 'NEEDS_REVIEW') AS needs_review_window_count,
+                    count(*) FILTER (WHERE p.prediction_status = 'NEEDS_REVIEW' AND p.reviewed_at IS NULL) AS needs_review_window_count,
                     count(*) FILTER (WHERE p.prediction_status = 'REJECTED') AS rejected_count,
                     count(*) FILTER (WHERE p.prediction_status = 'ERROR') AS error_count,
                     count(*) FILTER (WHERE p.input_quality_status = 'DEGRADED') AS degraded_count
@@ -82,7 +83,7 @@ public class DashboardService {
             SELECT
                 (SELECT count(*) FROM patients) AS patient_count,
                 (SELECT count(*) FROM active_sess) AS active_sessions_count,
-                (SELECT count(*) FROM latest_pred_per_active WHERE prediction_status = 'NEEDS_REVIEW') AS items_needing_review,
+                (SELECT count(*) FROM latest_pred_per_active WHERE prediction_status = 'NEEDS_REVIEW' AND reviewed_at IS NULL) AS items_needing_review,
                 (SELECT count(*) FROM devices WHERE is_active = true AND last_seen_at IS NOT NULL AND last_seen_at < :staleCutoff) AS data_issues,
                 coalesce(aps.completed_count, 0) AS completed_count,
                 coalesce(aps.needs_review_window_count, 0) AS needs_review_window_count,
@@ -337,7 +338,7 @@ public class DashboardService {
                 : new ActiveSessionInfo(activeSession.getId(), activeSession.getSessionCode(), activeSession.getStartedAt());
         SensorReading latestReading = activeSession == null ? null : latestReadingBySessionId.get(activeSession.getId());
         Prediction latestPrediction = activeSession == null ? null : latestPredictionBySessionId.get(activeSession.getId());
-        String reviewStatus = latestPrediction == null ? "NONE" : latestPrediction.getPredictionStatus().name();
+        String reviewStatus = latestPrediction == null ? "NONE" : latestPrediction.getSummaryStatus();
         return new PatientSummaryResponse(
                 patient,
                 currentDevice,

@@ -349,7 +349,8 @@ class SimulationMigrationV6AndFencingTest {
         List<String> versions = jdbcTemplate.queryForList(
                 "SELECT version FROM flyway_schema_history WHERE success = true ORDER BY installed_rank",
                 String.class);
-        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6");
+        // V1-V6 must stay applied in order; later migrations (V7 prediction reviews, ...) may follow.
+        assertThat(versions).startsWith("1", "2", "3", "4", "5", "6");
 
         List<String> simConstraints = jdbcTemplate.queryForList(
                 "SELECT conname FROM pg_constraint WHERE conrelid = 'simulation_runs'::regclass ORDER BY conname",
